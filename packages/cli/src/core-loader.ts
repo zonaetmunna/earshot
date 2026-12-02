@@ -51,7 +51,7 @@ export interface AgentModule {
 
 export interface ReportModule {
   renderMarkdown(report: Report): string;
-  buildJourneyReport(runs: JourneyReport['runs']): JourneyReport;
+  buildJourneyReport(runs: JourneyReport['runs'], opts?: { goal?: string }): JourneyReport;
 }
 
 export interface CoreModules {

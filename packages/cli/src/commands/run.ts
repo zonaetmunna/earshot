@@ -125,7 +125,7 @@ async function runOneTask(
     }
   }
   try {
-    return core.report.buildJourneyReport(runs);
+    return core.report.buildJourneyReport(runs, { goal: task.goal });
   } catch (err) {
     if (!isNotImplemented(err)) throw err;
     return fallbackJourneyReport(task.goal, runs);
