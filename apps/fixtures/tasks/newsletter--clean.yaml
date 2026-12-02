@@ -1,0 +1,16 @@
+# Generated from apps/fixtures/src/catalogue.ts. Do not edit by hand.
+id: newsletter--clean
+goal: 'Subscribe to the newsletter with your email.'
+start_url: '${BASE_URL}/flows/newsletter.html?variant=clean'
+test_data:
+  email: 'sam@example.com'
+success:
+  text_visible: 'You are subscribed to the newsletter'
+budget:
+  max_steps: 40
+  max_minutes: 5
+safety:
+  allowed_origins:
+    - '${BASE_URL}'
+  forbid_activate_names: []
+repeats: 3

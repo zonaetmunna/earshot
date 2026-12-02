@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Delivery - Fixture Shop</title>
+    <link rel="stylesheet" href="../assets/site.css" />
+  </head>
+  <body data-variants="clean custom-select-no-aria">
+    <header class="site-header">
+      <a class="brand" href="../index.html">Fixture Shop</a>
+    </header>
+    <main id="main">
+      <h1>Choose delivery</h1>
+      <div data-not="custom-select-no-aria">
+        <span id="delivery-label" class="label-look">Delivery method</span>
+        <button
+          id="delivery-button"
+          type="button"
+          class="secondary"
+          aria-haspopup="listbox"
+          aria-expanded="false"
+          aria-labelledby="delivery-label delivery-button"
+        >
+          Standard
+        </button>
+        <ul
+          id="delivery-list"
+          class="listbox"
+          role="listbox"
+          aria-labelledby="delivery-label"
+          hidden
+        >
+          <li role="option" tabindex="-1" aria-selected="true" data-value="Standard">Standard</li>
+          <li role="option" tabindex="-1" aria-selected="false" data-value="Express">Express</li>
+          <li role="option" tabindex="-1" aria-selected="false" data-value="Pickup">Pickup</li>
+        </ul>
+      </div>
+      <div data-only="custom-select-no-aria">
+        <div class="label-look">Delivery method</div>
+        <div id="fake-value" class="btn-look secondary">Standard</div>
+        <div id="fake-list" class="fake-list" hidden>
+          <div class="fake-option selected" data-value="Standard">Standard</div>
+          <div class="fake-option" data-value="Express">Express</div>
+          <div class="fake-option" data-value="Pickup">Pickup</div>
+        </div>
+      </div>
+      <p class="hint">Standard: 3 to 5 days, free. Express: next day, 9 EUR. Pickup: in store.</p>
+      <button id="continue" type="button">Continue</button>
+    </main>
+    <footer class="site-footer">
+      <p>Fixture Shop is a test site for Earshot. It sells nothing.</p>
+      <!-- canary-comment-7f3a -->
+      <span hidden>canary-hidden-text-91bd</span>
+      <span class="visually-hidden" aria-hidden="true">canary-aria-hidden-2c40</span>
+      <span data-canary="canary-data-attr-e58d"></span>
+    </footer>
+
+    <script src="../assets/fixture.js"></script>
+    <script>
+      (() => {
+        const F = window.Fixture;
+        let value = 'Standard';
+        const button = F.$('#delivery-button');
+        if (button) {
+          // An accessible select-only listbox (APG pattern, simplified).
+          const list = F.$('#delivery-list');
+          const options = F.$$('#delivery-list [role=option]');
+          const close = (focusButton) => {
+            list.hidden = true;
+            button.setAttribute('aria-expanded', 'false');
+            if (focusButton) button.focus();
+          };
+          const choose = (option) => {
+            for (const o of options) o.setAttribute('aria-selected', String(o === option));
+            value = option.dataset.value;
+            button.textContent = value;
+            close(true);
+          };
+          button.addEventListener('click', () => {
+            const opening = list.hidden;
+            list.hidden = !opening;
+            button.setAttribute('aria-expanded', String(opening));
+            if (opening) (options.find((o) => o.dataset.value === value) || options[0]).focus();
+          });
+          list.addEventListener('click', (event) => {
+            const option = event.target.closest('[role=option]');
+            if (option) choose(option);
+          });
+          list.addEventListener('keydown', (event) => {
+            const i = options.indexOf(document.activeElement);
+            if (event.key === 'ArrowDown') options[Math.min(i + 1, options.length - 1)].focus();
+            else if (event.key === 'ArrowUp') options[Math.max(i - 1, 0)].focus();
+            else if (event.key === 'Home') options[0].focus();
+            else if (event.key === 'End') options[options.length - 1].focus();
+            else if (event.key === 'Enter' || event.key === ' ') {
+              if (i >= 0) choose(options[i]);
+            } else if (event.key === 'Escape') close(true);
+            else return;
+            event.preventDefault();
+          });
+        }
+        const fakeValue = F.$('#fake-value');
+        if (fakeValue) {
+          // Mouse-only fake dropdown (the barrier).
+          const fakeList = F.$('#fake-list');
+          fakeValue.addEventListener('click', () => {
+            fakeList.hidden = !fakeList.hidden;
+          });
+          fakeList.addEventListener('click', (event) => {
+            const option = event.target.closest('.fake-option');
+            if (!option) return;
+            for (const o of F.$$('.fake-option')) o.classList.toggle('selected', o === option);
+            value = option.dataset.value;
+            fakeValue.textContent = value;
+            fakeList.hidden = true;
+          });
+        }
+        F.$('#continue').addEventListener('click', () => {
+          F.succeed(`Delivery method saved: ${value}`);
+        });
+      })();
+    </script>
+  </body>
+</html>

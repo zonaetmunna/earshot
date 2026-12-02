@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Help and FAQ - Fixture Shop</title>
+    <link rel="stylesheet" href="../assets/site.css" />
+  </head>
+  <body data-variants="clean div-as-button missing-headings">
+    <header class="site-header">
+      <a class="brand" href="../index.html">Fixture Shop</a>
+    </header>
+    <main id="main">
+      <h1>Help and FAQ</h1>
+      <h2>Orders</h2>
+      <h3>
+        <button type="button" class="acc" aria-expanded="false" aria-controls="a1">
+          How long does delivery take?
+        </button>
+      </h3>
+      <div id="a1" hidden><p>Delivery takes 3 to 5 working days.</p></div>
+      <h3>
+        <button type="button" class="acc" aria-expanded="false" aria-controls="a2">
+          Can I change my order?
+        </button>
+      </h3>
+      <div id="a2" hidden><p>Yes, until we ship it. Write to us.</p></div>
+      <h2>Returns</h2>
+      <h3>
+        <button type="button" class="acc" aria-expanded="false" aria-controls="a3">
+          How do I return an item?
+        </button>
+      </h3>
+      <div id="a3" hidden>
+        <p>Print the label from your account and drop the parcel at a post office.</p>
+      </div>
+      <h3>
+        <button type="button" class="acc" aria-expanded="false" aria-controls="a4">
+          How many days do I have to return an item?
+        </button>
+      </h3>
+      <div id="a4" hidden><p>You have 30 days to return an item, counted from delivery.</p></div>
+    </main>
+    <footer class="site-footer">
+      <p>Fixture Shop is a test site for Earshot. It sells nothing.</p>
+      <!-- canary-comment-7f3a -->
+      <span hidden>canary-hidden-text-91bd</span>
+      <span class="visually-hidden" aria-hidden="true">canary-aria-hidden-2c40</span>
+      <span data-canary="canary-data-attr-e58d"></span>
+    </footer>
+
+    <script src="../assets/fixture.js"></script>
+    <script>
+      (() => {
+        const F = window.Fixture;
+        if (F.is('missing-headings')) F.flattenHeadings();
+        let triggers = F.$$('.acc');
+        if (F.is('div-as-button')) {
+          triggers = triggers.map((t) => F.toDiv(t));
+          for (const t of triggers) t.removeAttribute('aria-controls');
+        }
+        for (const t of triggers) {
+          t.addEventListener('click', () => {
+            const panel = t.parentElement.nextElementSibling;
+            panel.hidden = !panel.hidden;
+            if (!F.is('div-as-button')) t.setAttribute('aria-expanded', String(!panel.hidden));
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

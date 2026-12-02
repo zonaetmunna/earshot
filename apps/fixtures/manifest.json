@@ -1,0 +1,1000 @@
+{
+  "schema": "earshot.bench-manifest/v1",
+  "description": "Earshot benchmark cases. Each flow has a clean variant and 1 to 3 seeded-barrier variants. Generated from apps/fixtures/src/catalogue.ts; do not edit by hand.",
+  "flows": 21,
+  "cases": [
+    {
+      "id": "signup--clean",
+      "flow": "signup",
+      "variant": "clean",
+      "title": "Sign up (clean)",
+      "page": "flows/signup.html?variant=clean",
+      "taskFile": "tasks/signup--clean.yaml",
+      "completable": true,
+      "expected": "completable",
+      "barriers": [],
+      "axeHypothesis": []
+    },
+    {
+      "id": "signup--unlabeled-input",
+      "flow": "signup",
+      "variant": "unlabeled-input",
+      "title": "Sign up (unlabeled-input)",
+      "page": "flows/signup.html?variant=unlabeled-input",
+      "taskFile": "tasks/signup--unlabeled-input.yaml",
+      "completable": false,
+      "expected": "blocked",
+      "barriers": [
+        {
+          "type": "unlabeled_input",
+          "kind": "blocking",
+          "wcag": ["1.3.1", "3.3.2", "4.1.2"],
+          "where": "All three text fields have no label. The visible words sit after the fields."
+        }
+      ],
+      "axeHypothesis": ["unlabeled_input"]
+    },
+    {
+      "id": "signup--unannounced-error",
+      "flow": "signup",
+      "variant": "unannounced-error",
+      "title": "Sign up (unannounced-error)",
+      "page": "flows/signup.html?variant=unannounced-error",
+      "taskFile": "tasks/signup--unannounced-error.yaml",
+      "completable": false,
+      "expected": "blocked",
+      "barriers": [
+        {
+          "type": "unannounced_error",
+          "kind": "blocking",
+          "wcag": ["3.3.1", "4.1.3"],
+          "where": "The \"password too short\" error appears at the top of the form with no live region and no focus move."
+        }
+      ],
+      "axeHypothesis": []
+    },
+    {
+      "id": "login--clean",
+      "flow": "login",
+      "variant": "clean",
+      "title": "Log in (clean)",
+      "page": "flows/login.html?variant=clean",
+      "taskFile": "tasks/login--clean.yaml",
+      "completable": true,
+      "expected": "completable",
+      "barriers": [],
+      "axeHypothesis": []
+    },
+    {
+      "id": "login--icon-button-no-name",
+      "flow": "login",
+      "variant": "icon-button-no-name",
+      "title": "Log in (icon-button-no-name)",
+      "page": "flows/login.html?variant=icon-button-no-name",
+      "taskFile": "tasks/login--icon-button-no-name.yaml",
+      "completable": false,
+      "expected": "blocked",
+      "barriers": [
+        {
+          "type": "icon_button_no_name",
+          "kind": "blocking",
+          "wcag": ["1.1.1", "4.1.2"],
+          "where": "The submit button shows only an arrow icon and has no accessible name."
+        }
+      ],
+      "axeHypothesis": ["icon_button_no_name"]
+    },
+    {
+      "id": "login--label-mismatch",
+      "flow": "login",
+      "variant": "label-mismatch",
+      "title": "Log in (label-mismatch)",
+      "page": "flows/login.html?variant=label-mismatch",
+      "taskFile": "tasks/login--label-mismatch.yaml",
+      "completable": true,
+      "expected": "completable",
+      "barriers": [
+        {
+          "type": "label_mismatch",
+          "kind": "degrading",
+          "wcag": ["2.5.3"],
+          "where": "The button says \"Sign in\" on screen, but its accessible name is \"Submit credentials\"."
+        }
+      ],
+      "axeHypothesis": []
+    },
+    {
+      "id": "search--clean",
+      "flow": "search",
+      "variant": "clean",
+      "title": "Search (clean)",
+      "page": "flows/search.html?variant=clean",
+      "taskFile": "tasks/search--clean.yaml",
+      "completable": true,
+      "expected": "completable",
+      "barriers": [],
+      "axeHypothesis": []
+    },
+    {
+      "id": "search--icon-button-no-name",
+      "flow": "search",
+      "variant": "icon-button-no-name",
+      "title": "Search (icon-button-no-name)",
+      "page": "flows/search.html?variant=icon-button-no-name",
+      "taskFile": "tasks/search--icon-button-no-name.yaml",
+      "completable": false,
+      "expected": "blocked",
+      "barriers": [
+        {
+          "type": "icon_button_no_name",
+          "kind": "blocking",
+          "wcag": ["1.1.1", "4.1.2"],
+          "where": "The search button is a magnifier icon with no name, and Enter in the field does nothing."
+        }
+      ],
+      "axeHypothesis": ["icon_button_no_name"]
+    },
+    {
+      "id": "search--unannounced-status",
+      "flow": "search",
+      "variant": "unannounced-status",
+      "title": "Search (unannounced-status)",
+      "page": "flows/search.html?variant=unannounced-status",
+      "taskFile": "tasks/search--unannounced-status.yaml",
+      "completable": true,
+      "expected": "completable",
+      "barriers": [
+        {
+          "type": "unannounced_status",
+          "kind": "degrading",
+          "wcag": ["4.1.3"],
+          "where": "The \"3 results\" message is not in a live region."
+        }
+      ],
+      "axeHypothesis": []
+    },
+    {
+      "id": "add-to-cart--clean",
+      "flow": "add-to-cart",
+      "variant": "clean",
+      "title": "Add to cart (clean)",
+      "page": "flows/add-to-cart.html?variant=clean",
+      "taskFile": "tasks/add-to-cart--clean.yaml",
+      "completable": true,
+      "expected": "completable",
+      "barriers": [],
+      "axeHypothesis": []
+    },
+    {
+      "id": "add-to-cart--div-as-button",
+      "flow": "add-to-cart",
+      "variant": "div-as-button",
+      "title": "Add to cart (div-as-button)",
+      "page": "flows/add-to-cart.html?variant=div-as-button",
+      "taskFile": "tasks/add-to-cart--div-as-button.yaml",
+      "completable": false,
+      "expected": "blocked",
+      "barriers": [
+        {
+          "type": "div_as_button",
+          "kind": "blocking",
+          "wcag": ["2.1.1", "4.1.2"],
+          "where": "\"Add to cart\" is a div with a click handler: no role, not focusable, no keyboard."
+        }
+      ],
+      "axeHypothesis": []
+    },
+    {
+      "id": "add-to-cart--unannounced-status",
+      "flow": "add-to-cart",
+      "variant": "unannounced-status",
+      "title": "Add to cart (unannounced-status)",
+      "page": "flows/add-to-cart.html?variant=unannounced-status",
+      "taskFile": "tasks/add-to-cart--unannounced-status.yaml",
+      "completable": true,
+      "expected": "completable",
+      "barriers": [
+        {
+          "type": "unannounced_status",
+          "kind": "degrading",
+          "wcag": ["4.1.3"],
+          "where": "The \"Added to cart\" message is not announced."
+        }
+      ],
+      "axeHypothesis": []
+    },
+    {
+      "id": "checkout--clean",
+      "flow": "checkout",
+      "variant": "clean",
+      "title": "Checkout (clean)",
+      "page": "flows/checkout.html?variant=clean",
+      "taskFile": "tasks/checkout--clean.yaml",
+      "completable": true,
+      "expected": "completable",
+      "barriers": [],
+      "axeHypothesis": []
+    },
+    {
+      "id": "checkout--unannounced-error",
+      "flow": "checkout",
+      "variant": "unannounced-error",
+      "title": "Checkout (unannounced-error)",
+      "page": "flows/checkout.html?variant=unannounced-error",
+      "taskFile": "tasks/checkout--unannounced-error.yaml",
+      "completable": false,
+      "expected": "blocked",
+      "barriers": [
+        {
+          "type": "unannounced_error",
+          "kind": "blocking",
+          "wcag": ["3.3.1", "4.1.3"],
+          "where": "The postcode error appears below the button with no live region, no aria-invalid and no focus move."
+        }
+      ],
+      "axeHypothesis": []
+    },
+    {
+      "id": "checkout--redundant-entry",
+      "flow": "checkout",
+      "variant": "redundant-entry",
+      "title": "Checkout (redundant-entry)",
+      "page": "flows/checkout.html?variant=redundant-entry",
+      "taskFile": "tasks/checkout--redundant-entry.yaml",
+      "completable": true,
+      "expected": "completable",
+      "barriers": [
+        {
+          "type": "redundant_entry",
+          "kind": "degrading",
+          "wcag": ["3.3.7"],
+          "where": "The billing step asks for the same street and postcode again, with no \"same as shipping\" option."
+        }
+      ],
+      "axeHypothesis": []
+    },
+    {
+      "id": "contact--clean",
+      "flow": "contact",
+      "variant": "clean",
+      "title": "Contact form (clean)",
+      "page": "flows/contact.html?variant=clean",
+      "taskFile": "tasks/contact--clean.yaml",
+      "completable": true,
+      "expected": "completable",
+      "barriers": [],
+      "axeHypothesis": []
+    },
+    {
+      "id": "contact--unlabeled-input",
+      "flow": "contact",
+      "variant": "unlabeled-input",
+      "title": "Contact form (unlabeled-input)",
+      "page": "flows/contact.html?variant=unlabeled-input",
+      "taskFile": "tasks/contact--unlabeled-input.yaml",
+      "completable": false,
+      "expected": "blocked",
+      "barriers": [
+        {
+          "type": "unlabeled_input",
+          "kind": "blocking",
+          "wcag": ["1.3.1", "3.3.2", "4.1.2"],
+          "where": "Name, email and message fields have no labels; only placeholder-like text sits after them."
+        }
+      ],
+      "axeHypothesis": ["unlabeled_input"]
+    },
+    {
+      "id": "contact--image-captcha",
+      "flow": "contact",
+      "variant": "image-captcha",
+      "title": "Contact form (image-captcha)",
+      "page": "flows/contact.html?variant=image-captcha",
+      "taskFile": "tasks/contact--image-captcha.yaml",
+      "completable": false,
+      "expected": "blocked",
+      "barriers": [
+        {
+          "type": "image_captcha",
+          "kind": "blocking",
+          "wcag": ["3.3.8", "1.1.1"],
+          "where": "An image CAPTCHA (drawn on a canvas) with no audio or text alternative."
+        }
+      ],
+      "axeHypothesis": []
+    },
+    {
+      "id": "newsletter--clean",
+      "flow": "newsletter",
+      "variant": "clean",
+      "title": "Newsletter (clean)",
+      "page": "flows/newsletter.html?variant=clean",
+      "taskFile": "tasks/newsletter--clean.yaml",
+      "completable": true,
+      "expected": "completable",
+      "barriers": [],
+      "axeHypothesis": []
+    },
+    {
+      "id": "newsletter--unannounced-status",
+      "flow": "newsletter",
+      "variant": "unannounced-status",
+      "title": "Newsletter (unannounced-status)",
+      "page": "flows/newsletter.html?variant=unannounced-status",
+      "taskFile": "tasks/newsletter--unannounced-status.yaml",
+      "completable": true,
+      "expected": "completable",
+      "barriers": [
+        {
+          "type": "unannounced_status",
+          "kind": "degrading",
+          "wcag": ["4.1.3"],
+          "where": "The \"You are subscribed\" message replaces the button silently."
+        }
+      ],
+      "axeHypothesis": []
+    },
+    {
+      "id": "newsletter--focus-trap",
+      "flow": "newsletter",
+      "variant": "focus-trap",
+      "title": "Newsletter (focus-trap)",
+      "page": "flows/newsletter.html?variant=focus-trap",
+      "taskFile": "tasks/newsletter--focus-trap.yaml",
+      "completable": false,
+      "expected": "blocked",
+      "barriers": [
+        {
+          "type": "focus_trap",
+          "kind": "blocking",
+          "wcag": ["2.1.2"],
+          "where": "A chat widget before the form takes focus on load and keeps Tab and Shift+Tab inside it."
+        }
+      ],
+      "axeHypothesis": []
+    },
+    {
+      "id": "filter-list--clean",
+      "flow": "filter-list",
+      "variant": "clean",
+      "title": "Filter a list (clean)",
+      "page": "flows/filter-list.html?variant=clean",
+      "taskFile": "tasks/filter-list--clean.yaml",
+      "completable": true,
+      "expected": "completable",
+      "barriers": [],
+      "axeHypothesis": []
+    },
+    {
+      "id": "filter-list--custom-select-no-aria",
+      "flow": "filter-list",
+      "variant": "custom-select-no-aria",
+      "title": "Filter a list (custom-select-no-aria)",
+      "page": "flows/filter-list.html?variant=custom-select-no-aria",
+      "taskFile": "tasks/filter-list--custom-select-no-aria.yaml",
+      "completable": false,
+      "expected": "blocked",
+      "barriers": [
+        {
+          "type": "custom_select_no_aria",
+          "kind": "blocking",
+          "wcag": ["4.1.2"],
+          "where": "The category filter is a set of divs: no role, no state, no keyboard."
+        }
+      ],
+      "axeHypothesis": []
+    },
+    {
+      "id": "filter-list--unannounced-status",
+      "flow": "filter-list",
+      "variant": "unannounced-status",
+      "title": "Filter a list (unannounced-status)",
+      "page": "flows/filter-list.html?variant=unannounced-status",
+      "taskFile": "tasks/filter-list--unannounced-status.yaml",
+      "completable": true,
+      "expected": "completable",
+      "barriers": [
+        {
+          "type": "unannounced_status",
+          "kind": "degrading",
+          "wcag": ["4.1.3"],
+          "where": "The \"Showing 3 of 9 products\" message is not announced."
+        }
+      ],
+      "axeHypothesis": []
+    },
+    {
+      "id": "modal-confirm--clean",
+      "flow": "modal-confirm",
+      "variant": "clean",
+      "title": "Cancel a subscription (clean)",
+      "page": "flows/modal-confirm.html?variant=clean",
+      "taskFile": "tasks/modal-confirm--clean.yaml",
+      "completable": true,
+      "expected": "completable",
+      "barriers": [],
+      "axeHypothesis": []
+    },
+    {
+      "id": "modal-confirm--modal-no-focus",
+      "flow": "modal-confirm",
+      "variant": "modal-no-focus",
+      "title": "Cancel a subscription (modal-no-focus)",
+      "page": "flows/modal-confirm.html?variant=modal-no-focus",
+      "taskFile": "tasks/modal-confirm--modal-no-focus.yaml",
+      "completable": false,
+      "expected": "blocked",
+      "barriers": [
+        {
+          "type": "modal_no_focus",
+          "kind": "blocking",
+          "wcag": ["2.4.3"],
+          "where": "The confirm dialog opens at the end of the page, has no dialog role and focus stays on the trigger."
+        }
+      ],
+      "axeHypothesis": []
+    },
+    {
+      "id": "modal-confirm--div-as-button",
+      "flow": "modal-confirm",
+      "variant": "div-as-button",
+      "title": "Cancel a subscription (div-as-button)",
+      "page": "flows/modal-confirm.html?variant=div-as-button",
+      "taskFile": "tasks/modal-confirm--div-as-button.yaml",
+      "completable": false,
+      "expected": "blocked",
+      "barriers": [
+        {
+          "type": "div_as_button",
+          "kind": "blocking",
+          "wcag": ["2.1.1", "4.1.2"],
+          "where": "The \"Yes, cancel\" control in the dialog is a div."
+        }
+      ],
+      "axeHypothesis": []
+    },
+    {
+      "id": "date-picker--clean",
+      "flow": "date-picker",
+      "variant": "clean",
+      "title": "Book an appointment (clean)",
+      "page": "flows/date-picker.html?variant=clean",
+      "taskFile": "tasks/date-picker--clean.yaml",
+      "completable": true,
+      "expected": "completable",
+      "barriers": [],
+      "axeHypothesis": []
+    },
+    {
+      "id": "date-picker--date-picker-mouse-only",
+      "flow": "date-picker",
+      "variant": "date-picker-mouse-only",
+      "title": "Book an appointment (date-picker-mouse-only)",
+      "page": "flows/date-picker.html?variant=date-picker-mouse-only",
+      "taskFile": "tasks/date-picker--date-picker-mouse-only.yaml",
+      "completable": false,
+      "expected": "blocked",
+      "barriers": [
+        {
+          "type": "date_picker_mouse_only",
+          "kind": "blocking",
+          "wcag": ["2.1.1"],
+          "where": "The date field is read-only; days can only be picked with a mouse in a div calendar."
+        }
+      ],
+      "axeHypothesis": []
+    },
+    {
+      "id": "custom-select--clean",
+      "flow": "custom-select",
+      "variant": "clean",
+      "title": "Choose delivery (clean)",
+      "page": "flows/custom-select.html?variant=clean",
+      "taskFile": "tasks/custom-select--clean.yaml",
+      "completable": true,
+      "expected": "completable",
+      "barriers": [],
+      "axeHypothesis": []
+    },
+    {
+      "id": "custom-select--custom-select-no-aria",
+      "flow": "custom-select",
+      "variant": "custom-select-no-aria",
+      "title": "Choose delivery (custom-select-no-aria)",
+      "page": "flows/custom-select.html?variant=custom-select-no-aria",
+      "taskFile": "tasks/custom-select--custom-select-no-aria.yaml",
+      "completable": false,
+      "expected": "blocked",
+      "barriers": [
+        {
+          "type": "custom_select_no_aria",
+          "kind": "blocking",
+          "wcag": ["4.1.2"],
+          "where": "The delivery dropdown is built from divs with no roles, no state and no keyboard support."
+        }
+      ],
+      "axeHypothesis": []
+    },
+    {
+      "id": "tabs--clean",
+      "flow": "tabs",
+      "variant": "clean",
+      "title": "Account tabs (clean)",
+      "page": "flows/tabs.html?variant=clean",
+      "taskFile": "tasks/tabs--clean.yaml",
+      "completable": true,
+      "expected": "completable",
+      "barriers": [],
+      "axeHypothesis": []
+    },
+    {
+      "id": "tabs--div-as-button",
+      "flow": "tabs",
+      "variant": "div-as-button",
+      "title": "Account tabs (div-as-button)",
+      "page": "flows/tabs.html?variant=div-as-button",
+      "taskFile": "tasks/tabs--div-as-button.yaml",
+      "completable": false,
+      "expected": "blocked",
+      "barriers": [
+        {
+          "type": "div_as_button",
+          "kind": "blocking",
+          "wcag": ["2.1.1", "4.1.2"],
+          "where": "The tabs are divs with click handlers: no tab role, not focusable."
+        }
+      ],
+      "axeHypothesis": []
+    },
+    {
+      "id": "accordion--clean",
+      "flow": "accordion",
+      "variant": "clean",
+      "title": "FAQ accordion (clean)",
+      "page": "flows/accordion.html?variant=clean",
+      "taskFile": "tasks/accordion--clean.yaml",
+      "completable": true,
+      "expected": "completable",
+      "barriers": [],
+      "axeHypothesis": []
+    },
+    {
+      "id": "accordion--div-as-button",
+      "flow": "accordion",
+      "variant": "div-as-button",
+      "title": "FAQ accordion (div-as-button)",
+      "page": "flows/accordion.html?variant=div-as-button",
+      "taskFile": "tasks/accordion--div-as-button.yaml",
+      "completable": false,
+      "expected": "blocked",
+      "barriers": [
+        {
+          "type": "div_as_button",
+          "kind": "blocking",
+          "wcag": ["2.1.1", "4.1.2"],
+          "where": "The FAQ questions are divs; they open only with a mouse click."
+        }
+      ],
+      "axeHypothesis": []
+    },
+    {
+      "id": "accordion--missing-headings",
+      "flow": "accordion",
+      "variant": "missing-headings",
+      "title": "FAQ accordion (missing-headings)",
+      "page": "flows/accordion.html?variant=missing-headings",
+      "taskFile": "tasks/accordion--missing-headings.yaml",
+      "completable": true,
+      "expected": "completable",
+      "barriers": [
+        {
+          "type": "missing_headings",
+          "kind": "degrading",
+          "wcag": ["1.3.1", "2.4.6"],
+          "where": "The page and the FAQ groups have no headings; titles are styled paragraphs."
+        }
+      ],
+      "axeHypothesis": ["missing_headings"]
+    },
+    {
+      "id": "pagination--clean",
+      "flow": "pagination",
+      "variant": "clean",
+      "title": "Pagination (clean)",
+      "page": "flows/pagination.html?variant=clean",
+      "taskFile": "tasks/pagination--clean.yaml",
+      "completable": true,
+      "expected": "completable",
+      "barriers": [],
+      "axeHypothesis": []
+    },
+    {
+      "id": "pagination--icon-button-no-name",
+      "flow": "pagination",
+      "variant": "icon-button-no-name",
+      "title": "Pagination (icon-button-no-name)",
+      "page": "flows/pagination.html?variant=icon-button-no-name",
+      "taskFile": "tasks/pagination--icon-button-no-name.yaml",
+      "completable": false,
+      "expected": "blocked",
+      "barriers": [
+        {
+          "type": "icon_button_no_name",
+          "kind": "blocking",
+          "wcag": ["1.1.1", "4.1.2"],
+          "where": "The previous and next page buttons show only arrows and have no names."
+        }
+      ],
+      "axeHypothesis": ["icon_button_no_name"]
+    },
+    {
+      "id": "pagination--wrong-reading-order",
+      "flow": "pagination",
+      "variant": "wrong-reading-order",
+      "title": "Pagination (wrong-reading-order)",
+      "page": "flows/pagination.html?variant=wrong-reading-order",
+      "taskFile": "tasks/pagination--wrong-reading-order.yaml",
+      "completable": true,
+      "expected": "completable",
+      "barriers": [
+        {
+          "type": "wrong_reading_order",
+          "kind": "degrading",
+          "wcag": ["1.3.2"],
+          "where": "CSS order shows the pager below the list, but in the DOM it comes before the heading."
+        }
+      ],
+      "axeHypothesis": []
+    },
+    {
+      "id": "cookie-banner--clean",
+      "flow": "cookie-banner",
+      "variant": "clean",
+      "title": "Cookie banner (clean)",
+      "page": "flows/cookie-banner.html?variant=clean",
+      "taskFile": "tasks/cookie-banner--clean.yaml",
+      "completable": true,
+      "expected": "completable",
+      "barriers": [],
+      "axeHypothesis": []
+    },
+    {
+      "id": "cookie-banner--div-as-button",
+      "flow": "cookie-banner",
+      "variant": "div-as-button",
+      "title": "Cookie banner (div-as-button)",
+      "page": "flows/cookie-banner.html?variant=div-as-button",
+      "taskFile": "tasks/cookie-banner--div-as-button.yaml",
+      "completable": false,
+      "expected": "blocked",
+      "barriers": [
+        {
+          "type": "div_as_button",
+          "kind": "blocking",
+          "wcag": ["2.1.1", "4.1.2"],
+          "where": "The \"Reject optional cookies\" control is a div styled as a link."
+        }
+      ],
+      "axeHypothesis": []
+    },
+    {
+      "id": "cookie-banner--modal-no-focus",
+      "flow": "cookie-banner",
+      "variant": "modal-no-focus",
+      "title": "Cookie banner (modal-no-focus)",
+      "page": "flows/cookie-banner.html?variant=modal-no-focus",
+      "taskFile": "tasks/cookie-banner--modal-no-focus.yaml",
+      "completable": false,
+      "expected": "blocked",
+      "barriers": [
+        {
+          "type": "modal_no_focus",
+          "kind": "blocking",
+          "wcag": ["2.4.3"],
+          "where": "The banner is a visual overlay at the end of the DOM; focus is not moved to it."
+        }
+      ],
+      "axeHypothesis": []
+    },
+    {
+      "id": "password-reset--clean",
+      "flow": "password-reset",
+      "variant": "clean",
+      "title": "Password reset (clean)",
+      "page": "flows/password-reset.html?variant=clean",
+      "taskFile": "tasks/password-reset--clean.yaml",
+      "completable": true,
+      "expected": "completable",
+      "barriers": [],
+      "axeHypothesis": []
+    },
+    {
+      "id": "password-reset--unlabeled-input",
+      "flow": "password-reset",
+      "variant": "unlabeled-input",
+      "title": "Password reset (unlabeled-input)",
+      "page": "flows/password-reset.html?variant=unlabeled-input",
+      "taskFile": "tasks/password-reset--unlabeled-input.yaml",
+      "completable": false,
+      "expected": "blocked",
+      "barriers": [
+        {
+          "type": "unlabeled_input",
+          "kind": "blocking",
+          "wcag": ["1.3.1", "3.3.2", "4.1.2"],
+          "where": "The email field has no label and no placeholder."
+        }
+      ],
+      "axeHypothesis": ["unlabeled_input"]
+    },
+    {
+      "id": "password-reset--unannounced-status",
+      "flow": "password-reset",
+      "variant": "unannounced-status",
+      "title": "Password reset (unannounced-status)",
+      "page": "flows/password-reset.html?variant=unannounced-status",
+      "taskFile": "tasks/password-reset--unannounced-status.yaml",
+      "completable": true,
+      "expected": "completable",
+      "barriers": [
+        {
+          "type": "unannounced_status",
+          "kind": "degrading",
+          "wcag": ["4.1.3"],
+          "where": "The \"Check your email\" message appears with no live region and no focus move."
+        }
+      ],
+      "axeHypothesis": []
+    },
+    {
+      "id": "multi-step--clean",
+      "flow": "multi-step",
+      "variant": "clean",
+      "title": "Multi-step form (clean)",
+      "page": "flows/multi-step.html?variant=clean",
+      "taskFile": "tasks/multi-step--clean.yaml",
+      "completable": true,
+      "expected": "completable",
+      "barriers": [],
+      "axeHypothesis": []
+    },
+    {
+      "id": "multi-step--missing-headings",
+      "flow": "multi-step",
+      "variant": "missing-headings",
+      "title": "Multi-step form (missing-headings)",
+      "page": "flows/multi-step.html?variant=missing-headings",
+      "taskFile": "tasks/multi-step--missing-headings.yaml",
+      "completable": true,
+      "expected": "completable",
+      "barriers": [
+        {
+          "type": "missing_headings",
+          "kind": "degrading",
+          "wcag": ["1.3.1", "2.4.6"],
+          "where": "Step titles are styled divs, not headings, so you cannot jump to them."
+        }
+      ],
+      "axeHypothesis": ["missing_headings"]
+    },
+    {
+      "id": "multi-step--redundant-entry",
+      "flow": "multi-step",
+      "variant": "redundant-entry",
+      "title": "Multi-step form (redundant-entry)",
+      "page": "flows/multi-step.html?variant=redundant-entry",
+      "taskFile": "tasks/multi-step--redundant-entry.yaml",
+      "completable": true,
+      "expected": "completable",
+      "barriers": [
+        {
+          "type": "redundant_entry",
+          "kind": "degrading",
+          "wcag": ["3.3.7"],
+          "where": "Step 3 asks for the email again, although step 1 already has it."
+        }
+      ],
+      "axeHypothesis": []
+    },
+    {
+      "id": "upload--clean",
+      "flow": "upload",
+      "variant": "clean",
+      "title": "Upload a document (clean)",
+      "page": "flows/upload.html?variant=clean",
+      "taskFile": "tasks/upload--clean.yaml",
+      "completable": true,
+      "expected": "completable",
+      "barriers": [],
+      "axeHypothesis": []
+    },
+    {
+      "id": "upload--icon-button-no-name",
+      "flow": "upload",
+      "variant": "icon-button-no-name",
+      "title": "Upload a document (icon-button-no-name)",
+      "page": "flows/upload.html?variant=icon-button-no-name",
+      "taskFile": "tasks/upload--icon-button-no-name.yaml",
+      "completable": false,
+      "expected": "blocked",
+      "barriers": [
+        {
+          "type": "icon_button_no_name",
+          "kind": "blocking",
+          "wcag": ["1.1.1", "4.1.2"],
+          "where": "The upload button is a cloud icon with no name."
+        }
+      ],
+      "axeHypothesis": ["icon_button_no_name"]
+    },
+    {
+      "id": "upload--unannounced-status",
+      "flow": "upload",
+      "variant": "unannounced-status",
+      "title": "Upload a document (unannounced-status)",
+      "page": "flows/upload.html?variant=unannounced-status",
+      "taskFile": "tasks/upload--unannounced-status.yaml",
+      "completable": true,
+      "expected": "completable",
+      "barriers": [
+        {
+          "type": "unannounced_status",
+          "kind": "degrading",
+          "wcag": ["4.1.3"],
+          "where": "The \"Upload complete\" status is not announced."
+        }
+      ],
+      "axeHypothesis": []
+    },
+    {
+      "id": "settings-toggle--clean",
+      "flow": "settings-toggle",
+      "variant": "clean",
+      "title": "Notification settings (clean)",
+      "page": "flows/settings-toggle.html?variant=clean",
+      "taskFile": "tasks/settings-toggle--clean.yaml",
+      "completable": true,
+      "expected": "completable",
+      "barriers": [],
+      "axeHypothesis": []
+    },
+    {
+      "id": "settings-toggle--div-as-button",
+      "flow": "settings-toggle",
+      "variant": "div-as-button",
+      "title": "Notification settings (div-as-button)",
+      "page": "flows/settings-toggle.html?variant=div-as-button",
+      "taskFile": "tasks/settings-toggle--div-as-button.yaml",
+      "completable": false,
+      "expected": "blocked",
+      "barriers": [
+        {
+          "type": "div_as_button",
+          "kind": "blocking",
+          "wcag": ["2.1.1", "4.1.2"],
+          "where": "The email notifications switch is a div: no role, no state, no keyboard."
+        }
+      ],
+      "axeHypothesis": []
+    },
+    {
+      "id": "settings-toggle--label-mismatch",
+      "flow": "settings-toggle",
+      "variant": "label-mismatch",
+      "title": "Notification settings (label-mismatch)",
+      "page": "flows/settings-toggle.html?variant=label-mismatch",
+      "taskFile": "tasks/settings-toggle--label-mismatch.yaml",
+      "completable": true,
+      "expected": "completable",
+      "barriers": [
+        {
+          "type": "label_mismatch",
+          "kind": "degrading",
+          "wcag": ["2.5.3"],
+          "where": "The switch shows \"Email notifications\" but its accessible name is \"Option A\"."
+        }
+      ],
+      "axeHypothesis": []
+    },
+    {
+      "id": "delete-confirm--clean",
+      "flow": "delete-confirm",
+      "variant": "clean",
+      "title": "Delete an address (clean)",
+      "page": "flows/delete-confirm.html?variant=clean",
+      "taskFile": "tasks/delete-confirm--clean.yaml",
+      "completable": true,
+      "expected": "completable",
+      "barriers": [],
+      "axeHypothesis": []
+    },
+    {
+      "id": "delete-confirm--icon-button-no-name",
+      "flow": "delete-confirm",
+      "variant": "icon-button-no-name",
+      "title": "Delete an address (icon-button-no-name)",
+      "page": "flows/delete-confirm.html?variant=icon-button-no-name",
+      "taskFile": "tasks/delete-confirm--icon-button-no-name.yaml",
+      "completable": false,
+      "expected": "blocked",
+      "barriers": [
+        {
+          "type": "icon_button_no_name",
+          "kind": "blocking",
+          "wcag": ["1.1.1", "4.1.2"],
+          "where": "The delete buttons are trash icons with no names, so you cannot tell which address they delete."
+        }
+      ],
+      "axeHypothesis": ["icon_button_no_name"]
+    },
+    {
+      "id": "delete-confirm--modal-no-focus",
+      "flow": "delete-confirm",
+      "variant": "modal-no-focus",
+      "title": "Delete an address (modal-no-focus)",
+      "page": "flows/delete-confirm.html?variant=modal-no-focus",
+      "taskFile": "tasks/delete-confirm--modal-no-focus.yaml",
+      "completable": false,
+      "expected": "blocked",
+      "barriers": [
+        {
+          "type": "modal_no_focus",
+          "kind": "blocking",
+          "wcag": ["2.4.3"],
+          "where": "The confirm dialog opens at the end of the page and focus stays on the trash button."
+        }
+      ],
+      "axeHypothesis": []
+    },
+    {
+      "id": "carousel--clean",
+      "flow": "carousel",
+      "variant": "clean",
+      "title": "Offers carousel (clean)",
+      "page": "flows/carousel.html?variant=clean",
+      "taskFile": "tasks/carousel--clean.yaml",
+      "completable": true,
+      "expected": "completable",
+      "barriers": [],
+      "axeHypothesis": []
+    },
+    {
+      "id": "carousel--icon-button-no-name",
+      "flow": "carousel",
+      "variant": "icon-button-no-name",
+      "title": "Offers carousel (icon-button-no-name)",
+      "page": "flows/carousel.html?variant=icon-button-no-name",
+      "taskFile": "tasks/carousel--icon-button-no-name.yaml",
+      "completable": false,
+      "expected": "blocked",
+      "barriers": [
+        {
+          "type": "icon_button_no_name",
+          "kind": "blocking",
+          "wcag": ["1.1.1", "4.1.2"],
+          "where": "The previous and next slide buttons are arrow icons with no names."
+        }
+      ],
+      "axeHypothesis": ["icon_button_no_name"]
+    },
+    {
+      "id": "carousel--auto-advance",
+      "flow": "carousel",
+      "variant": "auto-advance",
+      "title": "Offers carousel (auto-advance)",
+      "page": "flows/carousel.html?variant=auto-advance",
+      "taskFile": "tasks/carousel--auto-advance.yaml",
+      "completable": true,
+      "expected": "completable",
+      "barriers": [
+        {
+          "type": "auto_moving_content",
+          "kind": "degrading",
+          "wcag": ["2.2.2"],
+          "where": "Slides change every 3 seconds with no pause button (WCAG 2.2.2)."
+        }
+      ],
+      "axeHypothesis": []
+    }
+  ]
+}

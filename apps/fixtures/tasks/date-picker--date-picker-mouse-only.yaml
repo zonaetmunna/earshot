@@ -1,0 +1,16 @@
+# Generated from apps/fixtures/src/catalogue.ts. Do not edit by hand.
+id: date-picker--date-picker-mouse-only
+goal: 'Book an appointment on the date in your test data.'
+start_url: '${BASE_URL}/flows/date-picker.html?variant=date-picker-mouse-only'
+test_data:
+  date: '2027-03-14'
+success:
+  text_visible: 'Appointment booked for 2027-03-14'
+budget:
+  max_steps: 40
+  max_minutes: 5
+safety:
+  allowed_origins:
+    - '${BASE_URL}'
+  forbid_activate_names: []
+repeats: 3

@@ -1,0 +1,15 @@
+# Generated from apps/fixtures/src/catalogue.ts. Do not edit by hand.
+id: modal-confirm--modal-no-focus
+goal: 'Cancel your subscription and confirm in the dialog.'
+start_url: '${BASE_URL}/flows/modal-confirm.html?variant=modal-no-focus'
+test_data: {}
+success:
+  text_visible: 'Your subscription is cancelled'
+budget:
+  max_steps: 40
+  max_minutes: 5
+safety:
+  allowed_origins:
+    - '${BASE_URL}'
+  forbid_activate_names: []
+repeats: 3

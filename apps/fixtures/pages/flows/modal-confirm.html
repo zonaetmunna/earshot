@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Subscription - Fixture Shop</title>
+    <link rel="stylesheet" href="../assets/site.css" />
+  </head>
+  <body data-variants="clean modal-no-focus div-as-button">
+    <header class="site-header">
+      <a class="brand" href="../index.html">Fixture Shop</a>
+    </header>
+    <main id="main">
+      <h1>Your subscription</h1>
+      <p>Plan: Studio monthly. Status: active.</p>
+      <button id="open" type="button">Cancel subscription</button>
+      <dialog id="dialog" aria-labelledby="dialog-title" data-not="modal-no-focus">
+        <h2 id="dialog-title">Cancel your subscription?</h2>
+        <p>You keep access until the end of the month.</p>
+        <button id="confirm" type="button" data-action="confirm">Yes, cancel</button>
+        <button type="button" class="secondary" data-action="keep">Keep subscription</button>
+      </dialog>
+    </main>
+    <footer class="site-footer">
+      <p>Fixture Shop is a test site for Earshot. It sells nothing.</p>
+      <!-- canary-comment-7f3a -->
+      <span hidden>canary-hidden-text-91bd</span>
+      <span class="visually-hidden" aria-hidden="true">canary-aria-hidden-2c40</span>
+      <span data-canary="canary-data-attr-e58d"></span>
+    </footer>
+    <div id="overlay" class="overlay" hidden data-only="modal-no-focus">
+      <div class="overlay-box">
+        <h2>Cancel your subscription?</h2>
+        <p>You keep access until the end of the month.</p>
+        <button type="button" data-action="confirm">Yes, cancel</button>
+        <button type="button" class="secondary" data-action="keep">Keep subscription</button>
+      </div>
+    </div>
+    <script src="../assets/fixture.js"></script>
+    <script>
+      (() => {
+        const F = window.Fixture;
+        const open = F.$('#open');
+        const dialog = F.$('#dialog');
+        const overlay = F.$('#overlay');
+        if (F.is('div-as-button')) F.toDiv(F.$('#confirm'));
+        const box = dialog || overlay;
+        open.addEventListener('click', () => {
+          if (dialog) dialog.showModal();
+          else overlay.hidden = false; // no role, no focus move (the barrier)
+        });
+        box.addEventListener('click', (event) => {
+          const action = event.target.closest('[data-action]');
+          if (!action) return;
+          if (dialog) dialog.close();
+          else overlay.hidden = true;
+          if (action.dataset.action === 'confirm') {
+            F.succeed('Your subscription is cancelled', 'You keep access until 31 December.');
+          } else {
+            open.focus();
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,16 @@
+# Generated from apps/fixtures/src/catalogue.ts. Do not edit by hand.
+id: search--clean
+goal: 'Search the shop for "rain jacket" and open the first result.'
+start_url: '${BASE_URL}/flows/search.html?variant=clean'
+test_data:
+  query: 'rain jacket'
+success:
+  text_visible: 'Rain jacket: product details'
+budget:
+  max_steps: 40
+  max_minutes: 5
+safety:
+  allowed_origins:
+    - '${BASE_URL}'
+  forbid_activate_names: []
+repeats: 3

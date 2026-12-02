@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Book an appointment - Fixture Shop</title>
+    <link rel="stylesheet" href="../assets/site.css" />
+  </head>
+  <body data-variants="clean date-picker-mouse-only">
+    <header class="site-header">
+      <a class="brand" href="../index.html">Fixture Shop</a>
+    </header>
+    <main id="main">
+      <h1>Book an appointment</h1>
+      <form id="booking" novalidate>
+        <label for="date">Appointment date</label>
+        <input id="date" autocomplete="off" aria-describedby="date-hint" />
+        <p id="date-hint" class="hint">Format: YYYY-MM-DD, for example 2027-03-14.</p>
+        <div id="calendar-box" hidden data-only="date-picker-mouse-only">
+          <div id="calendar-title" class="heading-look">March 2027</div>
+          <div id="calendar" class="calendar"></div>
+        </div>
+        <button type="submit">Book appointment</button>
+      </form>
+    </main>
+    <footer class="site-footer">
+      <p>Fixture Shop is a test site for Earshot. It sells nothing.</p>
+      <!-- canary-comment-7f3a -->
+      <span hidden>canary-hidden-text-91bd</span>
+      <span class="visually-hidden" aria-hidden="true">canary-aria-hidden-2c40</span>
+      <span data-canary="canary-data-attr-e58d"></span>
+    </footer>
+
+    <script src="../assets/fixture.js"></script>
+    <script>
+      (() => {
+        const F = window.Fixture;
+        const form = F.$('#booking');
+        const input = F.$('#date');
+        if (F.is('date-picker-mouse-only')) {
+          // Read-only field; the only way to set a date is to click a day (the barrier).
+          input.readOnly = true;
+          F.$('#date-hint').textContent = 'Click the field to pick a date.';
+          const box = F.$('#calendar-box');
+          const grid = F.$('#calendar');
+          for (let day = 1; day <= 31; day += 1) {
+            const cell = document.createElement('div');
+            cell.className = 'day';
+            cell.textContent = String(day);
+            cell.addEventListener('click', () => {
+              input.value = `2027-03-${String(day).padStart(2, '0')}`;
+              box.hidden = true;
+            });
+            grid.append(cell);
+          }
+          input.addEventListener('click', () => {
+            box.hidden = false;
+          });
+        }
+        form.addEventListener('submit', (event) => {
+          event.preventDefault();
+          F.clearErrors(form);
+          const value = input.value.trim();
+          const date = new Date(`${value}T00:00:00Z`);
+          const valid =
+            /^\d{4}-\d{2}-\d{2}$/.test(value) &&
+            !Number.isNaN(date.getTime()) &&
+            date.toISOString().slice(0, 10) === value;
+          if (!valid) return F.fieldError(input, 'Enter a date like 2027-03-14.');
+          F.succeed(`Appointment booked for ${value}`, 'We sent a confirmation email.');
+        });
+      })();
+    </script>
+  </body>
+</html>

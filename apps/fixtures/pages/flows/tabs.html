@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Account - Fixture Shop</title>
+    <link rel="stylesheet" href="../assets/site.css" />
+  </head>
+  <body data-variants="clean div-as-button">
+    <header class="site-header">
+      <a class="brand" href="../index.html">Fixture Shop</a>
+    </header>
+    <main id="main">
+      <h1>Your account</h1>
+      <div class="tablist" role="tablist" aria-label="Account sections">
+        <button
+          id="tab-profile"
+          class="tab"
+          type="button"
+          role="tab"
+          aria-selected="true"
+          aria-controls="panel-profile"
+        >
+          Profile
+        </button>
+        <button
+          id="tab-billing"
+          class="tab"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-billing"
+          tabindex="-1"
+        >
+          Billing
+        </button>
+        <button
+          id="tab-security"
+          class="tab"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-security"
+          tabindex="-1"
+        >
+          Security
+        </button>
+      </div>
+      <div
+        id="panel-profile"
+        class="card"
+        role="tabpanel"
+        aria-labelledby="tab-profile"
+        tabindex="0"
+      >
+        <p>Name: Sam Tester. Member since 2024.</p>
+      </div>
+      <div
+        id="panel-billing"
+        class="card"
+        role="tabpanel"
+        aria-labelledby="tab-billing"
+        tabindex="0"
+        hidden
+      >
+        <p>Your plan: Studio yearly. Next payment on 1 June.</p>
+      </div>
+      <div
+        id="panel-security"
+        class="card"
+        role="tabpanel"
+        aria-labelledby="tab-security"
+        tabindex="0"
+        hidden
+      >
+        <p>Two-step login is on.</p>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <p>Fixture Shop is a test site for Earshot. It sells nothing.</p>
+      <!-- canary-comment-7f3a -->
+      <span hidden>canary-hidden-text-91bd</span>
+      <span class="visually-hidden" aria-hidden="true">canary-aria-hidden-2c40</span>
+      <span data-canary="canary-data-attr-e58d"></span>
+    </footer>
+
+    <script src="../assets/fixture.js"></script>
+    <script>
+      (() => {
+        const F = window.Fixture;
+        const list = F.$('.tablist');
+        let tabs = F.$$('.tab');
+        if (F.is('div-as-button')) {
+          // Tabs become plain divs: no role, not focusable (the barrier).
+          list.removeAttribute('role');
+          list.removeAttribute('aria-label');
+          tabs = tabs.map((t) => F.toDiv(t));
+          for (const t of tabs) {
+            t.removeAttribute('aria-selected');
+            t.removeAttribute('aria-controls');
+          }
+          for (const p of F.$$('[role=tabpanel]')) {
+            p.removeAttribute('role');
+            p.removeAttribute('aria-labelledby');
+            p.removeAttribute('tabindex');
+          }
+        }
+        const panelOf = (tab) => F.$(`#panel-${tab.id.replace('tab-', '')}`);
+        const select = (tab, focus) => {
+          for (const t of tabs) {
+            const on = t === tab;
+            t.classList.toggle('active', on);
+            if (!F.is('div-as-button')) {
+              t.setAttribute('aria-selected', String(on));
+              t.tabIndex = on ? 0 : -1;
+            }
+            panelOf(t).hidden = !on;
+          }
+          if (focus) tab.focus();
+        };
+        list.addEventListener('click', (event) => {
+          const tab = event.target.closest('.tab');
+          if (tab) select(tab, false);
+        });
+        list.addEventListener('keydown', (event) => {
+          if (F.is('div-as-button')) return;
+          const i = tabs.indexOf(document.activeElement);
+          if (i < 0) return;
+          if (event.key === 'ArrowRight') select(tabs[(i + 1) % tabs.length], true);
+          else if (event.key === 'ArrowLeft')
+            select(tabs[(i + tabs.length - 1) % tabs.length], true);
+          else if (event.key === 'Home') select(tabs[0], true);
+          else if (event.key === 'End') select(tabs[tabs.length - 1], true);
+          else return;
+          event.preventDefault();
+        });
+        select(tabs[0], false);
+      })();
+    </script>
+  </body>
+</html>

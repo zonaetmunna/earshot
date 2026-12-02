@@ -1,0 +1,15 @@
+# Generated from apps/fixtures/src/catalogue.ts. Do not edit by hand.
+id: add-to-cart--unannounced-status
+goal: 'Add the blue mug to your cart, then open the cart.'
+start_url: '${BASE_URL}/flows/add-to-cart.html?variant=unannounced-status'
+test_data: {}
+success:
+  text_visible: 'Your cart has 1 item: Blue mug'
+budget:
+  max_steps: 40
+  max_minutes: 5
+safety:
+  allowed_origins:
+    - '${BASE_URL}'
+  forbid_activate_names: []
+repeats: 3

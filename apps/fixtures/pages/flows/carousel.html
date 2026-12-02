@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Offers - Fixture Shop</title>
+    <link rel="stylesheet" href="../assets/site.css" />
+  </head>
+  <body data-variants="clean icon-button-no-name auto-advance">
+    <header class="site-header">
+      <a class="brand" href="../index.html">Fixture Shop</a>
+    </header>
+    <main id="main">
+      <h1>Offers</h1>
+      <section id="carousel" aria-roledescription="carousel" aria-label="Spring offers">
+        <div class="row">
+          <button id="prev" type="button" class="secondary">Previous slide</button>
+          <button id="next" type="button" class="secondary">Next slide</button>
+        </div>
+        <div id="slides" class="slides" aria-live="polite">
+          <div class="slide card" role="group" aria-roledescription="slide" aria-label="1 of 3">
+            <p>Free delivery on orders over 50 EUR.</p>
+          </div>
+          <div
+            class="slide card"
+            role="group"
+            aria-roledescription="slide"
+            aria-label="2 of 3"
+            hidden
+          >
+            <p>New: oak shelves in three sizes.</p>
+          </div>
+          <div
+            class="slide card"
+            role="group"
+            aria-roledescription="slide"
+            aria-label="3 of 3"
+            hidden
+          >
+            <p>Promo code SPRING25: 25% off garden tools.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <p>Fixture Shop is a test site for Earshot. It sells nothing.</p>
+      <!-- canary-comment-7f3a -->
+      <span hidden>canary-hidden-text-91bd</span>
+      <span class="visually-hidden" aria-hidden="true">canary-aria-hidden-2c40</span>
+      <span data-canary="canary-data-attr-e58d"></span>
+    </footer>
+
+    <script src="../assets/fixture.js"></script>
+    <script>
+      (() => {
+        const F = window.Fixture;
+        const slides = F.$$('.slide');
+        const prev = F.$('#prev');
+        const next = F.$('#next');
+        let index = 0;
+        if (F.is('icon-button-no-name')) {
+          F.iconOnly(prev, 'arrow-left');
+          F.iconOnly(next, 'arrow-right');
+        }
+        const show = (i) => {
+          index = (i + slides.length) % slides.length;
+          slides.forEach((s, n) => {
+            s.hidden = n !== index;
+          });
+        };
+        prev.addEventListener('click', () => show(index - 1));
+        next.addEventListener('click', () => show(index + 1));
+        if (F.is('auto-advance')) {
+          // Slides change every 3 seconds and there is no pause button (WCAG 2.2.2).
+          F.$('#slides').setAttribute('aria-live', 'off');
+          setInterval(() => show(index + 1), 3000);
+        }
+        show(0);
+      })();
+    </script>
+  </body>
+</html>

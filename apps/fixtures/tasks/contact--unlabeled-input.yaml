@@ -1,0 +1,18 @@
+# Generated from apps/fixtures/src/catalogue.ts. Do not edit by hand.
+id: contact--unlabeled-input
+goal: 'Send a message to the shop asking about delivery times.'
+start_url: '${BASE_URL}/flows/contact.html?variant=unlabeled-input'
+test_data:
+  name: 'Sam Tester'
+  email: 'sam@example.com'
+  message: 'When do you deliver to Berlin?'
+success:
+  text_visible: 'Thanks, we got your message'
+budget:
+  max_steps: 40
+  max_minutes: 5
+safety:
+  allowed_origins:
+    - '${BASE_URL}'
+  forbid_activate_names: []
+repeats: 3

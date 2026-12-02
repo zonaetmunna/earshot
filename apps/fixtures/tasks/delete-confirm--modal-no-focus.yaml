@@ -1,0 +1,16 @@
+# Generated from apps/fixtures/src/catalogue.ts. Do not edit by hand.
+id: delete-confirm--modal-no-focus
+goal: 'Delete the saved address "Old flat, Main Street 5" and confirm.'
+start_url: '${BASE_URL}/flows/delete-confirm.html?variant=modal-no-focus'
+test_data: {}
+success:
+  text_visible: 'Address deleted: Old flat'
+budget:
+  max_steps: 40
+  max_minutes: 5
+safety:
+  allowed_origins:
+    - '${BASE_URL}'
+  forbid_activate_names:
+    - 'Delete account'
+repeats: 3

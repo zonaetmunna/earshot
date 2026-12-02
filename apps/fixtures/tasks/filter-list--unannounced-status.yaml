@@ -1,0 +1,15 @@
+# Generated from apps/fixtures/src/catalogue.ts. Do not edit by hand.
+id: filter-list--unannounced-status
+goal: 'Show only Garden products, then open "Watering can".'
+start_url: '${BASE_URL}/flows/filter-list.html?variant=unannounced-status'
+test_data: {}
+success:
+  text_visible: 'Watering can: product details'
+budget:
+  max_steps: 40
+  max_minutes: 5
+safety:
+  allowed_origins:
+    - '${BASE_URL}'
+  forbid_activate_names: []
+repeats: 3

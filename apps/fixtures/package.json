@@ -10,6 +10,7 @@
   },
   "scripts": {
     "start": "node src/serve.ts",
+    "generate": "node src/write-generated.ts",
     "typecheck": "tsc -p tsconfig.json",
     "test": "vitest run --passWithNoTests"
   },

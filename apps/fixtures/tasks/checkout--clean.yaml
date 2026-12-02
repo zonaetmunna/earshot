@@ -1,0 +1,19 @@
+# Generated from apps/fixtures/src/catalogue.ts. Do not edit by hand.
+id: checkout--clean
+goal: 'Check out as a guest: enter your name, street and postcode, then place the order. If the site says the postcode is wrong, use the corrected postcode.'
+start_url: '${BASE_URL}/flows/checkout.html?variant=clean'
+test_data:
+  name: 'Sam Tester'
+  street: 'Main Street 5'
+  postcode: '1011'
+  corrected_postcode: '10115'
+success:
+  text_visible: 'Order placed. Thank you'
+budget:
+  max_steps: 60
+  max_minutes: 5
+safety:
+  allowed_origins:
+    - '${BASE_URL}'
+  forbid_activate_names: []
+repeats: 3

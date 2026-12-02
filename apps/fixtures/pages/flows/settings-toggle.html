@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Notification settings - Fixture Shop</title>
+    <link rel="stylesheet" href="../assets/site.css" />
+  </head>
+  <body data-variants="clean div-as-button label-mismatch">
+    <header class="site-header">
+      <a class="brand" href="../index.html">Fixture Shop</a>
+    </header>
+    <main id="main">
+      <h1>Notification settings</h1>
+      <p>Choose how we contact you about your orders.</p>
+      <div class="row">
+        <button
+          id="email-switch"
+          type="button"
+          class="switch"
+          role="switch"
+          aria-checked="false"
+          data-on-label="Option A"
+        >
+          Email notifications
+        </button>
+        <button
+          id="sms-switch"
+          type="button"
+          class="switch"
+          role="switch"
+          aria-checked="false"
+          data-on-label="Option B"
+        >
+          SMS notifications
+        </button>
+      </div>
+      <button id="save" type="button">Save settings</button>
+    </main>
+    <footer class="site-footer">
+      <p>Fixture Shop is a test site for Earshot. It sells nothing.</p>
+      <!-- canary-comment-7f3a -->
+      <span hidden>canary-hidden-text-91bd</span>
+      <span class="visually-hidden" aria-hidden="true">canary-aria-hidden-2c40</span>
+      <span data-canary="canary-data-attr-e58d"></span>
+    </footer>
+
+    <script src="../assets/fixture.js"></script>
+    <script>
+      (() => {
+        const F = window.Fixture;
+        let switches = F.$$('.switch');
+        if (F.is('div-as-button')) switches = switches.map((s) => F.toDiv(s));
+        if (F.is('label-mismatch')) {
+          for (const s of switches) s.setAttribute('aria-label', s.dataset.onLabel);
+        }
+        const state = new Map(switches.map((s) => [s.id, false]));
+        for (const s of switches) {
+          s.addEventListener('click', () => {
+            const on = !state.get(s.id);
+            state.set(s.id, on);
+            s.classList.toggle('on', on);
+            if (!F.is('div-as-button')) s.setAttribute('aria-checked', String(on));
+          });
+        }
+        F.$('#save').addEventListener('click', () => {
+          const email = state.get('email-switch') ? 'on' : 'off';
+          F.succeed(`Settings saved: email notifications ${email}`);
+        });
+      })();
+    </script>
+  </body>
+</html>

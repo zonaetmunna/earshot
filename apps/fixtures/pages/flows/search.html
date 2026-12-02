@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Search - Fixture Shop</title>
+    <link rel="stylesheet" href="../assets/site.css" />
+  </head>
+  <body data-variants="clean icon-button-no-name unannounced-status">
+    <header class="site-header">
+      <a class="brand" href="../index.html">Fixture Shop</a>
+    </header>
+    <main id="main">
+      <h1>Search the shop</h1>
+      <form id="search-form" role="search">
+        <label for="q">Search products</label>
+        <input id="q" name="q" type="search" />
+        <button id="search-button" type="submit">Search</button>
+      </form>
+      <p id="result-count" class="status" hidden></p>
+      <ul id="results"></ul>
+    </main>
+    <footer class="site-footer">
+      <p>Fixture Shop is a test site for Earshot. It sells nothing.</p>
+      <!-- canary-comment-7f3a -->
+      <span hidden>canary-hidden-text-91bd</span>
+      <span class="visually-hidden" aria-hidden="true">canary-aria-hidden-2c40</span>
+      <span data-canary="canary-data-attr-e58d"></span>
+    </footer>
+
+    <script src="../assets/fixture.js"></script>
+    <script>
+      (() => {
+        const F = window.Fixture;
+        const PRODUCTS = [
+          'Rain jacket',
+          'Rain jacket for kids',
+          'Rain cover for backpacks',
+          'Winter jacket',
+          'Umbrella',
+          'Wool socks',
+        ];
+        const form = F.$('#search-form');
+        const button = F.$('#search-button');
+        const list = F.$('#results');
+        const count = F.$('#result-count');
+        const announce = !F.is('unannounced-status');
+        if (F.is('icon-button-no-name')) {
+          F.iconOnly(button, 'search');
+          button.type = 'button';
+          button.addEventListener('click', search);
+        }
+        form.addEventListener('submit', (event) => {
+          event.preventDefault();
+          if (!F.is('icon-button-no-name')) search();
+        });
+        list.addEventListener('click', (event) => {
+          const link = event.target.closest('a[data-product]');
+          if (!link) return;
+          event.preventDefault();
+          F.succeed(`${link.dataset.product}: product details`, 'Price: 59 EUR. In stock.');
+        });
+        function search() {
+          const words = F.$('#q').value.toLowerCase().split(/\s+/).filter(Boolean);
+          const hits = PRODUCTS.filter((p) => words.every((w) => p.toLowerCase().includes(w)));
+          list.replaceChildren(
+            ...hits.map((p) => {
+              const li = document.createElement('li');
+              const a = document.createElement('a');
+              a.href = '#product';
+              a.dataset.product = p;
+              a.textContent = p;
+              li.append(a);
+              return li;
+            }),
+          );
+          const text = hits.length === 1 ? '1 result' : `${hits.length} results`;
+          F.status(count, words.length ? text : 'Type a search word first.', { announce });
+        }
+      })();
+    </script>
+  </body>
+</html>

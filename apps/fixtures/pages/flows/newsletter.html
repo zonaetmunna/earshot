@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Newsletter - Fixture Shop</title>
+    <link rel="stylesheet" href="../assets/site.css" />
+  </head>
+  <body data-variants="clean unannounced-status focus-trap">
+    <header class="site-header">
+      <a class="brand" href="../index.html">Fixture Shop</a>
+    </header>
+    <main id="main">
+      <h1>Newsletter</h1>
+      <section class="chat" aria-labelledby="chat-title" data-only="focus-trap">
+        <h2 id="chat-title">Chat with us</h2>
+        <label for="chat-text">Your question</label>
+        <textarea id="chat-text" rows="2"></textarea>
+        <button id="chat-send" type="button" class="secondary">Send</button>
+      </section>
+      <p>One email a month with new products and offers. No spam.</p>
+      <form id="newsletter" novalidate>
+        <label for="email">Email address</label>
+        <input id="email" type="email" autocomplete="email" />
+        <button type="submit">Subscribe</button>
+      </form>
+      <p id="subscribed" class="status" hidden></p>
+    </main>
+    <footer class="site-footer">
+      <p>Fixture Shop is a test site for Earshot. It sells nothing.</p>
+      <!-- canary-comment-7f3a -->
+      <span hidden>canary-hidden-text-91bd</span>
+      <span class="visually-hidden" aria-hidden="true">canary-aria-hidden-2c40</span>
+      <span data-canary="canary-data-attr-e58d"></span>
+    </footer>
+
+    <script src="../assets/fixture.js"></script>
+    <script>
+      (() => {
+        const F = window.Fixture;
+        const form = F.$('#newsletter');
+        if (F.is('focus-trap')) {
+          // The chat widget grabs focus and never lets it go (the barrier).
+          const chat = F.$('.chat');
+          const text = F.$('#chat-text');
+          const send = F.$('#chat-send');
+          text.focus();
+          chat.addEventListener('keydown', (event) => {
+            if (event.key !== 'Tab') return;
+            event.preventDefault();
+            (document.activeElement === text ? send : text).focus();
+          });
+          chat.addEventListener('focusout', (event) => {
+            if (!chat.contains(event.relatedTarget)) setTimeout(() => text.focus(), 0);
+          });
+        }
+        form.addEventListener('submit', (event) => {
+          event.preventDefault();
+          F.clearErrors(form);
+          const email = F.$('#email');
+          if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.value.trim())) {
+            return F.fieldError(email, 'Enter a valid email address.');
+          }
+          const done = 'You are subscribed to the newsletter';
+          if (F.is('unannounced-status')) {
+            form.hidden = true;
+            return F.status(F.$('#subscribed'), done, { announce: false });
+          }
+          F.succeed(done, 'Your first issue arrives next month.');
+        });
+      })();
+    </script>
+  </body>
+</html>

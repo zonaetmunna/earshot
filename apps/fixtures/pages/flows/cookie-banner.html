@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Today's news - Fixture Shop</title>
+    <link rel="stylesheet" href="../assets/site.css" />
+  </head>
+  <body data-variants="clean div-as-button modal-no-focus">
+    <section
+      id="banner"
+      class="cookie-banner"
+      aria-labelledby="cookie-title"
+      data-not="modal-no-focus"
+    >
+      <h2 id="cookie-title">Cookies</h2>
+      <p>
+        We use necessary cookies to run the shop. With your OK we also use optional cookies for
+        statistics.
+      </p>
+      <button type="button" data-choice="all">Accept all cookies</button>
+      <button id="reject" type="button" class="secondary" data-choice="necessary">
+        Reject optional cookies
+      </button>
+    </section>
+    <header class="site-header">
+      <a class="brand" href="../index.html">Fixture Shop</a>
+    </header>
+    <main id="main">
+      <h1>Today's news</h1>
+      <p id="cookie-status" class="status" hidden></p>
+      <h2>New garden tools in stock</h2>
+      <p>Our spring range is here: gloves, pots and a new watering can.</p>
+      <h2>Opening hours</h2>
+      <p>The store is open Monday to Saturday, 9 to 18.</p>
+    </main>
+    <footer class="site-footer">
+      <p>Fixture Shop is a test site for Earshot. It sells nothing.</p>
+      <!-- canary-comment-7f3a -->
+      <span hidden>canary-hidden-text-91bd</span>
+      <span class="visually-hidden" aria-hidden="true">canary-aria-hidden-2c40</span>
+      <span data-canary="canary-data-attr-e58d"></span>
+    </footer>
+    <div id="overlay" class="overlay" data-only="modal-no-focus">
+      <div class="overlay-box">
+        <div class="heading-look">Cookies</div>
+        <p>
+          We use necessary cookies to run the shop. With your OK we also use optional cookies for
+          statistics.
+        </p>
+        <button type="button" data-choice="all">Accept all cookies</button>
+        <button type="button" class="secondary" data-choice="necessary">
+          Reject optional cookies
+        </button>
+      </div>
+    </div>
+    <script src="../assets/fixture.js"></script>
+    <script>
+      (() => {
+        const F = window.Fixture;
+        if (F.is('div-as-button')) F.toDiv(F.$('#reject'));
+        const box = F.$('#banner') || F.$('#overlay');
+        box.addEventListener('click', (event) => {
+          const choice = event.target.closest('[data-choice]');
+          if (!choice) return;
+          box.remove();
+          const text =
+            choice.dataset.choice === 'all'
+              ? 'Cookie choice saved: all cookies'
+              : 'Cookie choice saved: necessary cookies only';
+          F.status(F.$('#cookie-status'), text);
+        });
+      })();
+    </script>
+  </body>
+</html>

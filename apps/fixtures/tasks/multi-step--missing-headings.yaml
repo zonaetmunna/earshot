@@ -1,0 +1,18 @@
+# Generated from apps/fixtures/src/catalogue.ts. Do not edit by hand.
+id: multi-step--missing-headings
+goal: 'Apply for a library card: fill in all three steps and send the application.'
+start_url: '${BASE_URL}/flows/multi-step.html?variant=missing-headings'
+test_data:
+  name: 'Sam Tester'
+  email: 'sam@example.com'
+  street: 'Main Street 5'
+success:
+  text_visible: 'Application sent. Your library card is on its way'
+budget:
+  max_steps: 60
+  max_minutes: 5
+safety:
+  allowed_origins:
+    - '${BASE_URL}'
+  forbid_activate_names: []
+repeats: 3

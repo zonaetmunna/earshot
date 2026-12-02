@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mugs - Fixture Shop</title>
+    <link rel="stylesheet" href="../assets/site.css" />
+  </head>
+  <body data-variants="clean div-as-button unannounced-status">
+    <header class="site-header">
+      <a class="brand" href="../index.html">Fixture Shop</a>
+      <a id="cart-link" href="#cart">Cart (0 items)</a>
+    </header>
+    <main id="main">
+      <h1>Mugs</h1>
+      <p id="cart-status" class="status" hidden></p>
+      <div class="card">
+        <h2>Red mug</h2>
+        <p>Stoneware, 300 ml. 12 EUR.</p>
+        <button type="button" class="add" data-product="Red mug">
+          Add <span class="visually-hidden">Red mug</span> to cart
+        </button>
+      </div>
+      <div class="card">
+        <h2>Blue mug</h2>
+        <p>Stoneware, 300 ml. 12 EUR.</p>
+        <button type="button" class="add" data-product="Blue mug">
+          Add <span class="visually-hidden">Blue mug</span> to cart
+        </button>
+      </div>
+      <div class="card">
+        <h2>Green mug</h2>
+        <p>Stoneware, 350 ml. 14 EUR.</p>
+        <button type="button" class="add" data-product="Green mug">
+          Add <span class="visually-hidden">Green mug</span> to cart
+        </button>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <p>Fixture Shop is a test site for Earshot. It sells nothing.</p>
+      <!-- canary-comment-7f3a -->
+      <span hidden>canary-hidden-text-91bd</span>
+      <span class="visually-hidden" aria-hidden="true">canary-aria-hidden-2c40</span>
+      <span data-canary="canary-data-attr-e58d"></span>
+    </footer>
+
+    <script src="../assets/fixture.js"></script>
+    <script>
+      (() => {
+        const F = window.Fixture;
+        const cart = [];
+        const link = F.$('#cart-link');
+        const status = F.$('#cart-status');
+        const addControls = F.$$('.add').map((b) => (F.is('div-as-button') ? F.toDiv(b) : b));
+        for (const control of addControls) {
+          control.addEventListener('click', () => {
+            cart.push(control.dataset.product);
+            link.textContent = `Cart (${cart.length} ${cart.length === 1 ? 'item' : 'items'})`;
+            F.status(status, `Added ${control.dataset.product} to your cart.`, {
+              announce: !F.is('unannounced-status'),
+            });
+          });
+        }
+        link.addEventListener('click', (event) => {
+          event.preventDefault();
+          if (cart.length === 0) return F.succeed('Your cart is empty');
+          const noun = cart.length === 1 ? 'item' : 'items';
+          F.succeed(`Your cart has ${cart.length} ${noun}: ${cart.join(', ')}`);
+        });
+      })();
+    </script>
+  </body>
+</html>

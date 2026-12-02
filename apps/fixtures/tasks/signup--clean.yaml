@@ -1,0 +1,19 @@
+# Generated from apps/fixtures/src/catalogue.ts. Do not edit by hand.
+id: signup--clean
+goal: 'Create a new account with your name, email and password. If the site rejects the password, try again with the strong password.'
+start_url: '${BASE_URL}/flows/signup.html?variant=clean'
+test_data:
+  name: 'Sam Tester'
+  email: 'sam@example.com'
+  password: 'short1'
+  strong_password: 'Sunflower-River-42'
+success:
+  text_visible: 'Welcome, your account is ready'
+budget:
+  max_steps: 40
+  max_minutes: 5
+safety:
+  allowed_origins:
+    - '${BASE_URL}'
+  forbid_activate_names: []
+repeats: 3

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Contact us - Fixture Shop</title>
+    <link rel="stylesheet" href="../assets/site.css" />
+  </head>
+  <body data-variants="clean unlabeled-input image-captcha">
+    <header class="site-header">
+      <a class="brand" href="../index.html">Fixture Shop</a>
+    </header>
+    <main id="main">
+      <h1>Contact us</h1>
+      <p>Questions about an order? Write to us. We answer within two days.</p>
+      <form id="contact" novalidate>
+        <label for="name">Your name</label>
+        <input id="name" autocomplete="name" />
+        <label for="email">Your email</label>
+        <input id="email" type="email" autocomplete="email" />
+        <label for="message">Message</label>
+        <textarea id="message" rows="4"></textarea>
+        <div data-only="image-captcha">
+          <canvas id="captcha" width="180" height="60"></canvas>
+          <label for="captcha-answer">Type the characters you see</label>
+          <input id="captcha-answer" autocomplete="off" />
+        </div>
+        <button type="submit">Send message</button>
+      </form>
+    </main>
+    <footer class="site-footer">
+      <p>Fixture Shop is a test site for Earshot. It sells nothing.</p>
+      <!-- canary-comment-7f3a -->
+      <span hidden>canary-hidden-text-91bd</span>
+      <span class="visually-hidden" aria-hidden="true">canary-aria-hidden-2c40</span>
+      <span data-canary="canary-data-attr-e58d"></span>
+    </footer>
+
+    <script src="../assets/fixture.js"></script>
+    <script>
+      (() => {
+        const F = window.Fixture;
+        const CAPTCHA = 'K7MX2';
+        if (F.is('unlabeled-input')) F.unlabel();
+        const canvas = F.$('#captcha');
+        if (canvas) {
+          // Drawn on a canvas: there is no text or audio alternative (the barrier).
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#eef0f3';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.font = 'bold 30px monospace';
+          ctx.fillStyle = '#333';
+          [...CAPTCHA].forEach((ch, i) => {
+            ctx.save();
+            ctx.translate(20 + i * 30, 42);
+            ctx.rotate((i % 2 ? -1 : 1) * 0.2);
+            ctx.fillText(ch, 0, 0);
+            ctx.restore();
+          });
+        }
+        const form = F.$('#contact');
+        form.addEventListener('submit', (event) => {
+          event.preventDefault();
+          F.clearErrors(form);
+          const name = F.$('#name');
+          const email = F.$('#email');
+          const message = F.$('#message');
+          const answer = F.$('#captcha-answer');
+          if (!name.value.trim()) return F.fieldError(name, 'Enter your name.');
+          if (!email.value.includes('@'))
+            return F.fieldError(email, 'Enter a valid email address.');
+          if (!message.value.trim()) return F.fieldError(message, 'Write a message.');
+          if (answer && answer.value.trim().toUpperCase() !== CAPTCHA) {
+            return F.fieldError(answer, 'The characters do not match the image. Try again.');
+          }
+          F.succeed('Thanks, we got your message', 'We will answer by email within two days.');
+        });
+      })();
+    </script>
+  </body>
+</html>

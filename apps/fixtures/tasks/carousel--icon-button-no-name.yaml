@@ -1,0 +1,15 @@
+# Generated from apps/fixtures/src/catalogue.ts. Do not edit by hand.
+id: carousel--icon-button-no-name
+goal: 'Find the promo code on the third slide of the offers carousel.'
+start_url: '${BASE_URL}/flows/carousel.html?variant=icon-button-no-name'
+test_data: {}
+success:
+  text_visible: 'Promo code SPRING25'
+budget:
+  max_steps: 40
+  max_minutes: 5
+safety:
+  allowed_origins:
+    - '${BASE_URL}'
+  forbid_activate_names: []
+repeats: 3

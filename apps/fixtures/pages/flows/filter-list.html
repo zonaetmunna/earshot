@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Products - Fixture Shop</title>
+    <link rel="stylesheet" href="../assets/site.css" />
+  </head>
+  <body data-variants="clean custom-select-no-aria unannounced-status">
+    <header class="site-header">
+      <a class="brand" href="../index.html">Fixture Shop</a>
+    </header>
+    <main id="main">
+      <h1>All products</h1>
+      <fieldset id="category-radios" data-not="custom-select-no-aria">
+        <legend>Category</legend>
+        <label><input type="radio" name="category" value="all" checked /> All</label>
+        <label><input type="radio" name="category" value="kitchen" /> Kitchen</label>
+        <label><input type="radio" name="category" value="garden" /> Garden</label>
+        <label><input type="radio" name="category" value="office" /> Office</label>
+      </fieldset>
+      <div id="category-fake" data-only="custom-select-no-aria">
+        <div class="label-look">Category</div>
+        <div id="fake-value" class="btn-look secondary">All categories</div>
+        <div id="fake-list" class="fake-list" hidden>
+          <div class="fake-option" data-value="all">All</div>
+          <div class="fake-option" data-value="kitchen">Kitchen</div>
+          <div class="fake-option" data-value="garden">Garden</div>
+          <div class="fake-option" data-value="office">Office</div>
+        </div>
+      </div>
+      <p id="count" class="status"></p>
+      <ul id="products"></ul>
+    </main>
+    <footer class="site-footer">
+      <p>Fixture Shop is a test site for Earshot. It sells nothing.</p>
+      <!-- canary-comment-7f3a -->
+      <span hidden>canary-hidden-text-91bd</span>
+      <span class="visually-hidden" aria-hidden="true">canary-aria-hidden-2c40</span>
+      <span data-canary="canary-data-attr-e58d"></span>
+    </footer>
+
+    <script src="../assets/fixture.js"></script>
+    <script>
+      (() => {
+        const F = window.Fixture;
+        const PRODUCTS = [
+          ['Coffee grinder', 'kitchen'],
+          ['Desk lamp', 'office'],
+          ['Bread knife', 'kitchen'],
+          ['Notebook', 'office'],
+          ['Teapot', 'kitchen'],
+          ['Stapler', 'office'],
+          ['Garden gloves', 'garden'],
+          ['Watering can', 'garden'],
+          ['Plant pot', 'garden'],
+        ];
+        const PAGE = 4;
+        const list = F.$('#products');
+        const count = F.$('#count');
+        const announce = !F.is('unannounced-status');
+        function render(category, speak) {
+          const all = PRODUCTS.filter(([, c]) => category === 'all' || c === category);
+          const shown = all.slice(0, PAGE);
+          list.replaceChildren(
+            ...shown.map(([name]) => {
+              const li = document.createElement('li');
+              const a = document.createElement('a');
+              a.href = '#product';
+              a.dataset.product = name;
+              a.textContent = name;
+              li.append(a);
+              return li;
+            }),
+          );
+          const text = `Showing ${shown.length} of ${PRODUCTS.length} products.`;
+          if (speak) F.status(count, text, { announce });
+          else count.textContent = text;
+        }
+        list.addEventListener('click', (event) => {
+          const a = event.target.closest('a[data-product]');
+          if (!a) return;
+          event.preventDefault();
+          F.succeed(`${a.dataset.product}: product details`, 'Price: 9 EUR.');
+        });
+        for (const radio of F.$$('input[name=category]')) {
+          radio.addEventListener('change', () => render(radio.value, true));
+        }
+        const fakeValue = F.$('#fake-value');
+        if (fakeValue) {
+          // Mouse-only fake dropdown (the barrier): no roles, no state, no keyboard.
+          const fakeList = F.$('#fake-list');
+          fakeValue.addEventListener('click', () => {
+            fakeList.hidden = !fakeList.hidden;
+          });
+          fakeList.addEventListener('click', (event) => {
+            const option = event.target.closest('.fake-option');
+            if (!option) return;
+            fakeValue.textContent = option.textContent;
+            fakeList.hidden = true;
+            render(option.dataset.value, true);
+          });
+        }
+        render('all', false);
+      })();
+    </script>
+  </body>
+</html>

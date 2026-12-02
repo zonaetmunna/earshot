@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Shelves - Fixture Shop</title>
+    <link rel="stylesheet" href="../assets/site.css" />
+  </head>
+  <body data-variants="clean icon-button-no-name wrong-reading-order">
+    <header class="site-header">
+      <a class="brand" href="../index.html">Fixture Shop</a>
+    </header>
+    <main id="main">
+      <div id="stack" class="stack">
+        <h1 id="title" style="order: 1">Shelves and storage</h1>
+        <ul id="products" style="order: 2"></ul>
+        <nav id="pager" aria-label="Pages" class="row" style="order: 3">
+          <button id="prev" type="button" class="secondary">Previous page</button>
+          <span id="page-label">Page 1 of 3</span>
+          <button id="next" type="button" class="secondary">Next page</button>
+        </nav>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <p>Fixture Shop is a test site for Earshot. It sells nothing.</p>
+      <!-- canary-comment-7f3a -->
+      <span hidden>canary-hidden-text-91bd</span>
+      <span class="visually-hidden" aria-hidden="true">canary-aria-hidden-2c40</span>
+      <span data-canary="canary-data-attr-e58d"></span>
+    </footer>
+
+    <script src="../assets/fixture.js"></script>
+    <script>
+      (() => {
+        const F = window.Fixture;
+        const PRODUCTS = [
+          'Wall shelf',
+          'Corner shelf',
+          'Shoe rack',
+          'Book stand',
+          'Storage box',
+          'Coat hook',
+          'Bamboo shelf',
+          'Wine rack',
+          'Metal shelf',
+          'Oak shelf',
+          'Pine crate',
+          'Wall basket',
+        ];
+        const PER_PAGE = 4;
+        const pages = Math.ceil(PRODUCTS.length / PER_PAGE);
+        let page = 1;
+        const list = F.$('#products');
+        const label = F.$('#page-label');
+        const prev = F.$('#prev');
+        const next = F.$('#next');
+        if (F.is('icon-button-no-name')) {
+          F.iconOnly(prev, 'arrow-left');
+          F.iconOnly(next, 'arrow-right');
+        }
+        if (F.is('wrong-reading-order')) {
+          // Visually the pager stays at the bottom (CSS order); in the DOM it comes first.
+          F.$('#stack').prepend(F.$('#pager'));
+        }
+        function render(speak) {
+          const items = PRODUCTS.slice((page - 1) * PER_PAGE, page * PER_PAGE);
+          list.replaceChildren(
+            ...items.map((name) => {
+              const li = document.createElement('li');
+              const a = document.createElement('a');
+              a.href = '#product';
+              a.dataset.product = name;
+              a.textContent = name;
+              li.append(a);
+              return li;
+            }),
+          );
+          label.textContent = `Page ${page} of ${pages}`;
+          if (speak) F.announce(`Page ${page} of ${pages}`);
+        }
+        prev.addEventListener('click', () => {
+          if (page > 1) page -= 1;
+          render(true);
+        });
+        next.addEventListener('click', () => {
+          if (page < pages) page += 1;
+          render(true);
+        });
+        list.addEventListener('click', (event) => {
+          const a = event.target.closest('a[data-product]');
+          if (!a) return;
+          event.preventDefault();
+          F.succeed(`${a.dataset.product}: product details`, 'Solid oak, 80 cm. 89 EUR.');
+        });
+        render(false);
+      })();
+    </script>
+  </body>
+</html>

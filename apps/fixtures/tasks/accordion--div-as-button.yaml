@@ -1,0 +1,15 @@
+# Generated from apps/fixtures/src/catalogue.ts. Do not edit by hand.
+id: accordion--div-as-button
+goal: 'Find out in the FAQ how many days you have to return an item.'
+start_url: '${BASE_URL}/flows/accordion.html?variant=div-as-button'
+test_data: {}
+success:
+  text_visible: 'You have 30 days to return an item'
+budget:
+  max_steps: 40
+  max_minutes: 5
+safety:
+  allowed_origins:
+    - '${BASE_URL}'
+  forbid_activate_names: []
+repeats: 3

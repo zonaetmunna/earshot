@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Upload documents - Fixture Shop</title>
+    <link rel="stylesheet" href="../assets/site.css" />
+  </head>
+  <body data-variants="clean icon-button-no-name unannounced-status">
+    <header class="site-header">
+      <a class="brand" href="../index.html">Fixture Shop</a>
+    </header>
+    <main id="main">
+      <h1>Upload documents</h1>
+      <p>We need a proof of ID. Choose one of your saved files.</p>
+      <fieldset>
+        <legend>Your saved files</legend>
+        <label
+          ><input type="radio" name="file" value="bank-statement.pdf" /> bank-statement.pdf</label
+        >
+        <label
+          ><input type="radio" name="file" value="passport-scan.pdf" /> passport-scan.pdf</label
+        >
+        <label
+          ><input type="radio" name="file" value="holiday-photo.jpg" /> holiday-photo.jpg</label
+        >
+      </fieldset>
+      <button id="upload" type="button">Upload selected file</button>
+      <p id="upload-status" class="status" hidden></p>
+      <div id="upload-errors"></div>
+      <button id="submit-docs" type="button">Submit documents</button>
+    </main>
+    <footer class="site-footer">
+      <p>Fixture Shop is a test site for Earshot. It sells nothing.</p>
+      <!-- canary-comment-7f3a -->
+      <span hidden>canary-hidden-text-91bd</span>
+      <span class="visually-hidden" aria-hidden="true">canary-aria-hidden-2c40</span>
+      <span data-canary="canary-data-attr-e58d"></span>
+    </footer>
+
+    <script src="../assets/fixture.js"></script>
+    <script>
+      (() => {
+        const F = window.Fixture;
+        const upload = F.$('#upload');
+        const status = F.$('#upload-status');
+        const errors = F.$('#upload-errors');
+        let uploaded = null;
+        if (F.is('icon-button-no-name')) F.iconOnly(upload, 'cloud');
+        const error = (text) => {
+          errors.replaceChildren();
+          const p = document.createElement('p');
+          p.className = 'error';
+          p.textContent = text;
+          errors.append(p);
+          F.announce(text, { assertive: true });
+        };
+        upload.addEventListener('click', () => {
+          const chosen = F.$('input[name=file]:checked');
+          if (!chosen) return error('Choose a file first.');
+          errors.replaceChildren();
+          F.status(status, `Uploading ${chosen.value}...`, {
+            announce: !F.is('unannounced-status'),
+          });
+          setTimeout(() => {
+            uploaded = chosen.value;
+            F.status(status, `Upload complete: ${uploaded}`, {
+              announce: !F.is('unannounced-status'),
+            });
+          }, 400);
+        });
+        F.$('#submit-docs').addEventListener('click', () => {
+          if (!uploaded) return error('Upload your proof of ID first.');
+          if (uploaded !== 'passport-scan.pdf') return error('This file is not a proof of ID.');
+          F.succeed('Documents submitted', 'We check them within one day.');
+        });
+      })();
+    </script>
+  </body>
+</html>

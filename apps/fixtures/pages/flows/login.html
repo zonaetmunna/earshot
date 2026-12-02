@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Log in - Fixture Shop</title>
+    <link rel="stylesheet" href="../assets/site.css" />
+  </head>
+  <body data-variants="clean icon-button-no-name label-mismatch">
+    <header class="site-header">
+      <a class="brand" href="../index.html">Fixture Shop</a>
+    </header>
+    <main id="main">
+      <h1>Log in</h1>
+      <form id="login" novalidate>
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="username" />
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" />
+        <div id="form-errors"></div>
+        <button id="submit" type="submit">Sign in</button>
+      </form>
+    </main>
+    <footer class="site-footer">
+      <p>Fixture Shop is a test site for Earshot. It sells nothing.</p>
+      <!-- canary-comment-7f3a -->
+      <span hidden>canary-hidden-text-91bd</span>
+      <span class="visually-hidden" aria-hidden="true">canary-aria-hidden-2c40</span>
+      <span data-canary="canary-data-attr-e58d"></span>
+    </footer>
+
+    <script src="../assets/fixture.js"></script>
+    <script>
+      (() => {
+        const F = window.Fixture;
+        const form = F.$('#login');
+        const submit = F.$('#submit');
+        if (F.is('label-mismatch')) submit.setAttribute('aria-label', 'Submit credentials');
+        if (F.is('icon-button-no-name')) {
+          // Only a click on the nameless icon button logs in. Enter in a field does nothing.
+          F.iconOnly(submit, 'arrow-right');
+          submit.type = 'button';
+          submit.addEventListener('click', () => login());
+        }
+        form.addEventListener('submit', (event) => {
+          event.preventDefault();
+          if (!F.is('icon-button-no-name')) login();
+        });
+        function login() {
+          F.clearErrors(form);
+          const email = F.$('#email');
+          const password = F.$('#password');
+          if (!email.value.includes('@')) return F.fieldError(email, 'Enter your email address.');
+          if (!password.value) return F.fieldError(password, 'Enter your password.');
+          F.succeed(`Signed in as ${email.value.trim()}`, 'You have no open orders.');
+        }
+      })();
+    </script>
+  </body>
+</html>

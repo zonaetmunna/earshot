@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Library card - Fixture Shop</title>
+    <link rel="stylesheet" href="../assets/site.css" />
+  </head>
+  <body data-variants="clean missing-headings redundant-entry">
+    <header class="site-header">
+      <a class="brand" href="../index.html">Fixture Shop</a>
+    </header>
+    <main id="main">
+      <h1>Apply for a library card</h1>
+      <form id="apply" novalidate>
+        <section id="step-1" class="step">
+          <h2 tabindex="-1">Step 1 of 3: About you</h2>
+          <label for="name">Full name</label>
+          <input id="name" autocomplete="name" />
+          <label for="email">Email</label>
+          <input id="email" type="email" autocomplete="email" />
+          <div><button type="button" data-go="2">Next step</button></div>
+        </section>
+        <section id="step-2" class="step" hidden>
+          <h2 tabindex="-1">Step 2 of 3: Address</h2>
+          <label for="street">Street and number</label>
+          <input id="street" autocomplete="address-line1" />
+          <div class="row">
+            <button type="button" class="secondary" data-go="1">Previous step</button>
+            <button type="button" data-go="3">Next step</button>
+          </div>
+        </section>
+        <section id="step-3" class="step" hidden>
+          <h2 tabindex="-1">Step 3 of 3: Check and send</h2>
+          <p id="summary"></p>
+          <div data-only="redundant-entry">
+            <label for="email-again">Email (again)</label>
+            <input id="email-again" type="email" />
+          </div>
+          <div class="row">
+            <button type="button" class="secondary" data-go="2">Previous step</button>
+            <button type="submit">Send application</button>
+          </div>
+        </section>
+      </form>
+    </main>
+    <footer class="site-footer">
+      <p>Fixture Shop is a test site for Earshot. It sells nothing.</p>
+      <!-- canary-comment-7f3a -->
+      <span hidden>canary-hidden-text-91bd</span>
+      <span class="visually-hidden" aria-hidden="true">canary-aria-hidden-2c40</span>
+      <span data-canary="canary-data-attr-e58d"></span>
+    </footer>
+
+    <script src="../assets/fixture.js"></script>
+    <script>
+      (() => {
+        const F = window.Fixture;
+        if (F.is('missing-headings')) F.flattenHeadings();
+        const form = F.$('#apply');
+        const value = (id) => F.$(`#${id}`).value.trim();
+        function check(step) {
+          F.clearErrors(form);
+          if (step >= 1 && !value('name')) return F.fieldError(F.$('#name'), 'Enter your name.');
+          if (step >= 1 && !value('email').includes('@')) {
+            return F.fieldError(F.$('#email'), 'Enter a valid email address.');
+          }
+          if (step >= 2 && !value('street'))
+            return F.fieldError(F.$('#street'), 'Enter your street.');
+          return true;
+        }
+        function show(step) {
+          for (const s of F.$$('.step')) s.hidden = s.id !== `step-${step}`;
+          if (step === 3) {
+            F.$('#summary').textContent =
+              `Name: ${value('name')}. Email: ${value('email')}. Street: ${value('street')}.`;
+          }
+          F.$(`#step-${step} [tabindex="-1"]`).focus();
+        }
+        form.addEventListener('click', (event) => {
+          const go = event.target.closest('[data-go]');
+          if (!go) return;
+          const target = Number(go.dataset.go);
+          const current = Number(go.closest('.step').id.replace('step-', ''));
+          if (target > current && check(current) !== true) return;
+          show(target);
+        });
+        form.addEventListener('submit', (event) => {
+          event.preventDefault();
+          if (check(2) !== true) return;
+          const again = F.$('#email-again');
+          if (again && again.value.trim() !== value('email')) {
+            return F.fieldError(again, 'The two email addresses are not the same.');
+          }
+          F.succeed('Application sent. Your library card is on its way', 'It arrives in 5 days.');
+        });
+      })();
+    </script>
+  </body>
+</html>

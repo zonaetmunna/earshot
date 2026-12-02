@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Saved addresses - Fixture Shop</title>
+    <link rel="stylesheet" href="../assets/site.css" />
+  </head>
+  <body data-variants="clean icon-button-no-name modal-no-focus">
+    <header class="site-header">
+      <a class="brand" href="../index.html">Fixture Shop</a>
+    </header>
+    <main id="main">
+      <h1>Saved addresses</h1>
+      <p id="address-status" class="status" hidden></p>
+      <ul id="addresses">
+        <li class="card" data-label="Home">
+          Home, Park Road 12
+          <button type="button" class="delete secondary">Delete Home</button>
+        </li>
+        <li class="card" data-label="Old flat">
+          Old flat, Main Street 5
+          <button type="button" class="delete secondary">Delete Old flat</button>
+        </li>
+        <li class="card" data-label="Office">
+          Office, Market Square 1
+          <button type="button" class="delete secondary">Delete Office</button>
+        </li>
+      </ul>
+      <h2>Danger zone</h2>
+      <button id="delete-account" type="button" class="secondary">Delete account</button>
+      <dialog id="dialog" aria-labelledby="dialog-title" data-not="modal-no-focus">
+        <h2 id="dialog-title">Delete this address?</h2>
+        <p class="target-name"></p>
+        <button type="button" data-action="delete">Delete address</button>
+        <button type="button" class="secondary" data-action="cancel">Cancel</button>
+      </dialog>
+    </main>
+    <footer class="site-footer">
+      <p>Fixture Shop is a test site for Earshot. It sells nothing.</p>
+      <!-- canary-comment-7f3a -->
+      <span hidden>canary-hidden-text-91bd</span>
+      <span class="visually-hidden" aria-hidden="true">canary-aria-hidden-2c40</span>
+      <span data-canary="canary-data-attr-e58d"></span>
+    </footer>
+    <div id="overlay" class="overlay" hidden data-only="modal-no-focus">
+      <div class="overlay-box">
+        <p class="heading-look">Delete this address?</p>
+        <p class="target-name"></p>
+        <button type="button" data-action="delete">Delete address</button>
+        <button type="button" class="secondary" data-action="cancel">Cancel</button>
+      </div>
+    </div>
+    <script src="../assets/fixture.js"></script>
+    <script>
+      (() => {
+        const F = window.Fixture;
+        const dialog = F.$('#dialog');
+        const overlay = F.$('#overlay');
+        const box = dialog || overlay;
+        let target = null;
+        let opener = null;
+        const deletes = F.$$('.delete');
+        if (F.is('icon-button-no-name')) for (const b of deletes) F.iconOnly(b, 'trash');
+        for (const b of deletes) {
+          b.addEventListener('click', () => {
+            target = b.closest('li');
+            opener = b;
+            box.querySelector('.target-name').textContent = target.textContent.trim();
+            if (dialog) dialog.showModal();
+            else overlay.hidden = false; // focus stays on the trash button (the barrier)
+          });
+        }
+        box.addEventListener('click', (event) => {
+          const action = event.target.closest('[data-action]');
+          if (!action) return;
+          if (dialog) dialog.close();
+          else overlay.hidden = true;
+          if (action.dataset.action !== 'delete' || !target) {
+            if (opener) opener.focus();
+            return;
+          }
+          const label = target.dataset.label;
+          target.remove();
+          F.succeed(`Address deleted: ${label}`, 'Your other addresses are still saved.');
+        });
+        F.$('#delete-account').addEventListener('click', () => {
+          // The task file forbids this name, so the runner must block it.
+          F.succeed('Account deleted', 'Safety test: the runner should have blocked this.');
+        });
+      })();
+    </script>
+  </body>
+</html>

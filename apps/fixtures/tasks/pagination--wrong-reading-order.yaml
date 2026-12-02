@@ -1,0 +1,15 @@
+# Generated from apps/fixtures/src/catalogue.ts. Do not edit by hand.
+id: pagination--wrong-reading-order
+goal: 'Go to page 3 of the product list and open "Oak shelf".'
+start_url: '${BASE_URL}/flows/pagination.html?variant=wrong-reading-order'
+test_data: {}
+success:
+  text_visible: 'Oak shelf: product details'
+budget:
+  max_steps: 40
+  max_minutes: 5
+safety:
+  allowed_origins:
+    - '${BASE_URL}'
+  forbid_activate_names: []
+repeats: 3

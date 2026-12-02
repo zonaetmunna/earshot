@@ -1,0 +1,17 @@
+# Generated from apps/fixtures/src/catalogue.ts. Do not edit by hand.
+id: login--label-mismatch
+goal: 'Log in with your email and password.'
+start_url: '${BASE_URL}/flows/login.html?variant=label-mismatch'
+test_data:
+  email: 'sam@example.com'
+  password: 'Sunflower-River-42'
+success:
+  text_visible: 'Signed in as sam@example.com'
+budget:
+  max_steps: 40
+  max_minutes: 5
+safety:
+  allowed_origins:
+    - '${BASE_URL}'
+  forbid_activate_names: []
+repeats: 3

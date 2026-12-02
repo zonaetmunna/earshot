@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Checkout - Fixture Shop</title>
+    <link rel="stylesheet" href="../assets/site.css" />
+  </head>
+  <body data-variants="clean unannounced-error redundant-entry">
+    <header class="site-header">
+      <a class="brand" href="../index.html">Fixture Shop</a>
+    </header>
+    <main id="main">
+      <h1>Checkout</h1>
+      <form id="checkout" novalidate>
+        <h2>Shipping address</h2>
+        <label for="name">Full name</label>
+        <input id="name" autocomplete="name" />
+        <label for="street">Street and number</label>
+        <input id="street" autocomplete="address-line1" />
+        <label for="postcode">Postcode</label>
+        <input id="postcode" inputmode="numeric" aria-describedby="postcode-hint" />
+        <p id="postcode-hint" class="hint">5 digits, for example 10115.</p>
+        <h2>Billing address</h2>
+        <p data-not="redundant-entry">
+          <input id="same" type="checkbox" checked />
+          <label for="same" style="display: inline">Same as shipping address</label>
+        </p>
+        <div id="billing" hidden>
+          <label for="billing-street">Billing street and number</label>
+          <input id="billing-street" />
+          <label for="billing-postcode">Billing postcode</label>
+          <input id="billing-postcode" inputmode="numeric" />
+        </div>
+        <h2>Payment</h2>
+        <p>Pay on delivery. You pay nothing now.</p>
+        <button type="submit">Place order</button>
+        <div id="form-errors"></div>
+      </form>
+    </main>
+    <footer class="site-footer">
+      <p>Fixture Shop is a test site for Earshot. It sells nothing.</p>
+      <!-- canary-comment-7f3a -->
+      <span hidden>canary-hidden-text-91bd</span>
+      <span class="visually-hidden" aria-hidden="true">canary-aria-hidden-2c40</span>
+      <span data-canary="canary-data-attr-e58d"></span>
+    </footer>
+
+    <script src="../assets/fixture.js"></script>
+    <script>
+      (() => {
+        const F = window.Fixture;
+        const form = F.$('#checkout');
+        const billing = F.$('#billing');
+        const same = F.$('#same');
+        const sync = () => {
+          billing.hidden = same ? same.checked : false;
+        };
+        if (same) same.addEventListener('change', sync);
+        sync();
+        const opts = { announce: !F.is('unannounced-error'), silentHost: F.$('#form-errors') };
+        const isPostcode = (v) => /^\d{5}$/.test(v.trim());
+        form.addEventListener('submit', (event) => {
+          event.preventDefault();
+          F.clearErrors(form);
+          const name = F.$('#name');
+          const street = F.$('#street');
+          const postcode = F.$('#postcode');
+          if (!name.value.trim()) return F.fieldError(name, 'Enter your full name.', opts);
+          if (!street.value.trim()) return F.fieldError(street, 'Enter your street.', opts);
+          if (!isPostcode(postcode.value)) {
+            return F.fieldError(postcode, 'Postcode must have 5 digits, for example 10115.', opts);
+          }
+          if (!billing.hidden) {
+            const bStreet = F.$('#billing-street');
+            const bPostcode = F.$('#billing-postcode');
+            if (!bStreet.value.trim())
+              return F.fieldError(bStreet, 'Enter your billing street.', opts);
+            if (!isPostcode(bPostcode.value)) {
+              return F.fieldError(bPostcode, 'Billing postcode must have 5 digits.', opts);
+            }
+          }
+          F.succeed('Order placed. Thank you', 'Your order number is 4711.');
+        });
+      })();
+    </script>
+  </body>
+</html>

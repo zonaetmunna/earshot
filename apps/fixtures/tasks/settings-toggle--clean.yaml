@@ -1,0 +1,15 @@
+# Generated from apps/fixtures/src/catalogue.ts. Do not edit by hand.
+id: settings-toggle--clean
+goal: 'Turn on email notifications and save your settings.'
+start_url: '${BASE_URL}/flows/settings-toggle.html?variant=clean'
+test_data: {}
+success:
+  text_visible: 'Settings saved: email notifications on'
+budget:
+  max_steps: 40
+  max_minutes: 5
+safety:
+  allowed_origins:
+    - '${BASE_URL}'
+  forbid_activate_names: []
+repeats: 3

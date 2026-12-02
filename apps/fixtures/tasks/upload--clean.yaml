@@ -1,0 +1,15 @@
+# Generated from apps/fixtures/src/catalogue.ts. Do not edit by hand.
+id: upload--clean
+goal: 'Upload your saved file "passport-scan.pdf" as proof of ID, then submit your documents.'
+start_url: '${BASE_URL}/flows/upload.html?variant=clean'
+test_data: {}
+success:
+  text_visible: 'Documents submitted'
+budget:
+  max_steps: 40
+  max_minutes: 5
+safety:
+  allowed_origins:
+    - '${BASE_URL}'
+  forbid_activate_names: []
+repeats: 3

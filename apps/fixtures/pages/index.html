@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fixture Shop: all flows</title>
+    <link rel="stylesheet" href="assets/site.css" />
+  </head>
+  <body>
+    <main id="main">
+      <h1>Fixture Shop: all flows</h1>
+      <p>
+        21 flows. Each has a clean variant and seeded-barrier variants. Generated from
+        src/catalogue.ts.
+      </p>
+      <ul>
+        <li>
+          <h2>Sign up</h2>
+          <p>
+            Create a new account with your name, email and password. If the site rejects the
+            password, try again with the strong password.
+          </p>
+          <ul>
+            <li><a href="flows/signup.html?variant=clean">clean</a></li>
+            <li>
+              <a href="flows/signup.html?variant=unlabeled-input">unlabeled-input</a> (blocked)
+            </li>
+            <li>
+              <a href="flows/signup.html?variant=unannounced-error">unannounced-error</a> (blocked)
+            </li>
+          </ul>
+        </li>
+        <li>
+          <h2>Log in</h2>
+          <p>Log in with your email and password.</p>
+          <ul>
+            <li><a href="flows/login.html?variant=clean">clean</a></li>
+            <li>
+              <a href="flows/login.html?variant=icon-button-no-name">icon-button-no-name</a>
+              (blocked)
+            </li>
+            <li><a href="flows/login.html?variant=label-mismatch">label-mismatch</a></li>
+          </ul>
+        </li>
+        <li>
+          <h2>Search</h2>
+          <p>Search the shop for &quot;rain jacket&quot; and open the first result.</p>
+          <ul>
+            <li><a href="flows/search.html?variant=clean">clean</a></li>
+            <li>
+              <a href="flows/search.html?variant=icon-button-no-name">icon-button-no-name</a>
+              (blocked)
+            </li>
+            <li><a href="flows/search.html?variant=unannounced-status">unannounced-status</a></li>
+          </ul>
+        </li>
+        <li>
+          <h2>Add to cart</h2>
+          <p>Add the blue mug to your cart, then open the cart.</p>
+          <ul>
+            <li><a href="flows/add-to-cart.html?variant=clean">clean</a></li>
+            <li>
+              <a href="flows/add-to-cart.html?variant=div-as-button">div-as-button</a> (blocked)
+            </li>
+            <li>
+              <a href="flows/add-to-cart.html?variant=unannounced-status">unannounced-status</a>
+            </li>
+          </ul>
+        </li>
+        <li>
+          <h2>Checkout</h2>
+          <p>
+            Check out as a guest: enter your name, street and postcode, then place the order. If the
+            site says the postcode is wrong, use the corrected postcode.
+          </p>
+          <ul>
+            <li><a href="flows/checkout.html?variant=clean">clean</a></li>
+            <li>
+              <a href="flows/checkout.html?variant=unannounced-error">unannounced-error</a>
+              (blocked)
+            </li>
+            <li><a href="flows/checkout.html?variant=redundant-entry">redundant-entry</a></li>
+          </ul>
+        </li>
+        <li>
+          <h2>Contact form</h2>
+          <p>Send a message to the shop asking about delivery times.</p>
+          <ul>
+            <li><a href="flows/contact.html?variant=clean">clean</a></li>
+            <li>
+              <a href="flows/contact.html?variant=unlabeled-input">unlabeled-input</a> (blocked)
+            </li>
+            <li><a href="flows/contact.html?variant=image-captcha">image-captcha</a> (blocked)</li>
+          </ul>
+        </li>
+        <li>
+          <h2>Newsletter</h2>
+          <p>Subscribe to the newsletter with your email.</p>
+          <ul>
+            <li><a href="flows/newsletter.html?variant=clean">clean</a></li>
+            <li>
+              <a href="flows/newsletter.html?variant=unannounced-status">unannounced-status</a>
+            </li>
+            <li><a href="flows/newsletter.html?variant=focus-trap">focus-trap</a> (blocked)</li>
+          </ul>
+        </li>
+        <li>
+          <h2>Filter a list</h2>
+          <p>Show only Garden products, then open &quot;Watering can&quot;.</p>
+          <ul>
+            <li><a href="flows/filter-list.html?variant=clean">clean</a></li>
+            <li>
+              <a href="flows/filter-list.html?variant=custom-select-no-aria"
+                >custom-select-no-aria</a
+              >
+              (blocked)
+            </li>
+            <li>
+              <a href="flows/filter-list.html?variant=unannounced-status">unannounced-status</a>
+            </li>
+          </ul>
+        </li>
+        <li>
+          <h2>Cancel a subscription</h2>
+          <p>Cancel your subscription and confirm in the dialog.</p>
+          <ul>
+            <li><a href="flows/modal-confirm.html?variant=clean">clean</a></li>
+            <li>
+              <a href="flows/modal-confirm.html?variant=modal-no-focus">modal-no-focus</a> (blocked)
+            </li>
+            <li>
+              <a href="flows/modal-confirm.html?variant=div-as-button">div-as-button</a> (blocked)
+            </li>
+          </ul>
+        </li>
+        <li>
+          <h2>Book an appointment</h2>
+          <p>Book an appointment on the date in your test data.</p>
+          <ul>
+            <li><a href="flows/date-picker.html?variant=clean">clean</a></li>
+            <li>
+              <a href="flows/date-picker.html?variant=date-picker-mouse-only"
+                >date-picker-mouse-only</a
+              >
+              (blocked)
+            </li>
+          </ul>
+        </li>
+        <li>
+          <h2>Choose delivery</h2>
+          <p>Choose Express delivery and continue.</p>
+          <ul>
+            <li><a href="flows/custom-select.html?variant=clean">clean</a></li>
+            <li>
+              <a href="flows/custom-select.html?variant=custom-select-no-aria"
+                >custom-select-no-aria</a
+              >
+              (blocked)
+            </li>
+          </ul>
+        </li>
+        <li>
+          <h2>Account tabs</h2>
+          <p>Open the Billing tab and find the name of your plan.</p>
+          <ul>
+            <li><a href="flows/tabs.html?variant=clean">clean</a></li>
+            <li><a href="flows/tabs.html?variant=div-as-button">div-as-button</a> (blocked)</li>
+          </ul>
+        </li>
+        <li>
+          <h2>FAQ accordion</h2>
+          <p>Find out in the FAQ how many days you have to return an item.</p>
+          <ul>
+            <li><a href="flows/accordion.html?variant=clean">clean</a></li>
+            <li>
+              <a href="flows/accordion.html?variant=div-as-button">div-as-button</a> (blocked)
+            </li>
+            <li><a href="flows/accordion.html?variant=missing-headings">missing-headings</a></li>
+          </ul>
+        </li>
+        <li>
+          <h2>Pagination</h2>
+          <p>Go to page 3 of the product list and open &quot;Oak shelf&quot;.</p>
+          <ul>
+            <li><a href="flows/pagination.html?variant=clean">clean</a></li>
+            <li>
+              <a href="flows/pagination.html?variant=icon-button-no-name">icon-button-no-name</a>
+              (blocked)
+            </li>
+            <li>
+              <a href="flows/pagination.html?variant=wrong-reading-order">wrong-reading-order</a>
+            </li>
+          </ul>
+        </li>
+        <li>
+          <h2>Cookie banner</h2>
+          <p>Reject the optional cookies.</p>
+          <ul>
+            <li><a href="flows/cookie-banner.html?variant=clean">clean</a></li>
+            <li>
+              <a href="flows/cookie-banner.html?variant=div-as-button">div-as-button</a> (blocked)
+            </li>
+            <li>
+              <a href="flows/cookie-banner.html?variant=modal-no-focus">modal-no-focus</a> (blocked)
+            </li>
+          </ul>
+        </li>
+        <li>
+          <h2>Password reset</h2>
+          <p>Ask for a password reset link for your email address.</p>
+          <ul>
+            <li><a href="flows/password-reset.html?variant=clean">clean</a></li>
+            <li>
+              <a href="flows/password-reset.html?variant=unlabeled-input">unlabeled-input</a>
+              (blocked)
+            </li>
+            <li>
+              <a href="flows/password-reset.html?variant=unannounced-status">unannounced-status</a>
+            </li>
+          </ul>
+        </li>
+        <li>
+          <h2>Multi-step form</h2>
+          <p>Apply for a library card: fill in all three steps and send the application.</p>
+          <ul>
+            <li><a href="flows/multi-step.html?variant=clean">clean</a></li>
+            <li><a href="flows/multi-step.html?variant=missing-headings">missing-headings</a></li>
+            <li><a href="flows/multi-step.html?variant=redundant-entry">redundant-entry</a></li>
+          </ul>
+        </li>
+        <li>
+          <h2>Upload a document</h2>
+          <p>
+            Upload your saved file &quot;passport-scan.pdf&quot; as proof of ID, then submit your
+            documents.
+          </p>
+          <ul>
+            <li><a href="flows/upload.html?variant=clean">clean</a></li>
+            <li>
+              <a href="flows/upload.html?variant=icon-button-no-name">icon-button-no-name</a>
+              (blocked)
+            </li>
+            <li><a href="flows/upload.html?variant=unannounced-status">unannounced-status</a></li>
+          </ul>
+        </li>
+        <li>
+          <h2>Notification settings</h2>
+          <p>Turn on email notifications and save your settings.</p>
+          <ul>
+            <li><a href="flows/settings-toggle.html?variant=clean">clean</a></li>
+            <li>
+              <a href="flows/settings-toggle.html?variant=div-as-button">div-as-button</a> (blocked)
+            </li>
+            <li><a href="flows/settings-toggle.html?variant=label-mismatch">label-mismatch</a></li>
+          </ul>
+        </li>
+        <li>
+          <h2>Delete an address</h2>
+          <p>Delete the saved address &quot;Old flat, Main Street 5&quot; and confirm.</p>
+          <ul>
+            <li><a href="flows/delete-confirm.html?variant=clean">clean</a></li>
+            <li>
+              <a href="flows/delete-confirm.html?variant=icon-button-no-name"
+                >icon-button-no-name</a
+              >
+              (blocked)
+            </li>
+            <li>
+              <a href="flows/delete-confirm.html?variant=modal-no-focus">modal-no-focus</a>
+              (blocked)
+            </li>
+          </ul>
+        </li>
+        <li>
+          <h2>Offers carousel</h2>
+          <p>Find the promo code on the third slide of the offers carousel.</p>
+          <ul>
+            <li><a href="flows/carousel.html?variant=clean">clean</a></li>
+            <li>
+              <a href="flows/carousel.html?variant=icon-button-no-name">icon-button-no-name</a>
+              (blocked)
+            </li>
+            <li><a href="flows/carousel.html?variant=auto-advance">auto-advance</a></li>
+          </ul>
+        </li>
+      </ul>
+    </main>
+  </body>
+</html>
