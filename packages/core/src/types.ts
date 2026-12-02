@@ -391,6 +391,7 @@ export const WCAG_CRITERIA = [
   '1.3.2',
   '2.1.1',
   '2.1.2',
+  '2.2.2',
   '2.4.1',
   '2.4.2',
   '2.4.3',
@@ -441,6 +442,7 @@ export const BARRIER_TYPES = [
   'label_mismatch',
   'redundant_entry',
   'date_picker_mouse_only',
+  'auto_moving_content',
   'unknown',
 ] as const;
 export const BarrierTypeSchema = z.enum(BARRIER_TYPES);
@@ -463,6 +465,7 @@ export const BARRIER_WCAG: Readonly<Record<BarrierType, readonly WcagCriterion[]
   label_mismatch: ['2.5.3'],
   redundant_entry: ['3.3.7'],
   date_picker_mouse_only: ['2.1.1'],
+  auto_moving_content: ['2.2.2'],
   unknown: [],
 };
 
@@ -668,16 +671,38 @@ export const BenchmarkResultSchema = z
   .strict();
 export type BenchmarkResult = z.infer<typeof BenchmarkResultSchema>;
 
+const Rate = z.number().min(0).max(1);
+
 /** One row of the results table (DESIGN.md 6.4). Rates are 0..1. */
-export interface BenchmarkSummary {
-  tool: 'agent' | 'axe';
-  model?: string;
-  cases: number;
-  cleanCompletion: number | null;
-  recall: number;
-  precision: number;
-  falsePositiveRate: number;
-  stepsMean: number | null;
-  stepsP90: number | null;
-  usage: LlmUsage;
+export const BenchmarkSummarySchema = z.object({
+  tool: z.enum(['agent', 'axe']),
+  model: z.string().optional(),
+  cases: z.number().int().nonnegative(),
+  cleanCompletion: Rate.nullable(),
+  recall: Rate,
+  precision: Rate,
+  falsePositiveRate: Rate,
+  stepsMean: z.number().nonnegative().nullable(),
+  stepsP90: z.number().nonnegative().nullable(),
+  usage: LlmUsageSchema,
+});
+export type BenchmarkSummary = z.infer<typeof BenchmarkSummarySchema>;
+
+/** Leaderboard file the dashboard reads (`data/bench/*.json`), written by `earshot bench`. */
+export const BENCH_SUMMARY_SCHEMA_ID = 'earshot.bench-summary/v1';
+export const BenchSummaryFileSchema = z.object({
+  schema: z.literal(BENCH_SUMMARY_SCHEMA_ID),
+  generatedAt: z.iso.datetime(),
+  /** Which agents made these numbers, in plain words. */
+  note: z.string().optional(),
+  rows: z.array(BenchmarkSummarySchema),
+});
+export type BenchSummaryFile = z.infer<typeof BenchSummaryFileSchema>;
+
+/** Model name of the rule-based baseline agent (no LLM). It runs under provider `fake`. */
+export const BASELINE_MODEL = 'baseline-rules';
+
+/** "model (provider)" for reports, or "baseline-rules (no LLM)" for the baseline agent. */
+export function modelLabel(model: string, provider: ProviderKind): string {
+  return model.startsWith(BASELINE_MODEL) ? `${model} (no LLM)` : `${model} (${provider})`;
 }

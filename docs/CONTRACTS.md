@@ -124,3 +124,18 @@ inferred from the schema, so the two always match.
 ## Change log for types.ts
 
 - 2026-12-02: first version.
+- 2026-12-02 (integration):
+  - New barrier type `auto_moving_content` with WCAG `2.2.2` (Pause, Stop, Hide). The
+    carousel auto-advance case uses it instead of `unknown`.
+  - New `BenchmarkSummarySchema`, `BENCH_SUMMARY_SCHEMA_ID` and `BenchSummaryFileSchema`
+    (the dashboard's `data/bench/*.json` file, with an optional `note`).
+    `BenchmarkSummary` is now inferred from the schema.
+  - New `BASELINE_MODEL` (`baseline-rules`) and `modelLabel(model, provider)`. The
+    baseline agent runs under provider kind `fake`, and reports show it as "no LLM".
+  - `RunJourneyOptions.provider` is optional when `policy` is given. `AgentPolicy` can
+    give its own `stuckConfig` (`RunJourneyOptions.stuck` still wins).
+  - `createProvider(config, opts?)` and `buildJourneyReport(runs, opts?)` have optional
+    second arguments.
+  - Runner: `createDiagnosedSession(opts)` returns a session plus the rule diagnoser
+    bound to it. `url_matches` means: plain-text substring, a glob with `*`, or
+    `re:<regex>`.
