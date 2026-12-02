@@ -280,6 +280,15 @@ importers:
       '@earshot/core':
         specifier: workspace:*
         version: link:../core
+      '@earshot/fixtures':
+        specifier: workspace:*
+        version: link:../../apps/fixtures
+      axe-core:
+        specifier: ^4.14.1
+        version: 4.14.1
+      playwright:
+        specifier: 1.65.1
+        version: 1.65.1
       yaml:
         specifier: ^2.9.1
         version: 2.9.1
@@ -299,6 +308,9 @@ importers:
 
   packages/cli:
     dependencies:
+      '@earshot/bench':
+        specifier: workspace:*
+        version: link:../bench
       '@earshot/core':
         specifier: workspace:*
         version: link:../core
