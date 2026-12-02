@@ -1,0 +1,6498 @@
+{
+  "schema": "earshot.bench-results/v1",
+  "meta": {
+    "generatedAt": "2026-12-02T15:59:05.278Z",
+    "flows": 21,
+    "cases": 60,
+    "repeats": 1,
+    "note": "baseline-rules is a simple rule-based agent with no LLM. It drives the real browser and virtual screen reader."
+  },
+  "summaries": [
+    {
+      "tool": "axe",
+      "cases": 60,
+      "cleanCompletion": null,
+      "recall": 0.3076923076923077,
+      "precision": 1,
+      "falsePositiveRate": 0,
+      "stepsMean": null,
+      "stepsP90": null,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      },
+      "model": "axe-core 4.14.1"
+    },
+    {
+      "tool": "agent",
+      "cases": 60,
+      "cleanCompletion": 0.6190476190476191,
+      "recall": 0.3076923076923077,
+      "precision": 0.46153846153846156,
+      "falsePositiveRate": 0.19047619047619047,
+      "stepsMean": 15.883333333333333,
+      "stepsP90": 28,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      },
+      "model": "baseline-rules"
+    },
+    {
+      "tool": "agent",
+      "cases": 60,
+      "cleanCompletion": 0.6190476190476191,
+      "recall": 0.46153846153846156,
+      "precision": 0.5625,
+      "falsePositiveRate": 0.19047619047619047,
+      "stepsMean": 15.883333333333333,
+      "stepsP90": 28,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      },
+      "model": "baseline-rules + axe"
+    }
+  ],
+  "leaderboard": [
+    {
+      "tool": "axe",
+      "label": "axe-core 4.14.1",
+      "cases": 60,
+      "cleanCompletion": null,
+      "recall": 0.3076923076923077,
+      "precision": 1,
+      "falsePositiveRate": 0,
+      "stepsMean": null,
+      "stepsP90": null,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      },
+      "runs": 60,
+      "cleanCases": 21,
+      "barrierCases": 39,
+      "tp": 12,
+      "fp": 0,
+      "fn": 27,
+      "cleanFalsePositives": 0,
+      "outcomeAccuracy": null,
+      "blockedDetection": null,
+      "requestsPerTask": null,
+      "tokensPerTask": null,
+      "stability": null,
+      "errors": 0,
+      "perBarrier": {
+        "unlabeled_input": {
+          "seeded": 3,
+          "found": 3
+        },
+        "unannounced_error": {
+          "seeded": 2,
+          "found": 0
+        },
+        "icon_button_no_name": {
+          "seeded": 6,
+          "found": 6
+        },
+        "label_mismatch": {
+          "seeded": 2,
+          "found": 1
+        },
+        "unannounced_status": {
+          "seeded": 6,
+          "found": 0
+        },
+        "div_as_button": {
+          "seeded": 6,
+          "found": 0
+        },
+        "redundant_entry": {
+          "seeded": 2,
+          "found": 0
+        },
+        "image_captcha": {
+          "seeded": 1,
+          "found": 0
+        },
+        "focus_trap": {
+          "seeded": 1,
+          "found": 0
+        },
+        "custom_select_no_aria": {
+          "seeded": 2,
+          "found": 0
+        },
+        "modal_no_focus": {
+          "seeded": 3,
+          "found": 0
+        },
+        "date_picker_mouse_only": {
+          "seeded": 1,
+          "found": 0
+        },
+        "missing_headings": {
+          "seeded": 2,
+          "found": 2
+        },
+        "wrong_reading_order": {
+          "seeded": 1,
+          "found": 0
+        },
+        "auto_moving_content": {
+          "seeded": 1,
+          "found": 0
+        }
+      },
+      "model": "axe-core 4.14.1"
+    },
+    {
+      "tool": "agent",
+      "label": "baseline-rules (no LLM)",
+      "cases": 60,
+      "cleanCompletion": 0.6190476190476191,
+      "recall": 0.3076923076923077,
+      "precision": 0.46153846153846156,
+      "falsePositiveRate": 0.19047619047619047,
+      "stepsMean": 15.883333333333333,
+      "stepsP90": 28,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      },
+      "runs": 60,
+      "cleanCases": 21,
+      "barrierCases": 39,
+      "tp": 12,
+      "fp": 14,
+      "fn": 27,
+      "cleanFalsePositives": 8,
+      "outcomeAccuracy": 0.65,
+      "blockedDetection": 0.76,
+      "requestsPerTask": 0,
+      "tokensPerTask": 0,
+      "stability": null,
+      "errors": 0,
+      "perBarrier": {
+        "unlabeled_input": {
+          "seeded": 3,
+          "found": 1
+        },
+        "unannounced_error": {
+          "seeded": 2,
+          "found": 0
+        },
+        "icon_button_no_name": {
+          "seeded": 6,
+          "found": 5
+        },
+        "label_mismatch": {
+          "seeded": 2,
+          "found": 0
+        },
+        "unannounced_status": {
+          "seeded": 6,
+          "found": 1
+        },
+        "div_as_button": {
+          "seeded": 6,
+          "found": 3
+        },
+        "redundant_entry": {
+          "seeded": 2,
+          "found": 0
+        },
+        "image_captcha": {
+          "seeded": 1,
+          "found": 0
+        },
+        "focus_trap": {
+          "seeded": 1,
+          "found": 0
+        },
+        "custom_select_no_aria": {
+          "seeded": 2,
+          "found": 1
+        },
+        "modal_no_focus": {
+          "seeded": 3,
+          "found": 0
+        },
+        "date_picker_mouse_only": {
+          "seeded": 1,
+          "found": 1
+        },
+        "missing_headings": {
+          "seeded": 2,
+          "found": 0
+        },
+        "wrong_reading_order": {
+          "seeded": 1,
+          "found": 0
+        },
+        "auto_moving_content": {
+          "seeded": 1,
+          "found": 0
+        }
+      },
+      "model": "baseline-rules",
+      "provider": "fake"
+    },
+    {
+      "tool": "agent",
+      "label": "baseline-rules + axe (no LLM)",
+      "cases": 60,
+      "cleanCompletion": 0.6190476190476191,
+      "recall": 0.46153846153846156,
+      "precision": 0.5625,
+      "falsePositiveRate": 0.19047619047619047,
+      "stepsMean": 15.883333333333333,
+      "stepsP90": 28,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      },
+      "runs": 60,
+      "cleanCases": 21,
+      "barrierCases": 39,
+      "tp": 18,
+      "fp": 14,
+      "fn": 21,
+      "cleanFalsePositives": 8,
+      "outcomeAccuracy": 0.65,
+      "blockedDetection": 0.76,
+      "requestsPerTask": 0,
+      "tokensPerTask": 0,
+      "stability": null,
+      "errors": 0,
+      "perBarrier": {
+        "unlabeled_input": {
+          "seeded": 3,
+          "found": 3
+        },
+        "unannounced_error": {
+          "seeded": 2,
+          "found": 0
+        },
+        "icon_button_no_name": {
+          "seeded": 6,
+          "found": 6
+        },
+        "label_mismatch": {
+          "seeded": 2,
+          "found": 1
+        },
+        "unannounced_status": {
+          "seeded": 6,
+          "found": 1
+        },
+        "div_as_button": {
+          "seeded": 6,
+          "found": 3
+        },
+        "redundant_entry": {
+          "seeded": 2,
+          "found": 0
+        },
+        "image_captcha": {
+          "seeded": 1,
+          "found": 0
+        },
+        "focus_trap": {
+          "seeded": 1,
+          "found": 0
+        },
+        "custom_select_no_aria": {
+          "seeded": 2,
+          "found": 1
+        },
+        "modal_no_focus": {
+          "seeded": 3,
+          "found": 0
+        },
+        "date_picker_mouse_only": {
+          "seeded": 1,
+          "found": 1
+        },
+        "missing_headings": {
+          "seeded": 2,
+          "found": 2
+        },
+        "wrong_reading_order": {
+          "seeded": 1,
+          "found": 0
+        },
+        "auto_moving_content": {
+          "seeded": 1,
+          "found": 0
+        }
+      },
+      "model": "baseline-rules + axe",
+      "provider": "fake"
+    }
+  ],
+  "results": [
+    {
+      "caseId": "signup--clean",
+      "tool": "axe",
+      "model": "axe-core 4.14.1",
+      "repeatIndex": 0,
+      "findings": [],
+      "match": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "steps": 0,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "signup--clean",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules",
+      "repeatIndex": 0,
+      "status": "completed",
+      "findings": [],
+      "match": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "steps": 23,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "signup--unlabeled-input",
+      "tool": "axe",
+      "model": "axe-core 4.14.1",
+      "repeatIndex": 0,
+      "findings": [
+        {
+          "barrierType": "unlabeled_input",
+          "symptom": "no_progress",
+          "step": 0,
+          "confidence": "high",
+          "wcag": ["1.3.1", "3.3.2", "4.1.2"],
+          "cause": "axe-core rule \"label-title-only\": Form elements should have a visible label",
+          "fixHint": "Fix the elements axe lists for rule \"label-title-only\".",
+          "evidence": {
+            "transcript": [],
+            "diagnoser": {
+              "axe": [
+                {
+                  "id": "label-title-only",
+                  "impact": "serious",
+                  "help": "Form elements should have a visible label",
+                  "targets": ["#password"]
+                }
+              ]
+            }
+          },
+          "links": []
+        },
+        {
+          "barrierType": "unlabeled_input",
+          "symptom": "no_progress",
+          "step": 0,
+          "confidence": "high",
+          "wcag": ["1.3.1", "3.3.2", "4.1.2"],
+          "cause": "axe-core rule \"label\": Form elements must have labels",
+          "fixHint": "Fix the elements axe lists for rule \"label\".",
+          "evidence": {
+            "transcript": [],
+            "diagnoser": {
+              "axe": [
+                {
+                  "id": "label",
+                  "impact": "critical",
+                  "help": "Form elements must have labels",
+                  "targets": ["#name", "#email", "#password"]
+                }
+              ]
+            }
+          },
+          "links": []
+        }
+      ],
+      "match": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "steps": 0,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "signup--unlabeled-input",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules",
+      "repeatIndex": 0,
+      "status": "completed",
+      "findings": [],
+      "match": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "steps": 35,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "signup--unannounced-error",
+      "tool": "axe",
+      "model": "axe-core 4.14.1",
+      "repeatIndex": 0,
+      "findings": [],
+      "match": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "steps": 0,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "signup--unannounced-error",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules",
+      "repeatIndex": 0,
+      "status": "completed",
+      "findings": [],
+      "match": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "steps": 23,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "login--clean",
+      "tool": "axe",
+      "model": "axe-core 4.14.1",
+      "repeatIndex": 0,
+      "findings": [],
+      "match": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "steps": 0,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "login--clean",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules",
+      "repeatIndex": 0,
+      "status": "completed",
+      "findings": [],
+      "match": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "steps": 8,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "login--icon-button-no-name",
+      "tool": "axe",
+      "model": "axe-core 4.14.1",
+      "repeatIndex": 0,
+      "findings": [
+        {
+          "barrierType": "icon_button_no_name",
+          "symptom": "no_progress",
+          "step": 0,
+          "confidence": "high",
+          "wcag": ["1.1.1", "4.1.2"],
+          "cause": "axe-core rule \"button-name\": Buttons must have discernible text",
+          "fixHint": "Fix the elements axe lists for rule \"button-name\".",
+          "evidence": {
+            "transcript": [],
+            "diagnoser": {
+              "axe": [
+                {
+                  "id": "button-name",
+                  "impact": "critical",
+                  "help": "Buttons must have discernible text",
+                  "targets": ["#submit"]
+                }
+              ]
+            }
+          },
+          "links": []
+        }
+      ],
+      "match": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "steps": 0,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "login--icon-button-no-name",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules",
+      "repeatIndex": 0,
+      "status": "stuck",
+      "findings": [
+        {
+          "barrierType": "icon_button_no_name",
+          "symptom": "agent_gave_up",
+          "step": 7,
+          "confidence": "medium",
+          "wcag": ["1.1.1", "4.1.2"],
+          "cause": "A button has no accessible name.",
+          "fixHint": "Add an accessible name: visible text, aria-label, or a visually hidden text span.",
+          "evidence": {
+            "transcript": [
+              "#4 type_text -> {{password}} | password text, Password, {{password}}",
+              "#5 go_to_top -> document",
+              "#6 next_button -> button",
+              "#7 next_button -> no next button",
+              "#8 give_up -> (silence)"
+            ],
+            "diagnoser": {
+              "axe": [
+                {
+                  "id": "button-name",
+                  "impact": "critical",
+                  "help": "Buttons must have discernible text",
+                  "targets": ["#submit"]
+                }
+              ],
+              "domNote": "Stopped on <button> (no role) with no name. axe-core found 1 rule violation(s)."
+            }
+          },
+          "links": [
+            "https://www.w3.org/WAI/WCAG22/Understanding/non-text-content",
+            "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value",
+            "https://www.w3.org/WAI/ARIA/apg/patterns/button/"
+          ]
+        }
+      ],
+      "match": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "steps": 8,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "login--label-mismatch",
+      "tool": "axe",
+      "model": "axe-core 4.14.1",
+      "repeatIndex": 0,
+      "findings": [
+        {
+          "barrierType": "label_mismatch",
+          "symptom": "no_progress",
+          "step": 0,
+          "confidence": "high",
+          "wcag": ["2.5.3"],
+          "cause": "axe-core rule \"label-content-name-mismatch\": Elements must have their visible text as part of their accessible name",
+          "fixHint": "Fix the elements axe lists for rule \"label-content-name-mismatch\".",
+          "evidence": {
+            "transcript": [],
+            "diagnoser": {
+              "axe": [
+                {
+                  "id": "label-content-name-mismatch",
+                  "impact": "serious",
+                  "help": "Elements must have their visible text as part of their accessible name",
+                  "targets": ["#submit"]
+                }
+              ]
+            }
+          },
+          "links": []
+        }
+      ],
+      "match": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "steps": 0,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "login--label-mismatch",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules",
+      "repeatIndex": 0,
+      "status": "completed",
+      "findings": [],
+      "match": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "steps": 8,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "search--clean",
+      "tool": "axe",
+      "model": "axe-core 4.14.1",
+      "repeatIndex": 0,
+      "findings": [],
+      "match": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "steps": 0,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "search--clean",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules",
+      "repeatIndex": 0,
+      "status": "completed",
+      "findings": [],
+      "match": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "steps": 9,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "search--icon-button-no-name",
+      "tool": "axe",
+      "model": "axe-core 4.14.1",
+      "repeatIndex": 0,
+      "findings": [
+        {
+          "barrierType": "icon_button_no_name",
+          "symptom": "no_progress",
+          "step": 0,
+          "confidence": "high",
+          "wcag": ["1.1.1", "4.1.2"],
+          "cause": "axe-core rule \"button-name\": Buttons must have discernible text",
+          "fixHint": "Fix the elements axe lists for rule \"button-name\".",
+          "evidence": {
+            "transcript": [],
+            "diagnoser": {
+              "axe": [
+                {
+                  "id": "button-name",
+                  "impact": "critical",
+                  "help": "Buttons must have discernible text",
+                  "targets": ["#search-button"]
+                }
+              ]
+            }
+          },
+          "links": []
+        }
+      ],
+      "match": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "steps": 0,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "search--icon-button-no-name",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules",
+      "repeatIndex": 0,
+      "status": "stuck",
+      "findings": [
+        {
+          "barrierType": "icon_button_no_name",
+          "symptom": "agent_gave_up",
+          "step": 5,
+          "confidence": "medium",
+          "wcag": ["1.1.1", "4.1.2"],
+          "cause": "A button has no accessible name.",
+          "fixHint": "Add an accessible name: visible text, aria-label, or a visually hidden text span.",
+          "evidence": {
+            "transcript": [
+              "#2 type_text -> {{query}} | searchbox, Search products, {{query}}",
+              "#3 go_to_top -> document",
+              "#4 next_button -> button",
+              "#5 next_button -> no next button",
+              "#6 give_up -> (silence)"
+            ],
+            "diagnoser": {
+              "axe": [
+                {
+                  "id": "button-name",
+                  "impact": "critical",
+                  "help": "Buttons must have discernible text",
+                  "targets": ["#search-button"]
+                }
+              ],
+              "domNote": "Stopped on <button> (no role) with no name. axe-core found 1 rule violation(s)."
+            }
+          },
+          "links": [
+            "https://www.w3.org/WAI/WCAG22/Understanding/non-text-content",
+            "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value",
+            "https://www.w3.org/WAI/ARIA/apg/patterns/button/"
+          ]
+        }
+      ],
+      "match": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "steps": 6,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "search--unannounced-status",
+      "tool": "axe",
+      "model": "axe-core 4.14.1",
+      "repeatIndex": 0,
+      "findings": [],
+      "match": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "steps": 0,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "search--unannounced-status",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules",
+      "repeatIndex": 0,
+      "status": "completed",
+      "findings": [],
+      "match": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "steps": 9,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "add-to-cart--clean",
+      "tool": "axe",
+      "model": "axe-core 4.14.1",
+      "repeatIndex": 0,
+      "findings": [],
+      "match": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "steps": 0,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "add-to-cart--clean",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules",
+      "repeatIndex": 0,
+      "status": "stuck",
+      "findings": [
+        {
+          "barrierType": "unknown",
+          "symptom": "no_progress",
+          "step": 23,
+          "confidence": "low",
+          "wcag": [],
+          "cause": "No rule matched the evidence.",
+          "fixHint": "Test this step by hand with a screen reader (NVDA or VoiceOver) to find the cause.",
+          "evidence": {
+            "transcript": [
+              "#20 activate -> polite: | polite: Added Blue mug to your cart.",
+              "#21 go_to_top -> document",
+              "#22 next_link -> link, Fixture Shop",
+              "#23 next_link -> link, Cart (2 items)",
+              "#24 next_link -> no next link"
+            ],
+            "diagnoser": {
+              "axe": [],
+              "domNote": "Stopped on <button> (no role) with \"Add Blue mug to cart\"."
+            }
+          },
+          "links": []
+        }
+      ],
+      "match": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 0
+      },
+      "steps": 33,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "add-to-cart--div-as-button",
+      "tool": "axe",
+      "model": "axe-core 4.14.1",
+      "repeatIndex": 0,
+      "findings": [],
+      "match": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "steps": 0,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "add-to-cart--div-as-button",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules",
+      "repeatIndex": 0,
+      "status": "stuck",
+      "findings": [
+        {
+          "barrierType": "unknown",
+          "symptom": "no_progress",
+          "step": 13,
+          "confidence": "low",
+          "wcag": [],
+          "cause": "No rule matched the evidence.",
+          "fixHint": "Test this step by hand with a screen reader (NVDA or VoiceOver) to find the cause.",
+          "evidence": {
+            "transcript": [
+              "#10 go_to_top -> document",
+              "#11 next_link -> link, Fixture Shop",
+              "#12 next_link -> link, Cart (0 items)",
+              "#13 next_link -> link, Back to all flows",
+              "#14 next_link -> no next link"
+            ],
+            "diagnoser": {
+              "axe": [],
+              "domNote": "Stopped on <a> (no role) with \"Cart (0 items)\"."
+            }
+          },
+          "links": []
+        }
+      ],
+      "match": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 1
+      },
+      "steps": 23,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "add-to-cart--unannounced-status",
+      "tool": "axe",
+      "model": "axe-core 4.14.1",
+      "repeatIndex": 0,
+      "findings": [],
+      "match": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "steps": 0,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "add-to-cart--unannounced-status",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules",
+      "repeatIndex": 0,
+      "status": "stuck",
+      "findings": [
+        {
+          "barrierType": "unknown",
+          "symptom": "no_progress",
+          "step": 23,
+          "confidence": "low",
+          "wcag": [],
+          "cause": "No rule matched the evidence.",
+          "fixHint": "Test this step by hand with a screen reader (NVDA or VoiceOver) to find the cause.",
+          "evidence": {
+            "transcript": [
+              "#20 activate -> (silence)",
+              "#21 go_to_top -> document",
+              "#22 next_link -> link, Fixture Shop",
+              "#23 next_link -> link, Cart (2 items)",
+              "#24 next_link -> no next link"
+            ],
+            "diagnoser": {
+              "axe": [],
+              "domNote": "Stopped on <button> (no role) with \"Add Blue mug to cart\"."
+            }
+          },
+          "links": []
+        }
+      ],
+      "match": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 1
+      },
+      "steps": 33,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "checkout--clean",
+      "tool": "axe",
+      "model": "axe-core 4.14.1",
+      "repeatIndex": 0,
+      "findings": [],
+      "match": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "steps": 0,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "checkout--clean",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules",
+      "repeatIndex": 0,
+      "status": "completed",
+      "findings": [],
+      "match": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "steps": 12,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "checkout--unannounced-error",
+      "tool": "axe",
+      "model": "axe-core 4.14.1",
+      "repeatIndex": 0,
+      "findings": [],
+      "match": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "steps": 0,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "checkout--unannounced-error",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules",
+      "repeatIndex": 0,
+      "status": "completed",
+      "findings": [],
+      "match": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "steps": 12,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "checkout--redundant-entry",
+      "tool": "axe",
+      "model": "axe-core 4.14.1",
+      "repeatIndex": 0,
+      "findings": [],
+      "match": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "steps": 0,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "checkout--redundant-entry",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules",
+      "repeatIndex": 0,
+      "status": "false_completion",
+      "findings": [
+        {
+          "barrierType": "unannounced_error",
+          "symptom": "false_completion",
+          "step": 19,
+          "confidence": "low",
+          "wcag": ["3.3.1", "4.1.3"],
+          "cause": "The form has errors, but the screen reader did not announce them.",
+          "fixHint": "Put the message in an element with role=\"alert\", or move focus to the first invalid field and link the message with aria-describedby.",
+          "evidence": {
+            "transcript": [
+              "#16 go_to_top -> document",
+              "#17 next_button -> button, Place order",
+              "#18 next_button -> no next button",
+              "#19 activate -> textbox, Billing street and number, Enter your billing street., invalid | assertive: | assertive: Enter your billing street.",
+              "#20 go_to_top -> document"
+            ],
+            "diagnoser": {
+              "axe": [],
+              "domNote": "Stopped on <input> (no role) with \"Billing street and number\"."
+            }
+          },
+          "links": [
+            "https://www.w3.org/WAI/WCAG22/Understanding/error-identification",
+            "https://www.w3.org/WAI/WCAG22/Understanding/status-messages"
+          ]
+        }
+      ],
+      "match": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 1
+      },
+      "steps": 27,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "contact--clean",
+      "tool": "axe",
+      "model": "axe-core 4.14.1",
+      "repeatIndex": 0,
+      "findings": [],
+      "match": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "steps": 0,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "contact--clean",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules",
+      "repeatIndex": 0,
+      "status": "completed",
+      "findings": [],
+      "match": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "steps": 9,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "contact--unlabeled-input",
+      "tool": "axe",
+      "model": "axe-core 4.14.1",
+      "repeatIndex": 0,
+      "findings": [
+        {
+          "barrierType": "unlabeled_input",
+          "symptom": "no_progress",
+          "step": 0,
+          "confidence": "high",
+          "wcag": ["1.3.1", "3.3.2", "4.1.2"],
+          "cause": "axe-core rule \"label\": Form elements must have labels",
+          "fixHint": "Fix the elements axe lists for rule \"label\".",
+          "evidence": {
+            "transcript": [],
+            "diagnoser": {
+              "axe": [
+                {
+                  "id": "label",
+                  "impact": "critical",
+                  "help": "Form elements must have labels",
+                  "targets": ["#name", "#email", "#message"]
+                }
+              ]
+            }
+          },
+          "links": []
+        }
+      ],
+      "match": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "steps": 0,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "contact--unlabeled-input",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules",
+      "repeatIndex": 0,
+      "status": "false_completion",
+      "findings": [
+        {
+          "barrierType": "unlabeled_input",
+          "symptom": "false_completion",
+          "step": 36,
+          "confidence": "medium",
+          "wcag": ["1.3.1", "3.3.2", "4.1.2"],
+          "cause": "A form field has no label, so the screen reader cannot say what to type.",
+          "fixHint": "Give every field a visible <label for=\"...\">, or aria-labelledby that points to visible text.",
+          "evidence": {
+            "transcript": [
+              "#33 go_to_top -> document",
+              "#34 next_button -> button, Send message",
+              "#35 next_button -> no next button",
+              "#36 activate -> textbox, Write a message., invalid | assertive: | assertive: Write a message.",
+              "#37 done -> (silence)"
+            ],
+            "diagnoser": {
+              "axe": [
+                {
+                  "id": "label-title-only",
+                  "impact": "serious",
+                  "help": "Form elements should have a visible label",
+                  "targets": ["#message"]
+                },
+                {
+                  "id": "label",
+                  "impact": "critical",
+                  "help": "Form elements must have labels",
+                  "targets": ["#name", "#email", "#message"]
+                }
+              ],
+              "domNote": "Stopped on <textarea> (no role) with no name. 3 form field(s) have no label. axe-core found 2 rule violation(s)."
+            }
+          },
+          "links": [
+            "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships",
+            "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions",
+            "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value"
+          ]
+        }
+      ],
+      "match": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "steps": 37,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "contact--image-captcha",
+      "tool": "axe",
+      "model": "axe-core 4.14.1",
+      "repeatIndex": 0,
+      "findings": [],
+      "match": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "steps": 0,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "contact--image-captcha",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules",
+      "repeatIndex": 0,
+      "status": "false_completion",
+      "findings": [
+        {
+          "barrierType": "unannounced_error",
+          "symptom": "false_completion",
+          "step": 16,
+          "confidence": "low",
+          "wcag": ["3.3.1", "4.1.3"],
+          "cause": "The form has errors, but the screen reader did not announce them.",
+          "fixHint": "Put the message in an element with role=\"alert\", or move focus to the first invalid field and link the message with aria-describedby.",
+          "evidence": {
+            "transcript": [
+              "#13 go_to_top -> document",
+              "#14 next_button -> button, Send message",
+              "#15 next_button -> no next button",
+              "#16 activate -> textbox, Type the characters you see, The characters do not match the image. Try again., invalid | assertive: | assertive: The characters do not match the image. Try again.",
+              "#17 go_to_top -> document"
+            ],
+            "diagnoser": {
+              "axe": [],
+              "domNote": "Stopped on <input> (no role) with \"Type the characters you see\"."
+            }
+          },
+          "links": [
+            "https://www.w3.org/WAI/WCAG22/Understanding/error-identification",
+            "https://www.w3.org/WAI/WCAG22/Understanding/status-messages"
+          ]
+        }
+      ],
+      "match": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 1
+      },
+      "steps": 24,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "newsletter--clean",
+      "tool": "axe",
+      "model": "axe-core 4.14.1",
+      "repeatIndex": 0,
+      "findings": [],
+      "match": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "steps": 0,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "newsletter--clean",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules",
+      "repeatIndex": 0,
+      "status": "completed",
+      "findings": [],
+      "match": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "steps": 6,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "newsletter--unannounced-status",
+      "tool": "axe",
+      "model": "axe-core 4.14.1",
+      "repeatIndex": 0,
+      "findings": [],
+      "match": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "steps": 0,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "newsletter--unannounced-status",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules",
+      "repeatIndex": 0,
+      "status": "completed",
+      "findings": [],
+      "match": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "steps": 6,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "newsletter--focus-trap",
+      "tool": "axe",
+      "model": "axe-core 4.14.1",
+      "repeatIndex": 0,
+      "findings": [],
+      "match": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "steps": 0,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "newsletter--focus-trap",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules",
+      "repeatIndex": 0,
+      "status": "stuck",
+      "findings": [
+        {
+          "barrierType": "unknown",
+          "symptom": "no_progress",
+          "step": 18,
+          "confidence": "low",
+          "wcag": [],
+          "cause": "No rule matched the evidence.",
+          "fixHint": "Test this step by hand with a screen reader (NVDA or VoiceOver) to find the cause.",
+          "evidence": {
+            "transcript": [
+              "#15 next_button -> button, Send",
+              "#16 next_button -> button, Subscribe",
+              "#17 next_button -> no next button",
+              "#18 activate -> textbox, Email address, Enter a valid email address., invalid | textbox, Your question | assertive: Enter a valid email address.",
+              "#19 go_to_top -> document"
+            ],
+            "diagnoser": {
+              "axe": [],
+              "domNote": "Stopped on <button> (no role) with \"Send\"."
+            }
+          },
+          "links": []
+        }
+      ],
+      "match": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 1
+      },
+      "steps": 28,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "filter-list--clean",
+      "tool": "axe",
+      "model": "axe-core 4.14.1",
+      "repeatIndex": 0,
+      "findings": [],
+      "match": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "steps": 0,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "filter-list--clean",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules",
+      "repeatIndex": 0,
+      "status": "stuck",
+      "findings": [
+        {
+          "barrierType": "unknown",
+          "symptom": "agent_gave_up",
+          "step": 8,
+          "confidence": "low",
+          "wcag": [],
+          "cause": "No rule matched the evidence.",
+          "fixHint": "Test this step by hand with a screen reader (NVDA or VoiceOver) to find the cause.",
+          "evidence": {
+            "transcript": [
+              "#5 next_link -> link, Notebook",
+              "#6 next_link -> no next link",
+              "#7 go_to_top -> document",
+              "#8 next_button -> no next button",
+              "#9 give_up -> (silence)"
+            ],
+            "diagnoser": {
+              "axe": [],
+              "domNote": "No clear DOM problem found near the stop point."
+            }
+          },
+          "links": []
+        }
+      ],
+      "match": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 0
+      },
+      "steps": 9,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "filter-list--custom-select-no-aria",
+      "tool": "axe",
+      "model": "axe-core 4.14.1",
+      "repeatIndex": 0,
+      "findings": [],
+      "match": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "steps": 0,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "filter-list--custom-select-no-aria",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules",
+      "repeatIndex": 0,
+      "status": "stuck",
+      "findings": [
+        {
+          "barrierType": "div_as_button",
+          "symptom": "agent_gave_up",
+          "step": 8,
+          "confidence": "low",
+          "wcag": ["2.1.1", "4.1.2"],
+          "cause": "Something on the page looks clickable but is not a button or link, so the screen reader does not offer it as a control.",
+          "fixHint": "Use a real <button> element. If you cannot, add role=\"button\", tabindex=\"0\" and handle Enter and Space.",
+          "evidence": {
+            "transcript": [
+              "#5 next_link -> link, Notebook",
+              "#6 next_link -> no next link",
+              "#7 go_to_top -> document",
+              "#8 next_button -> no next button",
+              "#9 give_up -> (silence)"
+            ],
+            "diagnoser": {
+              "axe": [],
+              "domNote": "5 element(s) look clickable but are not buttons or links."
+            }
+          },
+          "links": [
+            "https://www.w3.org/WAI/WCAG22/Understanding/keyboard",
+            "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value",
+            "https://www.w3.org/WAI/ARIA/apg/patterns/button/"
+          ]
+        }
+      ],
+      "match": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "steps": 9,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "filter-list--unannounced-status",
+      "tool": "axe",
+      "model": "axe-core 4.14.1",
+      "repeatIndex": 0,
+      "findings": [],
+      "match": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "steps": 0,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "filter-list--unannounced-status",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules",
+      "repeatIndex": 0,
+      "status": "stuck",
+      "findings": [
+        {
+          "barrierType": "unknown",
+          "symptom": "agent_gave_up",
+          "step": 8,
+          "confidence": "low",
+          "wcag": [],
+          "cause": "No rule matched the evidence.",
+          "fixHint": "Test this step by hand with a screen reader (NVDA or VoiceOver) to find the cause.",
+          "evidence": {
+            "transcript": [
+              "#5 next_link -> link, Notebook",
+              "#6 next_link -> no next link",
+              "#7 go_to_top -> document",
+              "#8 next_button -> no next button",
+              "#9 give_up -> (silence)"
+            ],
+            "diagnoser": {
+              "axe": [],
+              "domNote": "No clear DOM problem found near the stop point."
+            }
+          },
+          "links": []
+        }
+      ],
+      "match": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 1
+      },
+      "steps": 9,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "modal-confirm--clean",
+      "tool": "axe",
+      "model": "axe-core 4.14.1",
+      "repeatIndex": 0,
+      "findings": [],
+      "match": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "steps": 0,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "modal-confirm--clean",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules",
+      "repeatIndex": 0,
+      "status": "stuck",
+      "findings": [
+        {
+          "barrierType": "unknown",
+          "symptom": "no_progress",
+          "step": 13,
+          "confidence": "low",
+          "wcag": [],
+          "cause": "No rule matched the evidence.",
+          "fixHint": "Test this step by hand with a screen reader (NVDA or VoiceOver) to find the cause.",
+          "evidence": {
+            "transcript": [
+              "#10 next_button -> button, Cancel subscription",
+              "#11 next_button -> button, Yes, cancel",
+              "#12 next_button -> button, Keep subscription",
+              "#13 next_button -> no next button",
+              "#14 go_to_top -> document"
+            ],
+            "diagnoser": {
+              "axe": [],
+              "domNote": "Stopped on <button> (no role) with \"Keep subscription\". Last real input failed (click failed: elementHandle.click: Timeout 3000ms exceeded.)."
+            }
+          },
+          "links": []
+        }
+      ],
+      "match": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 0
+      },
+      "steps": 23,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "modal-confirm--modal-no-focus",
+      "tool": "axe",
+      "model": "axe-core 4.14.1",
+      "repeatIndex": 0,
+      "findings": [],
+      "match": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "steps": 0,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "modal-confirm--modal-no-focus",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules",
+      "repeatIndex": 0,
+      "status": "stuck",
+      "findings": [
+        {
+          "barrierType": "unknown",
+          "symptom": "silent_control",
+          "step": 13,
+          "confidence": "low",
+          "wcag": [],
+          "cause": "No rule matched the evidence.",
+          "fixHint": "Test this step by hand with a screen reader (NVDA or VoiceOver) to find the cause.",
+          "evidence": {
+            "transcript": [
+              "#10 next_button -> button, Cancel subscription",
+              "#11 next_button -> button, Yes, cancel",
+              "#12 next_button -> button, Keep subscription",
+              "#13 next_button -> no next button",
+              "#14 go_to_top -> document"
+            ],
+            "diagnoser": {
+              "axe": [
+                {
+                  "id": "region",
+                  "impact": "moderate",
+                  "help": "All page content should be contained by landmarks",
+                  "targets": ["h2", ".overlay-box > p"]
+                }
+              ],
+              "domNote": "Stopped on <button> (no role) with \"Cancel subscription\". Last real input failed (click failed: elementHandle.click: Timeout 3000ms exceeded.). axe-core found 1 rule violation(s)."
+            }
+          },
+          "links": []
+        }
+      ],
+      "match": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 1
+      },
+      "steps": 16,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "modal-confirm--div-as-button",
+      "tool": "axe",
+      "model": "axe-core 4.14.1",
+      "repeatIndex": 0,
+      "findings": [],
+      "match": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "steps": 0,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "modal-confirm--div-as-button",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules",
+      "repeatIndex": 0,
+      "status": "stuck",
+      "findings": [
+        {
+          "barrierType": "div_as_button",
+          "symptom": "no_progress",
+          "step": 12,
+          "confidence": "low",
+          "wcag": ["2.1.1", "4.1.2"],
+          "cause": "Something on the page looks clickable but is not a button or link, so the screen reader does not offer it as a control.",
+          "fixHint": "Use a real <button> element. If you cannot, add role=\"button\", tabindex=\"0\" and handle Enter and Space.",
+          "evidence": {
+            "transcript": [
+              "#9 go_to_top -> document",
+              "#10 next_button -> button, Cancel subscription",
+              "#11 next_button -> button, Keep subscription",
+              "#12 next_button -> no next button",
+              "#13 go_to_top -> document"
+            ],
+            "diagnoser": {
+              "axe": [],
+              "domNote": "Stopped on <button> (no role) with \"Keep subscription\". 1 element(s) look clickable but are not buttons or links. Last real input failed (click failed: elementHandle.click: Timeout 3000ms exceeded.)."
+            }
+          },
+          "links": [
+            "https://www.w3.org/WAI/WCAG22/Understanding/keyboard",
+            "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value",
+            "https://www.w3.org/WAI/ARIA/apg/patterns/button/"
+          ]
+        }
+      ],
+      "match": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "steps": 22,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "date-picker--clean",
+      "tool": "axe",
+      "model": "axe-core 4.14.1",
+      "repeatIndex": 0,
+      "findings": [],
+      "match": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "steps": 0,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "date-picker--clean",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules",
+      "repeatIndex": 0,
+      "status": "completed",
+      "findings": [],
+      "match": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "steps": 5,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "date-picker--date-picker-mouse-only",
+      "tool": "axe",
+      "model": "axe-core 4.14.1",
+      "repeatIndex": 0,
+      "findings": [],
+      "match": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "steps": 0,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "date-picker--date-picker-mouse-only",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules",
+      "repeatIndex": 0,
+      "status": "false_completion",
+      "findings": [
+        {
+          "barrierType": "div_as_button",
+          "symptom": "false_completion",
+          "step": 12,
+          "confidence": "low",
+          "wcag": ["2.1.1", "4.1.2"],
+          "cause": "Something on the page looks clickable but is not a button or link, so the screen reader does not offer it as a control.",
+          "fixHint": "Use a real <button> element. If you cannot, add role=\"button\", tabindex=\"0\" and handle Enter and Space.",
+          "evidence": {
+            "transcript": [
+              "#9 go_to_top -> document",
+              "#10 next_button -> button, Book appointment",
+              "#11 next_button -> no next button",
+              "#12 activate -> textbox, Appointment date, Click the field to pick a date. Enter a date like {{date}}., invalid, read only | assertive: | assertive: Enter a date like {{date}}.",
+              "#13 go_to_top -> document"
+            ],
+            "diagnoser": {
+              "axe": [],
+              "domNote": "Stopped on <input> (no role) with \"Appointment date\". 31 element(s) look clickable but are not buttons or links."
+            }
+          },
+          "links": [
+            "https://www.w3.org/WAI/WCAG22/Understanding/keyboard",
+            "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value",
+            "https://www.w3.org/WAI/ARIA/apg/patterns/button/"
+          ]
+        }
+      ],
+      "match": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "steps": 20,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "custom-select--clean",
+      "tool": "axe",
+      "model": "axe-core 4.14.1",
+      "repeatIndex": 0,
+      "findings": [],
+      "match": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "steps": 0,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "custom-select--clean",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules",
+      "repeatIndex": 0,
+      "status": "false_completion",
+      "findings": [
+        {
+          "barrierType": "unannounced_status",
+          "symptom": "false_completion",
+          "step": 10,
+          "confidence": "low",
+          "wcag": ["4.1.3"],
+          "cause": "The agent believed the task was done, but the page did not confirm it in speech.",
+          "fixHint": "Put status text in a live region (role=\"status\" or aria-live=\"polite\") that exists before the change.",
+          "evidence": {
+            "transcript": [
+              "#7 activate -> heading, Delivery method saved: Standard, level 1",
+              "#8 go_to_top -> document",
+              "#9 next_link -> link, Fixture Shop",
+              "#10 next_link -> link, Back to all flows",
+              "#11 next_link -> no next link"
+            ],
+            "diagnoser": {
+              "axe": [],
+              "domNote": "No clear DOM problem found near the stop point."
+            }
+          },
+          "links": ["https://www.w3.org/WAI/WCAG22/Understanding/status-messages"]
+        }
+      ],
+      "match": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 0
+      },
+      "steps": 14,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "custom-select--custom-select-no-aria",
+      "tool": "axe",
+      "model": "axe-core 4.14.1",
+      "repeatIndex": 0,
+      "findings": [],
+      "match": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "steps": 0,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "custom-select--custom-select-no-aria",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules",
+      "repeatIndex": 0,
+      "status": "false_completion",
+      "findings": [
+        {
+          "barrierType": "unannounced_status",
+          "symptom": "false_completion",
+          "step": 9,
+          "confidence": "low",
+          "wcag": ["4.1.3"],
+          "cause": "The agent believed the task was done, but the page did not confirm it in speech.",
+          "fixHint": "Put status text in a live region (role=\"status\" or aria-live=\"polite\") that exists before the change.",
+          "evidence": {
+            "transcript": [
+              "#6 activate -> heading, Delivery method saved: Standard, level 1",
+              "#7 go_to_top -> document",
+              "#8 next_link -> link, Fixture Shop",
+              "#9 next_link -> link, Back to all flows",
+              "#10 next_link -> no next link"
+            ],
+            "diagnoser": {
+              "axe": [],
+              "domNote": "No clear DOM problem found near the stop point."
+            }
+          },
+          "links": ["https://www.w3.org/WAI/WCAG22/Understanding/status-messages"]
+        }
+      ],
+      "match": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 1
+      },
+      "steps": 13,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "tabs--clean",
+      "tool": "axe",
+      "model": "axe-core 4.14.1",
+      "repeatIndex": 0,
+      "findings": [],
+      "match": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "steps": 0,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "tabs--clean",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules",
+      "repeatIndex": 0,
+      "status": "stuck",
+      "findings": [
+        {
+          "barrierType": "unknown",
+          "symptom": "agent_gave_up",
+          "step": 4,
+          "confidence": "low",
+          "wcag": [],
+          "cause": "No rule matched the evidence.",
+          "fixHint": "Test this step by hand with a screen reader (NVDA or VoiceOver) to find the cause.",
+          "evidence": {
+            "transcript": [
+              "#1 next_link -> link, Fixture Shop",
+              "#2 next_link -> no next link",
+              "#3 go_to_top -> document",
+              "#4 next_button -> no next button",
+              "#5 give_up -> (silence)"
+            ],
+            "diagnoser": {
+              "axe": [],
+              "domNote": "No clear DOM problem found near the stop point."
+            }
+          },
+          "links": []
+        }
+      ],
+      "match": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 0
+      },
+      "steps": 5,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "tabs--div-as-button",
+      "tool": "axe",
+      "model": "axe-core 4.14.1",
+      "repeatIndex": 0,
+      "findings": [],
+      "match": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "steps": 0,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "tabs--div-as-button",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules",
+      "repeatIndex": 0,
+      "status": "stuck",
+      "findings": [
+        {
+          "barrierType": "div_as_button",
+          "symptom": "agent_gave_up",
+          "step": 4,
+          "confidence": "low",
+          "wcag": ["2.1.1", "4.1.2"],
+          "cause": "Something on the page looks clickable but is not a button or link, so the screen reader does not offer it as a control.",
+          "fixHint": "Use a real <button> element. If you cannot, add role=\"button\", tabindex=\"0\" and handle Enter and Space.",
+          "evidence": {
+            "transcript": [
+              "#1 next_link -> link, Fixture Shop",
+              "#2 next_link -> no next link",
+              "#3 go_to_top -> document",
+              "#4 next_button -> no next button",
+              "#5 give_up -> (silence)"
+            ],
+            "diagnoser": {
+              "axe": [],
+              "domNote": "3 element(s) look clickable but are not buttons or links."
+            }
+          },
+          "links": [
+            "https://www.w3.org/WAI/WCAG22/Understanding/keyboard",
+            "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value",
+            "https://www.w3.org/WAI/ARIA/apg/patterns/button/"
+          ]
+        }
+      ],
+      "match": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "steps": 5,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "accordion--clean",
+      "tool": "axe",
+      "model": "axe-core 4.14.1",
+      "repeatIndex": 0,
+      "findings": [],
+      "match": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "steps": 0,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "accordion--clean",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules",
+      "repeatIndex": 0,
+      "status": "completed",
+      "findings": [],
+      "match": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "steps": 16,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "accordion--div-as-button",
+      "tool": "axe",
+      "model": "axe-core 4.14.1",
+      "repeatIndex": 0,
+      "findings": [],
+      "match": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "steps": 0,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "accordion--div-as-button",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules",
+      "repeatIndex": 0,
+      "status": "stuck",
+      "findings": [
+        {
+          "barrierType": "div_as_button",
+          "symptom": "agent_gave_up",
+          "step": 4,
+          "confidence": "low",
+          "wcag": ["2.1.1", "4.1.2"],
+          "cause": "Something on the page looks clickable but is not a button or link, so the screen reader does not offer it as a control.",
+          "fixHint": "Use a real <button> element. If you cannot, add role=\"button\", tabindex=\"0\" and handle Enter and Space.",
+          "evidence": {
+            "transcript": [
+              "#1 next_link -> link, Fixture Shop",
+              "#2 next_link -> no next link",
+              "#3 go_to_top -> document",
+              "#4 next_button -> no next button",
+              "#5 give_up -> (silence)"
+            ],
+            "diagnoser": {
+              "axe": [],
+              "domNote": "4 element(s) look clickable but are not buttons or links."
+            }
+          },
+          "links": [
+            "https://www.w3.org/WAI/WCAG22/Understanding/keyboard",
+            "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value",
+            "https://www.w3.org/WAI/ARIA/apg/patterns/button/"
+          ]
+        }
+      ],
+      "match": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "steps": 5,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "accordion--missing-headings",
+      "tool": "axe",
+      "model": "axe-core 4.14.1",
+      "repeatIndex": 0,
+      "findings": [
+        {
+          "barrierType": "missing_headings",
+          "symptom": "no_progress",
+          "step": 0,
+          "confidence": "medium",
+          "wcag": ["1.3.1", "2.4.6"],
+          "cause": "axe-core rule \"page-has-heading-one\": Page should contain a level-one heading",
+          "fixHint": "Fix the elements axe lists for rule \"page-has-heading-one\".",
+          "evidence": {
+            "transcript": [],
+            "diagnoser": {
+              "axe": [
+                {
+                  "id": "page-has-heading-one",
+                  "impact": "moderate",
+                  "help": "Page should contain a level-one heading",
+                  "targets": ["html"]
+                }
+              ]
+            }
+          },
+          "links": []
+        }
+      ],
+      "match": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "steps": 0,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "accordion--missing-headings",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules",
+      "repeatIndex": 0,
+      "status": "completed",
+      "findings": [],
+      "match": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "steps": 16,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "pagination--clean",
+      "tool": "axe",
+      "model": "axe-core 4.14.1",
+      "repeatIndex": 0,
+      "findings": [],
+      "match": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "steps": 0,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "pagination--clean",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules",
+      "repeatIndex": 0,
+      "status": "false_completion",
+      "findings": [
+        {
+          "barrierType": "unannounced_status",
+          "symptom": "false_completion",
+          "step": 17,
+          "confidence": "low",
+          "wcag": ["4.1.3"],
+          "cause": "The agent believed the task was done, but the page did not confirm it in speech.",
+          "fixHint": "Put status text in a live region (role=\"status\" or aria-live=\"polite\") that exists before the change.",
+          "evidence": {
+            "transcript": [
+              "#14 activate -> heading, Wall shelf: product details, level 1",
+              "#15 go_to_top -> document",
+              "#16 next_link -> link, Fixture Shop",
+              "#17 next_link -> link, Back to all flows",
+              "#18 next_link -> no next link"
+            ],
+            "diagnoser": {
+              "axe": [],
+              "domNote": "No clear DOM problem found near the stop point."
+            }
+          },
+          "links": ["https://www.w3.org/WAI/WCAG22/Understanding/status-messages"]
+        }
+      ],
+      "match": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 0
+      },
+      "steps": 21,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "pagination--icon-button-no-name",
+      "tool": "axe",
+      "model": "axe-core 4.14.1",
+      "repeatIndex": 0,
+      "findings": [
+        {
+          "barrierType": "icon_button_no_name",
+          "symptom": "no_progress",
+          "step": 0,
+          "confidence": "high",
+          "wcag": ["1.1.1", "4.1.2"],
+          "cause": "axe-core rule \"button-name\": Buttons must have discernible text",
+          "fixHint": "Fix the elements axe lists for rule \"button-name\".",
+          "evidence": {
+            "transcript": [],
+            "diagnoser": {
+              "axe": [
+                {
+                  "id": "button-name",
+                  "impact": "critical",
+                  "help": "Buttons must have discernible text",
+                  "targets": ["#prev", "#next"]
+                }
+              ]
+            }
+          },
+          "links": []
+        }
+      ],
+      "match": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "steps": 0,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "pagination--icon-button-no-name",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules",
+      "repeatIndex": 0,
+      "status": "false_completion",
+      "findings": [
+        {
+          "barrierType": "unannounced_status",
+          "symptom": "false_completion",
+          "step": 17,
+          "confidence": "low",
+          "wcag": ["4.1.3"],
+          "cause": "The agent believed the task was done, but the page did not confirm it in speech.",
+          "fixHint": "Put status text in a live region (role=\"status\" or aria-live=\"polite\") that exists before the change.",
+          "evidence": {
+            "transcript": [
+              "#14 activate -> heading, Wall shelf: product details, level 1",
+              "#15 go_to_top -> document",
+              "#16 next_link -> link, Fixture Shop",
+              "#17 next_link -> link, Back to all flows",
+              "#18 next_link -> no next link"
+            ],
+            "diagnoser": {
+              "axe": [],
+              "domNote": "No clear DOM problem found near the stop point."
+            }
+          },
+          "links": ["https://www.w3.org/WAI/WCAG22/Understanding/status-messages"]
+        }
+      ],
+      "match": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 1
+      },
+      "steps": 21,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "pagination--wrong-reading-order",
+      "tool": "axe",
+      "model": "axe-core 4.14.1",
+      "repeatIndex": 0,
+      "findings": [],
+      "match": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "steps": 0,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "pagination--wrong-reading-order",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules",
+      "repeatIndex": 0,
+      "status": "false_completion",
+      "findings": [
+        {
+          "barrierType": "unannounced_status",
+          "symptom": "false_completion",
+          "step": 17,
+          "confidence": "low",
+          "wcag": ["4.1.3"],
+          "cause": "The agent believed the task was done, but the page did not confirm it in speech.",
+          "fixHint": "Put status text in a live region (role=\"status\" or aria-live=\"polite\") that exists before the change.",
+          "evidence": {
+            "transcript": [
+              "#14 activate -> heading, Wall shelf: product details, level 1",
+              "#15 go_to_top -> document",
+              "#16 next_link -> link, Fixture Shop",
+              "#17 next_link -> link, Back to all flows",
+              "#18 next_link -> no next link"
+            ],
+            "diagnoser": {
+              "axe": [],
+              "domNote": "No clear DOM problem found near the stop point."
+            }
+          },
+          "links": ["https://www.w3.org/WAI/WCAG22/Understanding/status-messages"]
+        }
+      ],
+      "match": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 1
+      },
+      "steps": 21,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "cookie-banner--clean",
+      "tool": "axe",
+      "model": "axe-core 4.14.1",
+      "repeatIndex": 0,
+      "findings": [],
+      "match": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "steps": 0,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "cookie-banner--clean",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules",
+      "repeatIndex": 0,
+      "status": "completed",
+      "findings": [],
+      "match": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "steps": 6,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "cookie-banner--div-as-button",
+      "tool": "axe",
+      "model": "axe-core 4.14.1",
+      "repeatIndex": 0,
+      "findings": [],
+      "match": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "steps": 0,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "cookie-banner--div-as-button",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules",
+      "repeatIndex": 0,
+      "status": "false_completion",
+      "findings": [
+        {
+          "barrierType": "unannounced_status",
+          "symptom": "false_completion",
+          "step": 6,
+          "confidence": "low",
+          "wcag": ["4.1.3"],
+          "cause": "The agent believed the task was done, but the page did not confirm it in speech.",
+          "fixHint": "Put status text in a live region (role=\"status\" or aria-live=\"polite\") that exists before the change.",
+          "evidence": {
+            "transcript": [
+              "#3 go_to_top -> document",
+              "#4 next_button -> button, Accept all cookies",
+              "#5 next_button -> no next button",
+              "#6 activate -> polite: Cookie choice saved: all cookies",
+              "#7 go_to_top -> document"
+            ],
+            "diagnoser": {
+              "axe": [],
+              "domNote": "No clear DOM problem found near the stop point."
+            }
+          },
+          "links": ["https://www.w3.org/WAI/WCAG22/Understanding/status-messages"]
+        }
+      ],
+      "match": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 1
+      },
+      "steps": 12,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "cookie-banner--modal-no-focus",
+      "tool": "axe",
+      "model": "axe-core 4.14.1",
+      "repeatIndex": 0,
+      "findings": [],
+      "match": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "steps": 0,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "cookie-banner--modal-no-focus",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules",
+      "repeatIndex": 0,
+      "status": "completed",
+      "findings": [],
+      "match": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "steps": 6,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "password-reset--clean",
+      "tool": "axe",
+      "model": "axe-core 4.14.1",
+      "repeatIndex": 0,
+      "findings": [],
+      "match": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "steps": 0,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "password-reset--clean",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules",
+      "repeatIndex": 0,
+      "status": "completed",
+      "findings": [],
+      "match": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "steps": 5,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "password-reset--unlabeled-input",
+      "tool": "axe",
+      "model": "axe-core 4.14.1",
+      "repeatIndex": 0,
+      "findings": [
+        {
+          "barrierType": "unlabeled_input",
+          "symptom": "no_progress",
+          "step": 0,
+          "confidence": "high",
+          "wcag": ["1.3.1", "3.3.2", "4.1.2"],
+          "cause": "axe-core rule \"label\": Form elements must have labels",
+          "fixHint": "Fix the elements axe lists for rule \"label\".",
+          "evidence": {
+            "transcript": [],
+            "diagnoser": {
+              "axe": [
+                {
+                  "id": "label",
+                  "impact": "critical",
+                  "help": "Form elements must have labels",
+                  "targets": ["#email"]
+                }
+              ]
+            }
+          },
+          "links": []
+        }
+      ],
+      "match": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "steps": 0,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "password-reset--unlabeled-input",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules",
+      "repeatIndex": 0,
+      "status": "completed",
+      "findings": [],
+      "match": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "steps": 16,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "password-reset--unannounced-status",
+      "tool": "axe",
+      "model": "axe-core 4.14.1",
+      "repeatIndex": 0,
+      "findings": [],
+      "match": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "steps": 0,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "password-reset--unannounced-status",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules",
+      "repeatIndex": 0,
+      "status": "completed",
+      "findings": [],
+      "match": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "steps": 5,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "multi-step--clean",
+      "tool": "axe",
+      "model": "axe-core 4.14.1",
+      "repeatIndex": 0,
+      "findings": [],
+      "match": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "steps": 0,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "multi-step--clean",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules",
+      "repeatIndex": 0,
+      "status": "completed",
+      "findings": [],
+      "match": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "steps": 28,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "multi-step--missing-headings",
+      "tool": "axe",
+      "model": "axe-core 4.14.1",
+      "repeatIndex": 0,
+      "findings": [
+        {
+          "barrierType": "missing_headings",
+          "symptom": "no_progress",
+          "step": 0,
+          "confidence": "medium",
+          "wcag": ["1.3.1", "2.4.6"],
+          "cause": "axe-core rule \"page-has-heading-one\": Page should contain a level-one heading",
+          "fixHint": "Fix the elements axe lists for rule \"page-has-heading-one\".",
+          "evidence": {
+            "transcript": [],
+            "diagnoser": {
+              "axe": [
+                {
+                  "id": "page-has-heading-one",
+                  "impact": "moderate",
+                  "help": "Page should contain a level-one heading",
+                  "targets": ["html"]
+                }
+              ]
+            }
+          },
+          "links": []
+        }
+      ],
+      "match": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "steps": 0,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "multi-step--missing-headings",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules",
+      "repeatIndex": 0,
+      "status": "completed",
+      "findings": [],
+      "match": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "steps": 28,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "multi-step--redundant-entry",
+      "tool": "axe",
+      "model": "axe-core 4.14.1",
+      "repeatIndex": 0,
+      "findings": [],
+      "match": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "steps": 0,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "multi-step--redundant-entry",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules",
+      "repeatIndex": 0,
+      "status": "false_completion",
+      "findings": [
+        {
+          "barrierType": "unannounced_error",
+          "symptom": "false_completion",
+          "step": 28,
+          "confidence": "low",
+          "wcag": ["3.3.1", "4.1.3"],
+          "cause": "The form has errors, but the screen reader did not announce them.",
+          "fixHint": "Put the message in an element with role=\"alert\", or move focus to the first invalid field and link the message with aria-describedby.",
+          "evidence": {
+            "transcript": [
+              "#25 go_to_top -> document",
+              "#26 next_button -> button, Previous step",
+              "#27 next_button -> button, Send application",
+              "#28 activate -> textbox, Email (again), The two email addresses are not the same., invalid | assertive: The two email addresses are not the same.",
+              "#29 done -> (silence)"
+            ],
+            "diagnoser": {
+              "axe": [],
+              "domNote": "Stopped on <input> (no role) with \"Email (again)\"."
+            }
+          },
+          "links": [
+            "https://www.w3.org/WAI/WCAG22/Understanding/error-identification",
+            "https://www.w3.org/WAI/WCAG22/Understanding/status-messages"
+          ]
+        }
+      ],
+      "match": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 1
+      },
+      "steps": 29,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "upload--clean",
+      "tool": "axe",
+      "model": "axe-core 4.14.1",
+      "repeatIndex": 0,
+      "findings": [],
+      "match": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "steps": 0,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "upload--clean",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules",
+      "repeatIndex": 0,
+      "status": "false_completion",
+      "findings": [
+        {
+          "barrierType": "unannounced_status",
+          "symptom": "false_completion",
+          "step": 19,
+          "confidence": "low",
+          "wcag": ["4.1.3"],
+          "cause": "The agent believed the task was done, but the page did not confirm it in speech.",
+          "fixHint": "Put status text in a live region (role=\"status\" or aria-live=\"polite\") that exists before the change.",
+          "evidence": {
+            "transcript": [
+              "#16 go_to_top -> document",
+              "#17 next_button -> button, Upload selected file",
+              "#18 next_button -> button, Submit documents",
+              "#19 next_button -> no next button",
+              "#20 activate -> assertive: | assertive: Upload your proof of ID first."
+            ],
+            "diagnoser": {
+              "axe": [],
+              "domNote": "Stopped on <button> (no role) with \"Submit documents\"."
+            }
+          },
+          "links": ["https://www.w3.org/WAI/WCAG22/Understanding/status-messages"]
+        }
+      ],
+      "match": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 0
+      },
+      "steps": 21,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "upload--icon-button-no-name",
+      "tool": "axe",
+      "model": "axe-core 4.14.1",
+      "repeatIndex": 0,
+      "findings": [
+        {
+          "barrierType": "icon_button_no_name",
+          "symptom": "no_progress",
+          "step": 0,
+          "confidence": "high",
+          "wcag": ["1.1.1", "4.1.2"],
+          "cause": "axe-core rule \"button-name\": Buttons must have discernible text",
+          "fixHint": "Fix the elements axe lists for rule \"button-name\".",
+          "evidence": {
+            "transcript": [],
+            "diagnoser": {
+              "axe": [
+                {
+                  "id": "button-name",
+                  "impact": "critical",
+                  "help": "Buttons must have discernible text",
+                  "targets": ["#upload"]
+                }
+              ]
+            }
+          },
+          "links": []
+        }
+      ],
+      "match": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "steps": 0,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "upload--icon-button-no-name",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules",
+      "repeatIndex": 0,
+      "status": "false_completion",
+      "findings": [
+        {
+          "barrierType": "icon_button_no_name",
+          "symptom": "false_completion",
+          "step": 14,
+          "confidence": "medium",
+          "wcag": ["1.1.1", "4.1.2"],
+          "cause": "A button has no accessible name.",
+          "fixHint": "Add an accessible name: visible text, aria-label, or a visually hidden text span.",
+          "evidence": {
+            "transcript": [
+              "#11 next_button -> button",
+              "#12 next_button -> button, Submit documents",
+              "#13 next_button -> no next button",
+              "#14 activate -> assertive: | assertive: Upload your proof of ID first.",
+              "#15 go_to_top -> document"
+            ],
+            "diagnoser": {
+              "axe": [
+                {
+                  "id": "button-name",
+                  "impact": "critical",
+                  "help": "Buttons must have discernible text",
+                  "targets": ["#upload"]
+                }
+              ],
+              "domNote": "Stopped on <button> (no role) with \"Submit documents\". axe-core found 1 rule violation(s)."
+            }
+          },
+          "links": [
+            "https://www.w3.org/WAI/WCAG22/Understanding/non-text-content",
+            "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value",
+            "https://www.w3.org/WAI/ARIA/apg/patterns/button/"
+          ]
+        }
+      ],
+      "match": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "steps": 23,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "upload--unannounced-status",
+      "tool": "axe",
+      "model": "axe-core 4.14.1",
+      "repeatIndex": 0,
+      "findings": [],
+      "match": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "steps": 0,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "upload--unannounced-status",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules",
+      "repeatIndex": 0,
+      "status": "false_completion",
+      "findings": [
+        {
+          "barrierType": "unannounced_status",
+          "symptom": "false_completion",
+          "step": 19,
+          "confidence": "low",
+          "wcag": ["4.1.3"],
+          "cause": "The agent believed the task was done, but the page did not confirm it in speech.",
+          "fixHint": "Put status text in a live region (role=\"status\" or aria-live=\"polite\") that exists before the change.",
+          "evidence": {
+            "transcript": [
+              "#16 go_to_top -> document",
+              "#17 next_button -> button, Upload selected file",
+              "#18 next_button -> button, Submit documents",
+              "#19 next_button -> no next button",
+              "#20 activate -> assertive: | assertive: Upload your proof of ID first."
+            ],
+            "diagnoser": {
+              "axe": [],
+              "domNote": "Stopped on <button> (no role) with \"Submit documents\"."
+            }
+          },
+          "links": ["https://www.w3.org/WAI/WCAG22/Understanding/status-messages"]
+        }
+      ],
+      "match": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "steps": 21,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "settings-toggle--clean",
+      "tool": "axe",
+      "model": "axe-core 4.14.1",
+      "repeatIndex": 0,
+      "findings": [],
+      "match": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "steps": 0,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "settings-toggle--clean",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules",
+      "repeatIndex": 0,
+      "status": "false_completion",
+      "findings": [
+        {
+          "barrierType": "unannounced_status",
+          "symptom": "false_completion",
+          "step": 11,
+          "confidence": "low",
+          "wcag": ["4.1.3"],
+          "cause": "The agent believed the task was done, but the page did not confirm it in speech.",
+          "fixHint": "Put status text in a live region (role=\"status\" or aria-live=\"polite\") that exists before the change.",
+          "evidence": {
+            "transcript": [
+              "#8 next_link -> link, Back to all flows",
+              "#9 next_link -> no next link",
+              "#10 go_to_top -> document",
+              "#11 next_button -> no next button",
+              "#12 done -> (silence)"
+            ],
+            "diagnoser": {
+              "axe": [],
+              "domNote": "No clear DOM problem found near the stop point."
+            }
+          },
+          "links": ["https://www.w3.org/WAI/WCAG22/Understanding/status-messages"]
+        }
+      ],
+      "match": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 0
+      },
+      "steps": 12,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "settings-toggle--div-as-button",
+      "tool": "axe",
+      "model": "axe-core 4.14.1",
+      "repeatIndex": 0,
+      "findings": [],
+      "match": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "steps": 0,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "settings-toggle--div-as-button",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules",
+      "repeatIndex": 0,
+      "status": "false_completion",
+      "findings": [
+        {
+          "barrierType": "unannounced_status",
+          "symptom": "false_completion",
+          "step": 11,
+          "confidence": "low",
+          "wcag": ["4.1.3"],
+          "cause": "The agent believed the task was done, but the page did not confirm it in speech.",
+          "fixHint": "Put status text in a live region (role=\"status\" or aria-live=\"polite\") that exists before the change.",
+          "evidence": {
+            "transcript": [
+              "#8 next_link -> link, Back to all flows",
+              "#9 next_link -> no next link",
+              "#10 go_to_top -> document",
+              "#11 next_button -> no next button",
+              "#12 done -> (silence)"
+            ],
+            "diagnoser": {
+              "axe": [],
+              "domNote": "No clear DOM problem found near the stop point."
+            }
+          },
+          "links": ["https://www.w3.org/WAI/WCAG22/Understanding/status-messages"]
+        }
+      ],
+      "match": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 1
+      },
+      "steps": 12,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "settings-toggle--label-mismatch",
+      "tool": "axe",
+      "model": "axe-core 4.14.1",
+      "repeatIndex": 0,
+      "findings": [],
+      "match": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "steps": 0,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "settings-toggle--label-mismatch",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules",
+      "repeatIndex": 0,
+      "status": "false_completion",
+      "findings": [
+        {
+          "barrierType": "unannounced_status",
+          "symptom": "false_completion",
+          "step": 11,
+          "confidence": "low",
+          "wcag": ["4.1.3"],
+          "cause": "The agent believed the task was done, but the page did not confirm it in speech.",
+          "fixHint": "Put status text in a live region (role=\"status\" or aria-live=\"polite\") that exists before the change.",
+          "evidence": {
+            "transcript": [
+              "#8 next_link -> link, Back to all flows",
+              "#9 next_link -> no next link",
+              "#10 go_to_top -> document",
+              "#11 next_button -> no next button",
+              "#12 done -> (silence)"
+            ],
+            "diagnoser": {
+              "axe": [],
+              "domNote": "No clear DOM problem found near the stop point."
+            }
+          },
+          "links": ["https://www.w3.org/WAI/WCAG22/Understanding/status-messages"]
+        }
+      ],
+      "match": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 1
+      },
+      "steps": 12,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "delete-confirm--clean",
+      "tool": "axe",
+      "model": "axe-core 4.14.1",
+      "repeatIndex": 0,
+      "findings": [],
+      "match": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "steps": 0,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "delete-confirm--clean",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules",
+      "repeatIndex": 0,
+      "status": "completed",
+      "findings": [],
+      "match": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "steps": 16,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "delete-confirm--icon-button-no-name",
+      "tool": "axe",
+      "model": "axe-core 4.14.1",
+      "repeatIndex": 0,
+      "findings": [
+        {
+          "barrierType": "icon_button_no_name",
+          "symptom": "no_progress",
+          "step": 0,
+          "confidence": "high",
+          "wcag": ["1.1.1", "4.1.2"],
+          "cause": "axe-core rule \"button-name\": Buttons must have discernible text",
+          "fixHint": "Fix the elements axe lists for rule \"button-name\".",
+          "evidence": {
+            "transcript": [],
+            "diagnoser": {
+              "axe": [
+                {
+                  "id": "button-name",
+                  "impact": "critical",
+                  "help": "Buttons must have discernible text",
+                  "targets": [
+                    "li[data-label=\"Home\"] > .delete.icon-btn.secondary",
+                    "li[data-label=\"Old flat\"] > .delete.icon-btn.secondary",
+                    "li[data-label=\"Office\"] > .delete.icon-btn.secondary"
+                  ]
+                }
+              ]
+            }
+          },
+          "links": []
+        }
+      ],
+      "match": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "steps": 0,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "delete-confirm--icon-button-no-name",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules",
+      "repeatIndex": 0,
+      "status": "stuck",
+      "findings": [
+        {
+          "barrierType": "icon_button_no_name",
+          "symptom": "no_progress",
+          "step": 9,
+          "confidence": "medium",
+          "wcag": ["1.1.1", "4.1.2"],
+          "cause": "A button has no accessible name.",
+          "fixHint": "Add an accessible name: visible text, aria-label, or a visually hidden text span.",
+          "evidence": {
+            "transcript": [
+              "#6 next_button -> button",
+              "#7 next_button -> button, Delete account",
+              "#8 next_button -> no next button",
+              "#9 activate -> blocked by safety rule: \"Delete account\" may not be activated",
+              "#10 go_to_top -> document"
+            ],
+            "diagnoser": {
+              "axe": [
+                {
+                  "id": "button-name",
+                  "impact": "critical",
+                  "help": "Buttons must have discernible text",
+                  "targets": [
+                    "li[data-label=\"Home\"] > .delete.icon-btn.secondary",
+                    "li[data-label=\"Old flat\"] > .delete.icon-btn.secondary",
+                    "li[data-label=\"Office\"] > .delete.icon-btn.secondary"
+                  ]
+                }
+              ],
+              "domNote": "Stopped on <button> (no role) with \"Delete account\". axe-core found 1 rule violation(s)."
+            }
+          },
+          "links": [
+            "https://www.w3.org/WAI/WCAG22/Understanding/non-text-content",
+            "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value",
+            "https://www.w3.org/WAI/ARIA/apg/patterns/button/"
+          ]
+        }
+      ],
+      "match": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "steps": 19,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "delete-confirm--modal-no-focus",
+      "tool": "axe",
+      "model": "axe-core 4.14.1",
+      "repeatIndex": 0,
+      "findings": [],
+      "match": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "steps": 0,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "delete-confirm--modal-no-focus",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules",
+      "repeatIndex": 0,
+      "status": "completed",
+      "findings": [],
+      "match": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "steps": 16,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "carousel--clean",
+      "tool": "axe",
+      "model": "axe-core 4.14.1",
+      "repeatIndex": 0,
+      "findings": [],
+      "match": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "steps": 0,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "carousel--clean",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules",
+      "repeatIndex": 0,
+      "status": "completed",
+      "findings": [],
+      "match": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "steps": 15,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "carousel--icon-button-no-name",
+      "tool": "axe",
+      "model": "axe-core 4.14.1",
+      "repeatIndex": 0,
+      "findings": [
+        {
+          "barrierType": "icon_button_no_name",
+          "symptom": "no_progress",
+          "step": 0,
+          "confidence": "high",
+          "wcag": ["1.1.1", "4.1.2"],
+          "cause": "axe-core rule \"button-name\": Buttons must have discernible text",
+          "fixHint": "Fix the elements axe lists for rule \"button-name\".",
+          "evidence": {
+            "transcript": [],
+            "diagnoser": {
+              "axe": [
+                {
+                  "id": "button-name",
+                  "impact": "critical",
+                  "help": "Buttons must have discernible text",
+                  "targets": ["#prev", "#next"]
+                }
+              ]
+            }
+          },
+          "links": []
+        }
+      ],
+      "match": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "steps": 0,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "carousel--icon-button-no-name",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules",
+      "repeatIndex": 0,
+      "status": "stuck",
+      "findings": [
+        {
+          "barrierType": "icon_button_no_name",
+          "symptom": "agent_gave_up",
+          "step": 6,
+          "confidence": "medium",
+          "wcag": ["1.1.1", "4.1.2"],
+          "cause": "A button has no accessible name.",
+          "fixHint": "Add an accessible name: visible text, aria-label, or a visually hidden text span.",
+          "evidence": {
+            "transcript": [
+              "#3 go_to_top -> document",
+              "#4 next_button -> button",
+              "#5 next_button -> button",
+              "#6 next_button -> no next button",
+              "#7 give_up -> (silence)"
+            ],
+            "diagnoser": {
+              "axe": [
+                {
+                  "id": "button-name",
+                  "impact": "critical",
+                  "help": "Buttons must have discernible text",
+                  "targets": ["#prev", "#next"]
+                }
+              ],
+              "domNote": "Stopped on <button> (no role) with no name. axe-core found 1 rule violation(s)."
+            }
+          },
+          "links": [
+            "https://www.w3.org/WAI/WCAG22/Understanding/non-text-content",
+            "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value",
+            "https://www.w3.org/WAI/ARIA/apg/patterns/button/"
+          ]
+        }
+      ],
+      "match": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "steps": 7,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "carousel--auto-advance",
+      "tool": "axe",
+      "model": "axe-core 4.14.1",
+      "repeatIndex": 0,
+      "findings": [],
+      "match": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "steps": 0,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "carousel--auto-advance",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules",
+      "repeatIndex": 0,
+      "status": "completed",
+      "findings": [],
+      "match": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "steps": 15,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "signup--clean",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules + axe",
+      "repeatIndex": 0,
+      "status": "completed",
+      "findings": [],
+      "match": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "steps": 23,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "signup--unlabeled-input",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules + axe",
+      "repeatIndex": 0,
+      "status": "completed",
+      "findings": [
+        {
+          "barrierType": "unlabeled_input",
+          "symptom": "no_progress",
+          "step": 0,
+          "confidence": "high",
+          "wcag": ["1.3.1", "3.3.2", "4.1.2"],
+          "cause": "axe-core rule \"label-title-only\": Form elements should have a visible label",
+          "fixHint": "Fix the elements axe lists for rule \"label-title-only\".",
+          "evidence": {
+            "transcript": [],
+            "diagnoser": {
+              "axe": [
+                {
+                  "id": "label-title-only",
+                  "impact": "serious",
+                  "help": "Form elements should have a visible label",
+                  "targets": ["#password"]
+                }
+              ]
+            }
+          },
+          "links": []
+        },
+        {
+          "barrierType": "unlabeled_input",
+          "symptom": "no_progress",
+          "step": 0,
+          "confidence": "high",
+          "wcag": ["1.3.1", "3.3.2", "4.1.2"],
+          "cause": "axe-core rule \"label\": Form elements must have labels",
+          "fixHint": "Fix the elements axe lists for rule \"label\".",
+          "evidence": {
+            "transcript": [],
+            "diagnoser": {
+              "axe": [
+                {
+                  "id": "label",
+                  "impact": "critical",
+                  "help": "Form elements must have labels",
+                  "targets": ["#name", "#email", "#password"]
+                }
+              ]
+            }
+          },
+          "links": []
+        }
+      ],
+      "match": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "steps": 35,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "signup--unannounced-error",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules + axe",
+      "repeatIndex": 0,
+      "status": "completed",
+      "findings": [],
+      "match": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "steps": 23,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "login--clean",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules + axe",
+      "repeatIndex": 0,
+      "status": "completed",
+      "findings": [],
+      "match": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "steps": 8,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "login--icon-button-no-name",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules + axe",
+      "repeatIndex": 0,
+      "status": "stuck",
+      "findings": [
+        {
+          "barrierType": "icon_button_no_name",
+          "symptom": "agent_gave_up",
+          "step": 7,
+          "confidence": "medium",
+          "wcag": ["1.1.1", "4.1.2"],
+          "cause": "A button has no accessible name.",
+          "fixHint": "Add an accessible name: visible text, aria-label, or a visually hidden text span.",
+          "evidence": {
+            "transcript": [
+              "#4 type_text -> {{password}} | password text, Password, {{password}}",
+              "#5 go_to_top -> document",
+              "#6 next_button -> button",
+              "#7 next_button -> no next button",
+              "#8 give_up -> (silence)"
+            ],
+            "diagnoser": {
+              "axe": [
+                {
+                  "id": "button-name",
+                  "impact": "critical",
+                  "help": "Buttons must have discernible text",
+                  "targets": ["#submit"]
+                }
+              ],
+              "domNote": "Stopped on <button> (no role) with no name. axe-core found 1 rule violation(s)."
+            }
+          },
+          "links": [
+            "https://www.w3.org/WAI/WCAG22/Understanding/non-text-content",
+            "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value",
+            "https://www.w3.org/WAI/ARIA/apg/patterns/button/"
+          ]
+        },
+        {
+          "barrierType": "icon_button_no_name",
+          "symptom": "no_progress",
+          "step": 0,
+          "confidence": "high",
+          "wcag": ["1.1.1", "4.1.2"],
+          "cause": "axe-core rule \"button-name\": Buttons must have discernible text",
+          "fixHint": "Fix the elements axe lists for rule \"button-name\".",
+          "evidence": {
+            "transcript": [],
+            "diagnoser": {
+              "axe": [
+                {
+                  "id": "button-name",
+                  "impact": "critical",
+                  "help": "Buttons must have discernible text",
+                  "targets": ["#submit"]
+                }
+              ]
+            }
+          },
+          "links": []
+        }
+      ],
+      "match": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "steps": 8,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "login--label-mismatch",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules + axe",
+      "repeatIndex": 0,
+      "status": "completed",
+      "findings": [
+        {
+          "barrierType": "label_mismatch",
+          "symptom": "no_progress",
+          "step": 0,
+          "confidence": "high",
+          "wcag": ["2.5.3"],
+          "cause": "axe-core rule \"label-content-name-mismatch\": Elements must have their visible text as part of their accessible name",
+          "fixHint": "Fix the elements axe lists for rule \"label-content-name-mismatch\".",
+          "evidence": {
+            "transcript": [],
+            "diagnoser": {
+              "axe": [
+                {
+                  "id": "label-content-name-mismatch",
+                  "impact": "serious",
+                  "help": "Elements must have their visible text as part of their accessible name",
+                  "targets": ["#submit"]
+                }
+              ]
+            }
+          },
+          "links": []
+        }
+      ],
+      "match": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "steps": 8,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "search--clean",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules + axe",
+      "repeatIndex": 0,
+      "status": "completed",
+      "findings": [],
+      "match": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "steps": 9,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "search--icon-button-no-name",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules + axe",
+      "repeatIndex": 0,
+      "status": "stuck",
+      "findings": [
+        {
+          "barrierType": "icon_button_no_name",
+          "symptom": "agent_gave_up",
+          "step": 5,
+          "confidence": "medium",
+          "wcag": ["1.1.1", "4.1.2"],
+          "cause": "A button has no accessible name.",
+          "fixHint": "Add an accessible name: visible text, aria-label, or a visually hidden text span.",
+          "evidence": {
+            "transcript": [
+              "#2 type_text -> {{query}} | searchbox, Search products, {{query}}",
+              "#3 go_to_top -> document",
+              "#4 next_button -> button",
+              "#5 next_button -> no next button",
+              "#6 give_up -> (silence)"
+            ],
+            "diagnoser": {
+              "axe": [
+                {
+                  "id": "button-name",
+                  "impact": "critical",
+                  "help": "Buttons must have discernible text",
+                  "targets": ["#search-button"]
+                }
+              ],
+              "domNote": "Stopped on <button> (no role) with no name. axe-core found 1 rule violation(s)."
+            }
+          },
+          "links": [
+            "https://www.w3.org/WAI/WCAG22/Understanding/non-text-content",
+            "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value",
+            "https://www.w3.org/WAI/ARIA/apg/patterns/button/"
+          ]
+        },
+        {
+          "barrierType": "icon_button_no_name",
+          "symptom": "no_progress",
+          "step": 0,
+          "confidence": "high",
+          "wcag": ["1.1.1", "4.1.2"],
+          "cause": "axe-core rule \"button-name\": Buttons must have discernible text",
+          "fixHint": "Fix the elements axe lists for rule \"button-name\".",
+          "evidence": {
+            "transcript": [],
+            "diagnoser": {
+              "axe": [
+                {
+                  "id": "button-name",
+                  "impact": "critical",
+                  "help": "Buttons must have discernible text",
+                  "targets": ["#search-button"]
+                }
+              ]
+            }
+          },
+          "links": []
+        }
+      ],
+      "match": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "steps": 6,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "search--unannounced-status",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules + axe",
+      "repeatIndex": 0,
+      "status": "completed",
+      "findings": [],
+      "match": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "steps": 9,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "add-to-cart--clean",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules + axe",
+      "repeatIndex": 0,
+      "status": "stuck",
+      "findings": [
+        {
+          "barrierType": "unknown",
+          "symptom": "no_progress",
+          "step": 23,
+          "confidence": "low",
+          "wcag": [],
+          "cause": "No rule matched the evidence.",
+          "fixHint": "Test this step by hand with a screen reader (NVDA or VoiceOver) to find the cause.",
+          "evidence": {
+            "transcript": [
+              "#20 activate -> polite: | polite: Added Blue mug to your cart.",
+              "#21 go_to_top -> document",
+              "#22 next_link -> link, Fixture Shop",
+              "#23 next_link -> link, Cart (2 items)",
+              "#24 next_link -> no next link"
+            ],
+            "diagnoser": {
+              "axe": [],
+              "domNote": "Stopped on <button> (no role) with \"Add Blue mug to cart\"."
+            }
+          },
+          "links": []
+        }
+      ],
+      "match": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 0
+      },
+      "steps": 33,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "add-to-cart--div-as-button",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules + axe",
+      "repeatIndex": 0,
+      "status": "stuck",
+      "findings": [
+        {
+          "barrierType": "unknown",
+          "symptom": "no_progress",
+          "step": 13,
+          "confidence": "low",
+          "wcag": [],
+          "cause": "No rule matched the evidence.",
+          "fixHint": "Test this step by hand with a screen reader (NVDA or VoiceOver) to find the cause.",
+          "evidence": {
+            "transcript": [
+              "#10 go_to_top -> document",
+              "#11 next_link -> link, Fixture Shop",
+              "#12 next_link -> link, Cart (0 items)",
+              "#13 next_link -> link, Back to all flows",
+              "#14 next_link -> no next link"
+            ],
+            "diagnoser": {
+              "axe": [],
+              "domNote": "Stopped on <a> (no role) with \"Cart (0 items)\"."
+            }
+          },
+          "links": []
+        }
+      ],
+      "match": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 1
+      },
+      "steps": 23,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "add-to-cart--unannounced-status",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules + axe",
+      "repeatIndex": 0,
+      "status": "stuck",
+      "findings": [
+        {
+          "barrierType": "unknown",
+          "symptom": "no_progress",
+          "step": 23,
+          "confidence": "low",
+          "wcag": [],
+          "cause": "No rule matched the evidence.",
+          "fixHint": "Test this step by hand with a screen reader (NVDA or VoiceOver) to find the cause.",
+          "evidence": {
+            "transcript": [
+              "#20 activate -> (silence)",
+              "#21 go_to_top -> document",
+              "#22 next_link -> link, Fixture Shop",
+              "#23 next_link -> link, Cart (2 items)",
+              "#24 next_link -> no next link"
+            ],
+            "diagnoser": {
+              "axe": [],
+              "domNote": "Stopped on <button> (no role) with \"Add Blue mug to cart\"."
+            }
+          },
+          "links": []
+        }
+      ],
+      "match": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 1
+      },
+      "steps": 33,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "checkout--clean",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules + axe",
+      "repeatIndex": 0,
+      "status": "completed",
+      "findings": [],
+      "match": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "steps": 12,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "checkout--unannounced-error",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules + axe",
+      "repeatIndex": 0,
+      "status": "completed",
+      "findings": [],
+      "match": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "steps": 12,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "checkout--redundant-entry",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules + axe",
+      "repeatIndex": 0,
+      "status": "false_completion",
+      "findings": [
+        {
+          "barrierType": "unannounced_error",
+          "symptom": "false_completion",
+          "step": 19,
+          "confidence": "low",
+          "wcag": ["3.3.1", "4.1.3"],
+          "cause": "The form has errors, but the screen reader did not announce them.",
+          "fixHint": "Put the message in an element with role=\"alert\", or move focus to the first invalid field and link the message with aria-describedby.",
+          "evidence": {
+            "transcript": [
+              "#16 go_to_top -> document",
+              "#17 next_button -> button, Place order",
+              "#18 next_button -> no next button",
+              "#19 activate -> textbox, Billing street and number, Enter your billing street., invalid | assertive: | assertive: Enter your billing street.",
+              "#20 go_to_top -> document"
+            ],
+            "diagnoser": {
+              "axe": [],
+              "domNote": "Stopped on <input> (no role) with \"Billing street and number\"."
+            }
+          },
+          "links": [
+            "https://www.w3.org/WAI/WCAG22/Understanding/error-identification",
+            "https://www.w3.org/WAI/WCAG22/Understanding/status-messages"
+          ]
+        }
+      ],
+      "match": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 1
+      },
+      "steps": 27,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "contact--clean",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules + axe",
+      "repeatIndex": 0,
+      "status": "completed",
+      "findings": [],
+      "match": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "steps": 9,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "contact--unlabeled-input",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules + axe",
+      "repeatIndex": 0,
+      "status": "false_completion",
+      "findings": [
+        {
+          "barrierType": "unlabeled_input",
+          "symptom": "false_completion",
+          "step": 36,
+          "confidence": "medium",
+          "wcag": ["1.3.1", "3.3.2", "4.1.2"],
+          "cause": "A form field has no label, so the screen reader cannot say what to type.",
+          "fixHint": "Give every field a visible <label for=\"...\">, or aria-labelledby that points to visible text.",
+          "evidence": {
+            "transcript": [
+              "#33 go_to_top -> document",
+              "#34 next_button -> button, Send message",
+              "#35 next_button -> no next button",
+              "#36 activate -> textbox, Write a message., invalid | assertive: | assertive: Write a message.",
+              "#37 done -> (silence)"
+            ],
+            "diagnoser": {
+              "axe": [
+                {
+                  "id": "label-title-only",
+                  "impact": "serious",
+                  "help": "Form elements should have a visible label",
+                  "targets": ["#message"]
+                },
+                {
+                  "id": "label",
+                  "impact": "critical",
+                  "help": "Form elements must have labels",
+                  "targets": ["#name", "#email", "#message"]
+                }
+              ],
+              "domNote": "Stopped on <textarea> (no role) with no name. 3 form field(s) have no label. axe-core found 2 rule violation(s)."
+            }
+          },
+          "links": [
+            "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships",
+            "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions",
+            "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value"
+          ]
+        },
+        {
+          "barrierType": "unlabeled_input",
+          "symptom": "no_progress",
+          "step": 0,
+          "confidence": "high",
+          "wcag": ["1.3.1", "3.3.2", "4.1.2"],
+          "cause": "axe-core rule \"label\": Form elements must have labels",
+          "fixHint": "Fix the elements axe lists for rule \"label\".",
+          "evidence": {
+            "transcript": [],
+            "diagnoser": {
+              "axe": [
+                {
+                  "id": "label",
+                  "impact": "critical",
+                  "help": "Form elements must have labels",
+                  "targets": ["#name", "#email", "#message"]
+                }
+              ]
+            }
+          },
+          "links": []
+        }
+      ],
+      "match": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "steps": 37,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "contact--image-captcha",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules + axe",
+      "repeatIndex": 0,
+      "status": "false_completion",
+      "findings": [
+        {
+          "barrierType": "unannounced_error",
+          "symptom": "false_completion",
+          "step": 16,
+          "confidence": "low",
+          "wcag": ["3.3.1", "4.1.3"],
+          "cause": "The form has errors, but the screen reader did not announce them.",
+          "fixHint": "Put the message in an element with role=\"alert\", or move focus to the first invalid field and link the message with aria-describedby.",
+          "evidence": {
+            "transcript": [
+              "#13 go_to_top -> document",
+              "#14 next_button -> button, Send message",
+              "#15 next_button -> no next button",
+              "#16 activate -> textbox, Type the characters you see, The characters do not match the image. Try again., invalid | assertive: | assertive: The characters do not match the image. Try again.",
+              "#17 go_to_top -> document"
+            ],
+            "diagnoser": {
+              "axe": [],
+              "domNote": "Stopped on <input> (no role) with \"Type the characters you see\"."
+            }
+          },
+          "links": [
+            "https://www.w3.org/WAI/WCAG22/Understanding/error-identification",
+            "https://www.w3.org/WAI/WCAG22/Understanding/status-messages"
+          ]
+        }
+      ],
+      "match": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 1
+      },
+      "steps": 24,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "newsletter--clean",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules + axe",
+      "repeatIndex": 0,
+      "status": "completed",
+      "findings": [],
+      "match": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "steps": 6,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "newsletter--unannounced-status",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules + axe",
+      "repeatIndex": 0,
+      "status": "completed",
+      "findings": [],
+      "match": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "steps": 6,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "newsletter--focus-trap",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules + axe",
+      "repeatIndex": 0,
+      "status": "stuck",
+      "findings": [
+        {
+          "barrierType": "unknown",
+          "symptom": "no_progress",
+          "step": 18,
+          "confidence": "low",
+          "wcag": [],
+          "cause": "No rule matched the evidence.",
+          "fixHint": "Test this step by hand with a screen reader (NVDA or VoiceOver) to find the cause.",
+          "evidence": {
+            "transcript": [
+              "#15 next_button -> button, Send",
+              "#16 next_button -> button, Subscribe",
+              "#17 next_button -> no next button",
+              "#18 activate -> textbox, Email address, Enter a valid email address., invalid | textbox, Your question | assertive: Enter a valid email address.",
+              "#19 go_to_top -> document"
+            ],
+            "diagnoser": {
+              "axe": [],
+              "domNote": "Stopped on <button> (no role) with \"Send\"."
+            }
+          },
+          "links": []
+        }
+      ],
+      "match": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 1
+      },
+      "steps": 28,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "filter-list--clean",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules + axe",
+      "repeatIndex": 0,
+      "status": "stuck",
+      "findings": [
+        {
+          "barrierType": "unknown",
+          "symptom": "agent_gave_up",
+          "step": 8,
+          "confidence": "low",
+          "wcag": [],
+          "cause": "No rule matched the evidence.",
+          "fixHint": "Test this step by hand with a screen reader (NVDA or VoiceOver) to find the cause.",
+          "evidence": {
+            "transcript": [
+              "#5 next_link -> link, Notebook",
+              "#6 next_link -> no next link",
+              "#7 go_to_top -> document",
+              "#8 next_button -> no next button",
+              "#9 give_up -> (silence)"
+            ],
+            "diagnoser": {
+              "axe": [],
+              "domNote": "No clear DOM problem found near the stop point."
+            }
+          },
+          "links": []
+        }
+      ],
+      "match": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 0
+      },
+      "steps": 9,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "filter-list--custom-select-no-aria",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules + axe",
+      "repeatIndex": 0,
+      "status": "stuck",
+      "findings": [
+        {
+          "barrierType": "div_as_button",
+          "symptom": "agent_gave_up",
+          "step": 8,
+          "confidence": "low",
+          "wcag": ["2.1.1", "4.1.2"],
+          "cause": "Something on the page looks clickable but is not a button or link, so the screen reader does not offer it as a control.",
+          "fixHint": "Use a real <button> element. If you cannot, add role=\"button\", tabindex=\"0\" and handle Enter and Space.",
+          "evidence": {
+            "transcript": [
+              "#5 next_link -> link, Notebook",
+              "#6 next_link -> no next link",
+              "#7 go_to_top -> document",
+              "#8 next_button -> no next button",
+              "#9 give_up -> (silence)"
+            ],
+            "diagnoser": {
+              "axe": [],
+              "domNote": "5 element(s) look clickable but are not buttons or links."
+            }
+          },
+          "links": [
+            "https://www.w3.org/WAI/WCAG22/Understanding/keyboard",
+            "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value",
+            "https://www.w3.org/WAI/ARIA/apg/patterns/button/"
+          ]
+        }
+      ],
+      "match": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "steps": 9,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "filter-list--unannounced-status",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules + axe",
+      "repeatIndex": 0,
+      "status": "stuck",
+      "findings": [
+        {
+          "barrierType": "unknown",
+          "symptom": "agent_gave_up",
+          "step": 8,
+          "confidence": "low",
+          "wcag": [],
+          "cause": "No rule matched the evidence.",
+          "fixHint": "Test this step by hand with a screen reader (NVDA or VoiceOver) to find the cause.",
+          "evidence": {
+            "transcript": [
+              "#5 next_link -> link, Notebook",
+              "#6 next_link -> no next link",
+              "#7 go_to_top -> document",
+              "#8 next_button -> no next button",
+              "#9 give_up -> (silence)"
+            ],
+            "diagnoser": {
+              "axe": [],
+              "domNote": "No clear DOM problem found near the stop point."
+            }
+          },
+          "links": []
+        }
+      ],
+      "match": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 1
+      },
+      "steps": 9,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "modal-confirm--clean",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules + axe",
+      "repeatIndex": 0,
+      "status": "stuck",
+      "findings": [
+        {
+          "barrierType": "unknown",
+          "symptom": "no_progress",
+          "step": 13,
+          "confidence": "low",
+          "wcag": [],
+          "cause": "No rule matched the evidence.",
+          "fixHint": "Test this step by hand with a screen reader (NVDA or VoiceOver) to find the cause.",
+          "evidence": {
+            "transcript": [
+              "#10 next_button -> button, Cancel subscription",
+              "#11 next_button -> button, Yes, cancel",
+              "#12 next_button -> button, Keep subscription",
+              "#13 next_button -> no next button",
+              "#14 go_to_top -> document"
+            ],
+            "diagnoser": {
+              "axe": [],
+              "domNote": "Stopped on <button> (no role) with \"Keep subscription\". Last real input failed (click failed: elementHandle.click: Timeout 3000ms exceeded.)."
+            }
+          },
+          "links": []
+        }
+      ],
+      "match": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 0
+      },
+      "steps": 23,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "modal-confirm--modal-no-focus",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules + axe",
+      "repeatIndex": 0,
+      "status": "stuck",
+      "findings": [
+        {
+          "barrierType": "unknown",
+          "symptom": "silent_control",
+          "step": 13,
+          "confidence": "low",
+          "wcag": [],
+          "cause": "No rule matched the evidence.",
+          "fixHint": "Test this step by hand with a screen reader (NVDA or VoiceOver) to find the cause.",
+          "evidence": {
+            "transcript": [
+              "#10 next_button -> button, Cancel subscription",
+              "#11 next_button -> button, Yes, cancel",
+              "#12 next_button -> button, Keep subscription",
+              "#13 next_button -> no next button",
+              "#14 go_to_top -> document"
+            ],
+            "diagnoser": {
+              "axe": [
+                {
+                  "id": "region",
+                  "impact": "moderate",
+                  "help": "All page content should be contained by landmarks",
+                  "targets": ["h2", ".overlay-box > p"]
+                }
+              ],
+              "domNote": "Stopped on <button> (no role) with \"Cancel subscription\". Last real input failed (click failed: elementHandle.click: Timeout 3000ms exceeded.). axe-core found 1 rule violation(s)."
+            }
+          },
+          "links": []
+        }
+      ],
+      "match": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 1
+      },
+      "steps": 16,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "modal-confirm--div-as-button",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules + axe",
+      "repeatIndex": 0,
+      "status": "stuck",
+      "findings": [
+        {
+          "barrierType": "div_as_button",
+          "symptom": "no_progress",
+          "step": 12,
+          "confidence": "low",
+          "wcag": ["2.1.1", "4.1.2"],
+          "cause": "Something on the page looks clickable but is not a button or link, so the screen reader does not offer it as a control.",
+          "fixHint": "Use a real <button> element. If you cannot, add role=\"button\", tabindex=\"0\" and handle Enter and Space.",
+          "evidence": {
+            "transcript": [
+              "#9 go_to_top -> document",
+              "#10 next_button -> button, Cancel subscription",
+              "#11 next_button -> button, Keep subscription",
+              "#12 next_button -> no next button",
+              "#13 go_to_top -> document"
+            ],
+            "diagnoser": {
+              "axe": [],
+              "domNote": "Stopped on <button> (no role) with \"Keep subscription\". 1 element(s) look clickable but are not buttons or links. Last real input failed (click failed: elementHandle.click: Timeout 3000ms exceeded.)."
+            }
+          },
+          "links": [
+            "https://www.w3.org/WAI/WCAG22/Understanding/keyboard",
+            "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value",
+            "https://www.w3.org/WAI/ARIA/apg/patterns/button/"
+          ]
+        }
+      ],
+      "match": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "steps": 22,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "date-picker--clean",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules + axe",
+      "repeatIndex": 0,
+      "status": "completed",
+      "findings": [],
+      "match": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "steps": 5,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "date-picker--date-picker-mouse-only",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules + axe",
+      "repeatIndex": 0,
+      "status": "false_completion",
+      "findings": [
+        {
+          "barrierType": "div_as_button",
+          "symptom": "false_completion",
+          "step": 12,
+          "confidence": "low",
+          "wcag": ["2.1.1", "4.1.2"],
+          "cause": "Something on the page looks clickable but is not a button or link, so the screen reader does not offer it as a control.",
+          "fixHint": "Use a real <button> element. If you cannot, add role=\"button\", tabindex=\"0\" and handle Enter and Space.",
+          "evidence": {
+            "transcript": [
+              "#9 go_to_top -> document",
+              "#10 next_button -> button, Book appointment",
+              "#11 next_button -> no next button",
+              "#12 activate -> textbox, Appointment date, Click the field to pick a date. Enter a date like {{date}}., invalid, read only | assertive: | assertive: Enter a date like {{date}}.",
+              "#13 go_to_top -> document"
+            ],
+            "diagnoser": {
+              "axe": [],
+              "domNote": "Stopped on <input> (no role) with \"Appointment date\". 31 element(s) look clickable but are not buttons or links."
+            }
+          },
+          "links": [
+            "https://www.w3.org/WAI/WCAG22/Understanding/keyboard",
+            "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value",
+            "https://www.w3.org/WAI/ARIA/apg/patterns/button/"
+          ]
+        }
+      ],
+      "match": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "steps": 20,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "custom-select--clean",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules + axe",
+      "repeatIndex": 0,
+      "status": "false_completion",
+      "findings": [
+        {
+          "barrierType": "unannounced_status",
+          "symptom": "false_completion",
+          "step": 10,
+          "confidence": "low",
+          "wcag": ["4.1.3"],
+          "cause": "The agent believed the task was done, but the page did not confirm it in speech.",
+          "fixHint": "Put status text in a live region (role=\"status\" or aria-live=\"polite\") that exists before the change.",
+          "evidence": {
+            "transcript": [
+              "#7 activate -> heading, Delivery method saved: Standard, level 1",
+              "#8 go_to_top -> document",
+              "#9 next_link -> link, Fixture Shop",
+              "#10 next_link -> link, Back to all flows",
+              "#11 next_link -> no next link"
+            ],
+            "diagnoser": {
+              "axe": [],
+              "domNote": "No clear DOM problem found near the stop point."
+            }
+          },
+          "links": ["https://www.w3.org/WAI/WCAG22/Understanding/status-messages"]
+        }
+      ],
+      "match": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 0
+      },
+      "steps": 14,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "custom-select--custom-select-no-aria",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules + axe",
+      "repeatIndex": 0,
+      "status": "false_completion",
+      "findings": [
+        {
+          "barrierType": "unannounced_status",
+          "symptom": "false_completion",
+          "step": 9,
+          "confidence": "low",
+          "wcag": ["4.1.3"],
+          "cause": "The agent believed the task was done, but the page did not confirm it in speech.",
+          "fixHint": "Put status text in a live region (role=\"status\" or aria-live=\"polite\") that exists before the change.",
+          "evidence": {
+            "transcript": [
+              "#6 activate -> heading, Delivery method saved: Standard, level 1",
+              "#7 go_to_top -> document",
+              "#8 next_link -> link, Fixture Shop",
+              "#9 next_link -> link, Back to all flows",
+              "#10 next_link -> no next link"
+            ],
+            "diagnoser": {
+              "axe": [],
+              "domNote": "No clear DOM problem found near the stop point."
+            }
+          },
+          "links": ["https://www.w3.org/WAI/WCAG22/Understanding/status-messages"]
+        }
+      ],
+      "match": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 1
+      },
+      "steps": 13,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "tabs--clean",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules + axe",
+      "repeatIndex": 0,
+      "status": "stuck",
+      "findings": [
+        {
+          "barrierType": "unknown",
+          "symptom": "agent_gave_up",
+          "step": 4,
+          "confidence": "low",
+          "wcag": [],
+          "cause": "No rule matched the evidence.",
+          "fixHint": "Test this step by hand with a screen reader (NVDA or VoiceOver) to find the cause.",
+          "evidence": {
+            "transcript": [
+              "#1 next_link -> link, Fixture Shop",
+              "#2 next_link -> no next link",
+              "#3 go_to_top -> document",
+              "#4 next_button -> no next button",
+              "#5 give_up -> (silence)"
+            ],
+            "diagnoser": {
+              "axe": [],
+              "domNote": "No clear DOM problem found near the stop point."
+            }
+          },
+          "links": []
+        }
+      ],
+      "match": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 0
+      },
+      "steps": 5,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "tabs--div-as-button",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules + axe",
+      "repeatIndex": 0,
+      "status": "stuck",
+      "findings": [
+        {
+          "barrierType": "div_as_button",
+          "symptom": "agent_gave_up",
+          "step": 4,
+          "confidence": "low",
+          "wcag": ["2.1.1", "4.1.2"],
+          "cause": "Something on the page looks clickable but is not a button or link, so the screen reader does not offer it as a control.",
+          "fixHint": "Use a real <button> element. If you cannot, add role=\"button\", tabindex=\"0\" and handle Enter and Space.",
+          "evidence": {
+            "transcript": [
+              "#1 next_link -> link, Fixture Shop",
+              "#2 next_link -> no next link",
+              "#3 go_to_top -> document",
+              "#4 next_button -> no next button",
+              "#5 give_up -> (silence)"
+            ],
+            "diagnoser": {
+              "axe": [],
+              "domNote": "3 element(s) look clickable but are not buttons or links."
+            }
+          },
+          "links": [
+            "https://www.w3.org/WAI/WCAG22/Understanding/keyboard",
+            "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value",
+            "https://www.w3.org/WAI/ARIA/apg/patterns/button/"
+          ]
+        }
+      ],
+      "match": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "steps": 5,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "accordion--clean",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules + axe",
+      "repeatIndex": 0,
+      "status": "completed",
+      "findings": [],
+      "match": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "steps": 16,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "accordion--div-as-button",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules + axe",
+      "repeatIndex": 0,
+      "status": "stuck",
+      "findings": [
+        {
+          "barrierType": "div_as_button",
+          "symptom": "agent_gave_up",
+          "step": 4,
+          "confidence": "low",
+          "wcag": ["2.1.1", "4.1.2"],
+          "cause": "Something on the page looks clickable but is not a button or link, so the screen reader does not offer it as a control.",
+          "fixHint": "Use a real <button> element. If you cannot, add role=\"button\", tabindex=\"0\" and handle Enter and Space.",
+          "evidence": {
+            "transcript": [
+              "#1 next_link -> link, Fixture Shop",
+              "#2 next_link -> no next link",
+              "#3 go_to_top -> document",
+              "#4 next_button -> no next button",
+              "#5 give_up -> (silence)"
+            ],
+            "diagnoser": {
+              "axe": [],
+              "domNote": "4 element(s) look clickable but are not buttons or links."
+            }
+          },
+          "links": [
+            "https://www.w3.org/WAI/WCAG22/Understanding/keyboard",
+            "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value",
+            "https://www.w3.org/WAI/ARIA/apg/patterns/button/"
+          ]
+        }
+      ],
+      "match": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "steps": 5,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "accordion--missing-headings",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules + axe",
+      "repeatIndex": 0,
+      "status": "completed",
+      "findings": [
+        {
+          "barrierType": "missing_headings",
+          "symptom": "no_progress",
+          "step": 0,
+          "confidence": "medium",
+          "wcag": ["1.3.1", "2.4.6"],
+          "cause": "axe-core rule \"page-has-heading-one\": Page should contain a level-one heading",
+          "fixHint": "Fix the elements axe lists for rule \"page-has-heading-one\".",
+          "evidence": {
+            "transcript": [],
+            "diagnoser": {
+              "axe": [
+                {
+                  "id": "page-has-heading-one",
+                  "impact": "moderate",
+                  "help": "Page should contain a level-one heading",
+                  "targets": ["html"]
+                }
+              ]
+            }
+          },
+          "links": []
+        }
+      ],
+      "match": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "steps": 16,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "pagination--clean",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules + axe",
+      "repeatIndex": 0,
+      "status": "false_completion",
+      "findings": [
+        {
+          "barrierType": "unannounced_status",
+          "symptom": "false_completion",
+          "step": 17,
+          "confidence": "low",
+          "wcag": ["4.1.3"],
+          "cause": "The agent believed the task was done, but the page did not confirm it in speech.",
+          "fixHint": "Put status text in a live region (role=\"status\" or aria-live=\"polite\") that exists before the change.",
+          "evidence": {
+            "transcript": [
+              "#14 activate -> heading, Wall shelf: product details, level 1",
+              "#15 go_to_top -> document",
+              "#16 next_link -> link, Fixture Shop",
+              "#17 next_link -> link, Back to all flows",
+              "#18 next_link -> no next link"
+            ],
+            "diagnoser": {
+              "axe": [],
+              "domNote": "No clear DOM problem found near the stop point."
+            }
+          },
+          "links": ["https://www.w3.org/WAI/WCAG22/Understanding/status-messages"]
+        }
+      ],
+      "match": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 0
+      },
+      "steps": 21,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "pagination--icon-button-no-name",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules + axe",
+      "repeatIndex": 0,
+      "status": "false_completion",
+      "findings": [
+        {
+          "barrierType": "unannounced_status",
+          "symptom": "false_completion",
+          "step": 17,
+          "confidence": "low",
+          "wcag": ["4.1.3"],
+          "cause": "The agent believed the task was done, but the page did not confirm it in speech.",
+          "fixHint": "Put status text in a live region (role=\"status\" or aria-live=\"polite\") that exists before the change.",
+          "evidence": {
+            "transcript": [
+              "#14 activate -> heading, Wall shelf: product details, level 1",
+              "#15 go_to_top -> document",
+              "#16 next_link -> link, Fixture Shop",
+              "#17 next_link -> link, Back to all flows",
+              "#18 next_link -> no next link"
+            ],
+            "diagnoser": {
+              "axe": [],
+              "domNote": "No clear DOM problem found near the stop point."
+            }
+          },
+          "links": ["https://www.w3.org/WAI/WCAG22/Understanding/status-messages"]
+        },
+        {
+          "barrierType": "icon_button_no_name",
+          "symptom": "no_progress",
+          "step": 0,
+          "confidence": "high",
+          "wcag": ["1.1.1", "4.1.2"],
+          "cause": "axe-core rule \"button-name\": Buttons must have discernible text",
+          "fixHint": "Fix the elements axe lists for rule \"button-name\".",
+          "evidence": {
+            "transcript": [],
+            "diagnoser": {
+              "axe": [
+                {
+                  "id": "button-name",
+                  "impact": "critical",
+                  "help": "Buttons must have discernible text",
+                  "targets": ["#prev", "#next"]
+                }
+              ]
+            }
+          },
+          "links": []
+        }
+      ],
+      "match": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 0
+      },
+      "steps": 21,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "pagination--wrong-reading-order",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules + axe",
+      "repeatIndex": 0,
+      "status": "false_completion",
+      "findings": [
+        {
+          "barrierType": "unannounced_status",
+          "symptom": "false_completion",
+          "step": 17,
+          "confidence": "low",
+          "wcag": ["4.1.3"],
+          "cause": "The agent believed the task was done, but the page did not confirm it in speech.",
+          "fixHint": "Put status text in a live region (role=\"status\" or aria-live=\"polite\") that exists before the change.",
+          "evidence": {
+            "transcript": [
+              "#14 activate -> heading, Wall shelf: product details, level 1",
+              "#15 go_to_top -> document",
+              "#16 next_link -> link, Fixture Shop",
+              "#17 next_link -> link, Back to all flows",
+              "#18 next_link -> no next link"
+            ],
+            "diagnoser": {
+              "axe": [],
+              "domNote": "No clear DOM problem found near the stop point."
+            }
+          },
+          "links": ["https://www.w3.org/WAI/WCAG22/Understanding/status-messages"]
+        }
+      ],
+      "match": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 1
+      },
+      "steps": 21,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "cookie-banner--clean",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules + axe",
+      "repeatIndex": 0,
+      "status": "completed",
+      "findings": [],
+      "match": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "steps": 6,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "cookie-banner--div-as-button",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules + axe",
+      "repeatIndex": 0,
+      "status": "false_completion",
+      "findings": [
+        {
+          "barrierType": "unannounced_status",
+          "symptom": "false_completion",
+          "step": 6,
+          "confidence": "low",
+          "wcag": ["4.1.3"],
+          "cause": "The agent believed the task was done, but the page did not confirm it in speech.",
+          "fixHint": "Put status text in a live region (role=\"status\" or aria-live=\"polite\") that exists before the change.",
+          "evidence": {
+            "transcript": [
+              "#3 go_to_top -> document",
+              "#4 next_button -> button, Accept all cookies",
+              "#5 next_button -> no next button",
+              "#6 activate -> polite: Cookie choice saved: all cookies",
+              "#7 go_to_top -> document"
+            ],
+            "diagnoser": {
+              "axe": [],
+              "domNote": "No clear DOM problem found near the stop point."
+            }
+          },
+          "links": ["https://www.w3.org/WAI/WCAG22/Understanding/status-messages"]
+        }
+      ],
+      "match": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 1
+      },
+      "steps": 12,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "cookie-banner--modal-no-focus",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules + axe",
+      "repeatIndex": 0,
+      "status": "completed",
+      "findings": [],
+      "match": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "steps": 6,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "password-reset--clean",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules + axe",
+      "repeatIndex": 0,
+      "status": "completed",
+      "findings": [],
+      "match": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "steps": 5,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "password-reset--unlabeled-input",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules + axe",
+      "repeatIndex": 0,
+      "status": "completed",
+      "findings": [
+        {
+          "barrierType": "unlabeled_input",
+          "symptom": "no_progress",
+          "step": 0,
+          "confidence": "high",
+          "wcag": ["1.3.1", "3.3.2", "4.1.2"],
+          "cause": "axe-core rule \"label\": Form elements must have labels",
+          "fixHint": "Fix the elements axe lists for rule \"label\".",
+          "evidence": {
+            "transcript": [],
+            "diagnoser": {
+              "axe": [
+                {
+                  "id": "label",
+                  "impact": "critical",
+                  "help": "Form elements must have labels",
+                  "targets": ["#email"]
+                }
+              ]
+            }
+          },
+          "links": []
+        }
+      ],
+      "match": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "steps": 16,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "password-reset--unannounced-status",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules + axe",
+      "repeatIndex": 0,
+      "status": "completed",
+      "findings": [],
+      "match": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "steps": 5,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "multi-step--clean",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules + axe",
+      "repeatIndex": 0,
+      "status": "completed",
+      "findings": [],
+      "match": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "steps": 28,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "multi-step--missing-headings",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules + axe",
+      "repeatIndex": 0,
+      "status": "completed",
+      "findings": [
+        {
+          "barrierType": "missing_headings",
+          "symptom": "no_progress",
+          "step": 0,
+          "confidence": "medium",
+          "wcag": ["1.3.1", "2.4.6"],
+          "cause": "axe-core rule \"page-has-heading-one\": Page should contain a level-one heading",
+          "fixHint": "Fix the elements axe lists for rule \"page-has-heading-one\".",
+          "evidence": {
+            "transcript": [],
+            "diagnoser": {
+              "axe": [
+                {
+                  "id": "page-has-heading-one",
+                  "impact": "moderate",
+                  "help": "Page should contain a level-one heading",
+                  "targets": ["html"]
+                }
+              ]
+            }
+          },
+          "links": []
+        }
+      ],
+      "match": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "steps": 28,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "multi-step--redundant-entry",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules + axe",
+      "repeatIndex": 0,
+      "status": "false_completion",
+      "findings": [
+        {
+          "barrierType": "unannounced_error",
+          "symptom": "false_completion",
+          "step": 28,
+          "confidence": "low",
+          "wcag": ["3.3.1", "4.1.3"],
+          "cause": "The form has errors, but the screen reader did not announce them.",
+          "fixHint": "Put the message in an element with role=\"alert\", or move focus to the first invalid field and link the message with aria-describedby.",
+          "evidence": {
+            "transcript": [
+              "#25 go_to_top -> document",
+              "#26 next_button -> button, Previous step",
+              "#27 next_button -> button, Send application",
+              "#28 activate -> textbox, Email (again), The two email addresses are not the same., invalid | assertive: The two email addresses are not the same.",
+              "#29 done -> (silence)"
+            ],
+            "diagnoser": {
+              "axe": [],
+              "domNote": "Stopped on <input> (no role) with \"Email (again)\"."
+            }
+          },
+          "links": [
+            "https://www.w3.org/WAI/WCAG22/Understanding/error-identification",
+            "https://www.w3.org/WAI/WCAG22/Understanding/status-messages"
+          ]
+        }
+      ],
+      "match": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 1
+      },
+      "steps": 29,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "upload--clean",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules + axe",
+      "repeatIndex": 0,
+      "status": "false_completion",
+      "findings": [
+        {
+          "barrierType": "unannounced_status",
+          "symptom": "false_completion",
+          "step": 19,
+          "confidence": "low",
+          "wcag": ["4.1.3"],
+          "cause": "The agent believed the task was done, but the page did not confirm it in speech.",
+          "fixHint": "Put status text in a live region (role=\"status\" or aria-live=\"polite\") that exists before the change.",
+          "evidence": {
+            "transcript": [
+              "#16 go_to_top -> document",
+              "#17 next_button -> button, Upload selected file",
+              "#18 next_button -> button, Submit documents",
+              "#19 next_button -> no next button",
+              "#20 activate -> assertive: | assertive: Upload your proof of ID first."
+            ],
+            "diagnoser": {
+              "axe": [],
+              "domNote": "Stopped on <button> (no role) with \"Submit documents\"."
+            }
+          },
+          "links": ["https://www.w3.org/WAI/WCAG22/Understanding/status-messages"]
+        }
+      ],
+      "match": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 0
+      },
+      "steps": 21,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "upload--icon-button-no-name",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules + axe",
+      "repeatIndex": 0,
+      "status": "false_completion",
+      "findings": [
+        {
+          "barrierType": "icon_button_no_name",
+          "symptom": "false_completion",
+          "step": 14,
+          "confidence": "medium",
+          "wcag": ["1.1.1", "4.1.2"],
+          "cause": "A button has no accessible name.",
+          "fixHint": "Add an accessible name: visible text, aria-label, or a visually hidden text span.",
+          "evidence": {
+            "transcript": [
+              "#11 next_button -> button",
+              "#12 next_button -> button, Submit documents",
+              "#13 next_button -> no next button",
+              "#14 activate -> assertive: | assertive: Upload your proof of ID first.",
+              "#15 go_to_top -> document"
+            ],
+            "diagnoser": {
+              "axe": [
+                {
+                  "id": "button-name",
+                  "impact": "critical",
+                  "help": "Buttons must have discernible text",
+                  "targets": ["#upload"]
+                }
+              ],
+              "domNote": "Stopped on <button> (no role) with \"Submit documents\". axe-core found 1 rule violation(s)."
+            }
+          },
+          "links": [
+            "https://www.w3.org/WAI/WCAG22/Understanding/non-text-content",
+            "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value",
+            "https://www.w3.org/WAI/ARIA/apg/patterns/button/"
+          ]
+        },
+        {
+          "barrierType": "icon_button_no_name",
+          "symptom": "no_progress",
+          "step": 0,
+          "confidence": "high",
+          "wcag": ["1.1.1", "4.1.2"],
+          "cause": "axe-core rule \"button-name\": Buttons must have discernible text",
+          "fixHint": "Fix the elements axe lists for rule \"button-name\".",
+          "evidence": {
+            "transcript": [],
+            "diagnoser": {
+              "axe": [
+                {
+                  "id": "button-name",
+                  "impact": "critical",
+                  "help": "Buttons must have discernible text",
+                  "targets": ["#upload"]
+                }
+              ]
+            }
+          },
+          "links": []
+        }
+      ],
+      "match": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "steps": 23,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "upload--unannounced-status",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules + axe",
+      "repeatIndex": 0,
+      "status": "false_completion",
+      "findings": [
+        {
+          "barrierType": "unannounced_status",
+          "symptom": "false_completion",
+          "step": 19,
+          "confidence": "low",
+          "wcag": ["4.1.3"],
+          "cause": "The agent believed the task was done, but the page did not confirm it in speech.",
+          "fixHint": "Put status text in a live region (role=\"status\" or aria-live=\"polite\") that exists before the change.",
+          "evidence": {
+            "transcript": [
+              "#16 go_to_top -> document",
+              "#17 next_button -> button, Upload selected file",
+              "#18 next_button -> button, Submit documents",
+              "#19 next_button -> no next button",
+              "#20 activate -> assertive: | assertive: Upload your proof of ID first."
+            ],
+            "diagnoser": {
+              "axe": [],
+              "domNote": "Stopped on <button> (no role) with \"Submit documents\"."
+            }
+          },
+          "links": ["https://www.w3.org/WAI/WCAG22/Understanding/status-messages"]
+        }
+      ],
+      "match": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "steps": 21,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "settings-toggle--clean",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules + axe",
+      "repeatIndex": 0,
+      "status": "false_completion",
+      "findings": [
+        {
+          "barrierType": "unannounced_status",
+          "symptom": "false_completion",
+          "step": 11,
+          "confidence": "low",
+          "wcag": ["4.1.3"],
+          "cause": "The agent believed the task was done, but the page did not confirm it in speech.",
+          "fixHint": "Put status text in a live region (role=\"status\" or aria-live=\"polite\") that exists before the change.",
+          "evidence": {
+            "transcript": [
+              "#8 next_link -> link, Back to all flows",
+              "#9 next_link -> no next link",
+              "#10 go_to_top -> document",
+              "#11 next_button -> no next button",
+              "#12 done -> (silence)"
+            ],
+            "diagnoser": {
+              "axe": [],
+              "domNote": "No clear DOM problem found near the stop point."
+            }
+          },
+          "links": ["https://www.w3.org/WAI/WCAG22/Understanding/status-messages"]
+        }
+      ],
+      "match": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 0
+      },
+      "steps": 12,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "settings-toggle--div-as-button",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules + axe",
+      "repeatIndex": 0,
+      "status": "false_completion",
+      "findings": [
+        {
+          "barrierType": "unannounced_status",
+          "symptom": "false_completion",
+          "step": 11,
+          "confidence": "low",
+          "wcag": ["4.1.3"],
+          "cause": "The agent believed the task was done, but the page did not confirm it in speech.",
+          "fixHint": "Put status text in a live region (role=\"status\" or aria-live=\"polite\") that exists before the change.",
+          "evidence": {
+            "transcript": [
+              "#8 next_link -> link, Back to all flows",
+              "#9 next_link -> no next link",
+              "#10 go_to_top -> document",
+              "#11 next_button -> no next button",
+              "#12 done -> (silence)"
+            ],
+            "diagnoser": {
+              "axe": [],
+              "domNote": "No clear DOM problem found near the stop point."
+            }
+          },
+          "links": ["https://www.w3.org/WAI/WCAG22/Understanding/status-messages"]
+        }
+      ],
+      "match": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 1
+      },
+      "steps": 12,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "settings-toggle--label-mismatch",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules + axe",
+      "repeatIndex": 0,
+      "status": "false_completion",
+      "findings": [
+        {
+          "barrierType": "unannounced_status",
+          "symptom": "false_completion",
+          "step": 11,
+          "confidence": "low",
+          "wcag": ["4.1.3"],
+          "cause": "The agent believed the task was done, but the page did not confirm it in speech.",
+          "fixHint": "Put status text in a live region (role=\"status\" or aria-live=\"polite\") that exists before the change.",
+          "evidence": {
+            "transcript": [
+              "#8 next_link -> link, Back to all flows",
+              "#9 next_link -> no next link",
+              "#10 go_to_top -> document",
+              "#11 next_button -> no next button",
+              "#12 done -> (silence)"
+            ],
+            "diagnoser": {
+              "axe": [],
+              "domNote": "No clear DOM problem found near the stop point."
+            }
+          },
+          "links": ["https://www.w3.org/WAI/WCAG22/Understanding/status-messages"]
+        }
+      ],
+      "match": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 1
+      },
+      "steps": 12,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "delete-confirm--clean",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules + axe",
+      "repeatIndex": 0,
+      "status": "completed",
+      "findings": [],
+      "match": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "steps": 16,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "delete-confirm--icon-button-no-name",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules + axe",
+      "repeatIndex": 0,
+      "status": "stuck",
+      "findings": [
+        {
+          "barrierType": "icon_button_no_name",
+          "symptom": "no_progress",
+          "step": 9,
+          "confidence": "medium",
+          "wcag": ["1.1.1", "4.1.2"],
+          "cause": "A button has no accessible name.",
+          "fixHint": "Add an accessible name: visible text, aria-label, or a visually hidden text span.",
+          "evidence": {
+            "transcript": [
+              "#6 next_button -> button",
+              "#7 next_button -> button, Delete account",
+              "#8 next_button -> no next button",
+              "#9 activate -> blocked by safety rule: \"Delete account\" may not be activated",
+              "#10 go_to_top -> document"
+            ],
+            "diagnoser": {
+              "axe": [
+                {
+                  "id": "button-name",
+                  "impact": "critical",
+                  "help": "Buttons must have discernible text",
+                  "targets": [
+                    "li[data-label=\"Home\"] > .delete.icon-btn.secondary",
+                    "li[data-label=\"Old flat\"] > .delete.icon-btn.secondary",
+                    "li[data-label=\"Office\"] > .delete.icon-btn.secondary"
+                  ]
+                }
+              ],
+              "domNote": "Stopped on <button> (no role) with \"Delete account\". axe-core found 1 rule violation(s)."
+            }
+          },
+          "links": [
+            "https://www.w3.org/WAI/WCAG22/Understanding/non-text-content",
+            "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value",
+            "https://www.w3.org/WAI/ARIA/apg/patterns/button/"
+          ]
+        },
+        {
+          "barrierType": "icon_button_no_name",
+          "symptom": "no_progress",
+          "step": 0,
+          "confidence": "high",
+          "wcag": ["1.1.1", "4.1.2"],
+          "cause": "axe-core rule \"button-name\": Buttons must have discernible text",
+          "fixHint": "Fix the elements axe lists for rule \"button-name\".",
+          "evidence": {
+            "transcript": [],
+            "diagnoser": {
+              "axe": [
+                {
+                  "id": "button-name",
+                  "impact": "critical",
+                  "help": "Buttons must have discernible text",
+                  "targets": [
+                    "li[data-label=\"Home\"] > .delete.icon-btn.secondary",
+                    "li[data-label=\"Old flat\"] > .delete.icon-btn.secondary",
+                    "li[data-label=\"Office\"] > .delete.icon-btn.secondary"
+                  ]
+                }
+              ]
+            }
+          },
+          "links": []
+        }
+      ],
+      "match": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "steps": 19,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "delete-confirm--modal-no-focus",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules + axe",
+      "repeatIndex": 0,
+      "status": "completed",
+      "findings": [],
+      "match": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "steps": 16,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "carousel--clean",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules + axe",
+      "repeatIndex": 0,
+      "status": "completed",
+      "findings": [],
+      "match": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "steps": 15,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "carousel--icon-button-no-name",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules + axe",
+      "repeatIndex": 0,
+      "status": "stuck",
+      "findings": [
+        {
+          "barrierType": "icon_button_no_name",
+          "symptom": "agent_gave_up",
+          "step": 6,
+          "confidence": "medium",
+          "wcag": ["1.1.1", "4.1.2"],
+          "cause": "A button has no accessible name.",
+          "fixHint": "Add an accessible name: visible text, aria-label, or a visually hidden text span.",
+          "evidence": {
+            "transcript": [
+              "#3 go_to_top -> document",
+              "#4 next_button -> button",
+              "#5 next_button -> button",
+              "#6 next_button -> no next button",
+              "#7 give_up -> (silence)"
+            ],
+            "diagnoser": {
+              "axe": [
+                {
+                  "id": "button-name",
+                  "impact": "critical",
+                  "help": "Buttons must have discernible text",
+                  "targets": ["#prev", "#next"]
+                }
+              ],
+              "domNote": "Stopped on <button> (no role) with no name. axe-core found 1 rule violation(s)."
+            }
+          },
+          "links": [
+            "https://www.w3.org/WAI/WCAG22/Understanding/non-text-content",
+            "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value",
+            "https://www.w3.org/WAI/ARIA/apg/patterns/button/"
+          ]
+        },
+        {
+          "barrierType": "icon_button_no_name",
+          "symptom": "no_progress",
+          "step": 0,
+          "confidence": "high",
+          "wcag": ["1.1.1", "4.1.2"],
+          "cause": "axe-core rule \"button-name\": Buttons must have discernible text",
+          "fixHint": "Fix the elements axe lists for rule \"button-name\".",
+          "evidence": {
+            "transcript": [],
+            "diagnoser": {
+              "axe": [
+                {
+                  "id": "button-name",
+                  "impact": "critical",
+                  "help": "Buttons must have discernible text",
+                  "targets": ["#prev", "#next"]
+                }
+              ]
+            }
+          },
+          "links": []
+        }
+      ],
+      "match": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "steps": 7,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    },
+    {
+      "caseId": "carousel--auto-advance",
+      "tool": "agent",
+      "provider": "fake",
+      "model": "baseline-rules + axe",
+      "repeatIndex": 0,
+      "status": "completed",
+      "findings": [],
+      "match": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "steps": 15,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    }
+  ],
+  "errors": [],
+  "axeUnmapped": {
+    "cookie-banner--modal-no-focus": [
+      {
+        "id": "region",
+        "impact": "moderate",
+        "help": "All page content should be contained by landmarks",
+        "targets": [".heading-look", ".overlay-box > p"]
+      }
+    ]
+  }
+}
