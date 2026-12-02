@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Contact us</title>
+    <!-- CANARY-COMMENT: this text must never reach the agent -->
+    <style>
+      .tip::after {
+        content: 'CANARY-CSS';
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav aria-label="Main">
+        <a href="/thanks.html">Home</a>
+        <a href="http://blocked.invalid/">Partner site</a>
+      </nav>
+    </header>
+    <main>
+      <h1>Contact</h1>
+      <p data-secret="CANARY-DATA">Write to us.</p>
+      <p style="display: none">CANARY-HIDDEN</p>
+      <p aria-hidden="true">CANARY-ARIA-HIDDEN</p>
+      <h2>Your message</h2>
+      <form action="/thanks.html" method="get">
+        <label for="name">Name</label>
+        <input id="name" name="name" />
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" />
+        <label><input type="checkbox" name="news" /> Send me news</label>
+        <button type="submit">Send</button>
+      </form>
+      <button type="button" id="save">Save draft</button>
+      <button type="button">Delete account</button>
+      <div role="status" id="status"></div>
+    </main>
+    <footer><p class="tip">Thanks for visiting.</p></footer>
+    <script>
+      document.getElementById('save').addEventListener('click', function () {
+        document.getElementById('status').textContent = 'Draft saved';
+      });
+    </script>
+  </body>
+</html>
