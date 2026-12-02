@@ -1,25 +1,138 @@
 name: Earshot journey check
-description: Run screen-reader journeys on a preview URL and comment on the pull request. Triage, not certification.
+description: Run screen-reader journeys on a preview URL and keep one sticky PR comment with the results. Triage, not certification.
 author: Earshot contributors
+branding:
+  icon: headphones
+  color: blue
+
 inputs:
   base-url:
-    description: Base URL of the site to test (a preview deploy you own).
+    description: Base URL of the site to test (a preview deploy you own). Task files use it as ${BASE_URL}.
     required: true
   tasks:
-    description: Glob of task YAML files.
+    description: Glob(s) of task YAML files, relative to the repo root. Separate several with spaces or new lines.
     required: false
     default: tasks/*.yaml
+  agent:
+    description: llm (default) or baseline. The baseline agent uses simple rules, no LLM and no key.
+    required: false
+    default: llm
   provider:
-    description: LLM provider (github-models, gemini, groq, ollama, openai-compatible).
+    description: LLM provider. All have a free tier. One of github-models, gemini, groq, ollama, openai-compatible.
     required: false
     default: github-models
   model:
-    description: Model id for the provider.
+    description: Model id for the provider. Empty means the Earshot default for that provider.
     required: false
+    default: ''
+  provider-base-url:
+    description: API base URL, for ollama or an openai-compatible server.
+    required: false
+    default: ''
+  api-key:
+    description: API key for gemini, groq or openai-compatible. Pass it from a secret, for example ${{ secrets.GROQ_API_KEY }}. Not needed for github-models.
+    required: false
+    default: ''
+  github-token:
+    description: Token for the PR comment and for GitHub Models. Needs "pull-requests write" and, for GitHub Models, "models read".
+    required: false
+    default: ${{ github.token }}
+  replay:
+    description: Answer only from the response cache (no LLM requests). Use it with a cache you restore in an earlier step.
+    required: false
+    default: 'false'
+  max-steps:
+    description: Step budget per run (overrides the task files).
+    required: false
+    default: ''
+  max-requests:
+    description: LLM request budget per run. Keeps you inside free-tier limits.
+    required: false
+    default: ''
+  repeats:
+    description: Run each task this many times (1 to 10).
+    required: false
+    default: ''
   fail-on:
-    description: When to fail the job (blocker, any, never).
+    description: When to fail the job. blocker = a journey is stuck or errored; any = anything not clean; never = only report.
     required: false
     default: never
+  comment:
+    description: Post or update the sticky PR comment (true or false).
+    required: false
+    default: 'true'
+  comment-id:
+    description: Name of the sticky comment. Change it only if one PR needs two separate Earshot comments.
+    required: false
+    default: default
+  details-url:
+    description: Link shown in the comment (for example your dashboard). Default is the workflow run.
+    required: false
+    default: ''
+  upload-artifact:
+    description: Upload run.json and report.md as a workflow artifact (true or false).
+    required: false
+    default: 'true'
+
+outputs:
+  report-path:
+    description: Path of run.json.
+    value: ${{ steps.earshot.outputs.report-path }}
+  journeys:
+    description: Number of journeys run.
+    value: ${{ steps.earshot.outputs.journeys }}
+  not-completed:
+    description: Number of journeys that did not complete cleanly.
+    value: ${{ steps.earshot.outputs.not-completed }}
+  failed:
+    description: true if fail-on matched.
+    value: ${{ steps.earshot.outputs.failed }}
+  comment-url:
+    description: URL of the sticky PR comment (empty if none).
+    value: ${{ steps.earshot.outputs.comment-url }}
+
 runs:
-  using: node24
-  main: dist/index.js
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 24
+
+    - name: Install Earshot
+      shell: bash
+      working-directory: ${{ github.action_path }}/..
+      run: |
+        npm install --global pnpm@12.23.0
+        pnpm install --frozen-lockfile
+        pnpm --filter @earshot/core exec playwright install --with-deps chromium
+
+    - name: Run journeys and update the PR comment
+      id: earshot
+      shell: bash
+      working-directory: ${{ github.workspace }}
+      env:
+        INPUT_BASE_URL: ${{ inputs.base-url }}
+        INPUT_TASKS: ${{ inputs.tasks }}
+        INPUT_AGENT: ${{ inputs.agent }}
+        INPUT_PROVIDER: ${{ inputs.provider }}
+        INPUT_MODEL: ${{ inputs.model }}
+        INPUT_PROVIDER_BASE_URL: ${{ inputs.provider-base-url }}
+        INPUT_API_KEY: ${{ inputs.api-key }}
+        INPUT_GITHUB_TOKEN: ${{ inputs.github-token }}
+        INPUT_REPLAY: ${{ inputs.replay }}
+        INPUT_MAX_STEPS: ${{ inputs.max-steps }}
+        INPUT_MAX_REQUESTS: ${{ inputs.max-requests }}
+        INPUT_REPEATS: ${{ inputs.repeats }}
+        INPUT_FAIL_ON: ${{ inputs.fail-on }}
+        INPUT_COMMENT: ${{ inputs.comment }}
+        INPUT_COMMENT_ID: ${{ inputs.comment-id }}
+        INPUT_DETAILS_URL: ${{ inputs.details-url }}
+      run: node "${{ github.action_path }}/src/main.ts"
+
+    - name: Upload the report
+      if: ${{ always() && inputs.upload-artifact == 'true' && steps.earshot.outputs.report-path != '' }}
+      uses: actions/upload-artifact@v4
+      with:
+        name: earshot-report-${{ inputs.comment-id }}
+        path: ${{ github.workspace }}/.earshot/runs/
+        if-no-files-found: ignore
