@@ -1,0 +1,23 @@
+{
+  "name": "@earshot/action",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Earshot GitHub Action: run journeys on a preview URL and post one sticky PR comment.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "@earshot/core": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2"
+  }
+}

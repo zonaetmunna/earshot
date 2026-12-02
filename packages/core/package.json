@@ -1,0 +1,33 @@
+{
+  "name": "@earshot/core",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Earshot core: shared contract, runner, agent loop, LLM providers and report writer.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "exports": {
+    ".": "./src/index.ts",
+    "./types": "./src/types.ts",
+    "./runner": "./src/runner/index.ts",
+    "./agent": "./src/agent/index.ts",
+    "./providers": "./src/providers/index.ts",
+    "./report": "./src/report/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@guidepup/virtual-screen-reader": "0.33.0",
+    "axe-core": "^4.14.1",
+    "playwright": "1.65.1",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2"
+  }
+}

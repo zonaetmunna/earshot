@@ -1,0 +1,25 @@
+name: Earshot journey check
+description: Run screen-reader journeys on a preview URL and comment on the pull request. Triage, not certification.
+author: Earshot contributors
+inputs:
+  base-url:
+    description: Base URL of the site to test (a preview deploy you own).
+    required: true
+  tasks:
+    description: Glob of task YAML files.
+    required: false
+    default: tasks/*.yaml
+  provider:
+    description: LLM provider (github-models, gemini, groq, ollama, openai-compatible).
+    required: false
+    default: github-models
+  model:
+    description: Model id for the provider.
+    required: false
+  fail-on:
+    description: When to fail the job (blocker, any, never).
+    required: false
+    default: never
+runs:
+  using: node24
+  main: dist/index.js

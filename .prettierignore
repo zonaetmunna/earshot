@@ -1,0 +1,10 @@
+node_modules
+pnpm-lock.yaml
+dist
+out
+.next
+coverage
+.earshot
+docs/DESIGN.md
+docs/TASKS.md
+docs/ZERO-COST.md

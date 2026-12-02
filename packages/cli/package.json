@@ -1,0 +1,30 @@
+{
+  "name": "@earshot/cli",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Earshot command line: earshot run tasks/*.yaml",
+  "type": "module",
+  "license": "Apache-2.0",
+  "bin": {
+    "earshot": "./src/main.ts"
+  },
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "start": "node src/main.ts",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "@earshot/core": "workspace:*",
+    "commander": "^15.1.0",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2"
+  }
+}
