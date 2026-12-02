@@ -1,0 +1,56 @@
+{
+  "schema": "earshot.bench-summary/v1",
+  "generatedAt": "2026-11-30T18:00:00.000Z",
+  "rows": [
+    {
+      "tool": "agent",
+      "model": "SAMPLE gemini-2.5-flash",
+      "cases": 24,
+      "cleanCompletion": 0.92,
+      "recall": 0.71,
+      "precision": 0.83,
+      "falsePositiveRate": 0.08,
+      "stepsMean": 18.4,
+      "stepsP90": 33,
+      "usage": {
+        "requests": 1320,
+        "inputTokens": 1980000,
+        "outputTokens": 52800,
+        "cachedRequests": 440
+      }
+    },
+    {
+      "tool": "agent",
+      "model": "SAMPLE qwen3:4b (local)",
+      "cases": 24,
+      "cleanCompletion": 0.67,
+      "recall": 0.54,
+      "precision": 0.72,
+      "falsePositiveRate": 0.17,
+      "stepsMean": 26.1,
+      "stepsP90": 48,
+      "usage": {
+        "requests": 1810,
+        "inputTokens": 2715000,
+        "outputTokens": 72400,
+        "cachedRequests": 603
+      }
+    },
+    {
+      "tool": "axe",
+      "cases": 24,
+      "cleanCompletion": null,
+      "recall": 0.38,
+      "precision": 0.95,
+      "falsePositiveRate": 0.04,
+      "stepsMean": null,
+      "stepsP90": null,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      }
+    }
+  ]
+}

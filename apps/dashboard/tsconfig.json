@@ -11,6 +11,6 @@
     "types": ["node", "react", "react-dom"],
     "plugins": [{ "name": "next" }]
   },
-  "include": ["app", "lib", "next.config.ts"],
+  "include": ["app", "lib", "components", "test", "next.config.ts"],
   "exclude": ["node_modules", ".next", "out"]
 }

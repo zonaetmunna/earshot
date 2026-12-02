@@ -1,0 +1,1576 @@
+{
+  "schema": "earshot.report/v1",
+  "generatedAt": "2026-12-02T15:59:22.098Z",
+  "tool": {
+    "name": "earshot",
+    "version": "0.0.0"
+  },
+  "provider": "fake",
+  "model": "baseline-rules",
+  "usage": {
+    "requests": 0,
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "cachedRequests": 0
+  },
+  "journeys": [
+    {
+      "taskId": "contact--clean",
+      "goal": "contact--clean",
+      "verdict": "completed",
+      "repeats": {
+        "total": 1,
+        "completed": 1,
+        "stuckSamePlace": 0
+      },
+      "findings": [],
+      "runs": [
+        {
+          "taskId": "contact--clean",
+          "repeatIndex": 0,
+          "status": "completed",
+          "provider": "fake",
+          "model": "baseline-rules",
+          "modelFallback": false,
+          "steps": [
+            {
+              "n": 1,
+              "action": {
+                "name": "next_form_field"
+              },
+              "observation": {
+                "spoken": ["textbox, Your name"]
+              },
+              "ms": 2,
+              "usage": {
+                "requests": 0,
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cachedRequests": 0
+              },
+              "cursorKey": "669b01208cf05ff2"
+            },
+            {
+              "n": 2,
+              "action": {
+                "name": "type_text",
+                "text": "{{name}}"
+              },
+              "observation": {
+                "spoken": ["{{name}}", "textbox, Your name, {{name}}"]
+              },
+              "ms": 336,
+              "usage": {
+                "requests": 0,
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cachedRequests": 0
+              },
+              "cursorKey": "1ddb5370f50be13a"
+            },
+            {
+              "n": 3,
+              "action": {
+                "name": "next_form_field"
+              },
+              "observation": {
+                "spoken": ["textbox, Your email"]
+              },
+              "ms": 2,
+              "usage": {
+                "requests": 0,
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cachedRequests": 0
+              },
+              "cursorKey": "bb5bd1a133f7cc5e"
+            },
+            {
+              "n": 4,
+              "action": {
+                "name": "type_text",
+                "text": "{{email}}"
+              },
+              "observation": {
+                "spoken": ["{{email}}", "textbox, Your email, {{email}}"]
+              },
+              "ms": 313,
+              "usage": {
+                "requests": 0,
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cachedRequests": 0
+              },
+              "cursorKey": "efc873e2466457b2"
+            },
+            {
+              "n": 5,
+              "action": {
+                "name": "next_form_field"
+              },
+              "observation": {
+                "spoken": ["textbox, Message"]
+              },
+              "ms": 2,
+              "usage": {
+                "requests": 0,
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cachedRequests": 0
+              },
+              "cursorKey": "091709aa8fc1b08d"
+            },
+            {
+              "n": 6,
+              "action": {
+                "name": "type_text",
+                "text": "{{message}}"
+              },
+              "observation": {
+                "spoken": ["{{message}}"]
+              },
+              "ms": 313,
+              "usage": {
+                "requests": 0,
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cachedRequests": 0
+              },
+              "cursorKey": "091709aa8fc1b08d"
+            },
+            {
+              "n": 7,
+              "action": {
+                "name": "go_to_top"
+              },
+              "observation": {
+                "spoken": ["document"]
+              },
+              "ms": 3,
+              "usage": {
+                "requests": 0,
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cachedRequests": 0
+              },
+              "cursorKey": "5e443335f097a63a"
+            },
+            {
+              "n": 8,
+              "action": {
+                "name": "next_button"
+              },
+              "observation": {
+                "spoken": ["button, Send message"]
+              },
+              "ms": 2,
+              "usage": {
+                "requests": 0,
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cachedRequests": 0
+              },
+              "cursorKey": "3c194d635aaec681"
+            },
+            {
+              "n": 9,
+              "action": {
+                "name": "activate"
+              },
+              "observation": {
+                "spoken": ["heading, Thanks, we got your message, level 1"]
+              },
+              "ms": 341,
+              "usage": {
+                "requests": 0,
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cachedRequests": 0
+              },
+              "cursorKey": "633f8a755332f563"
+            }
+          ],
+          "findings": [],
+          "usage": {
+            "requests": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cachedRequests": 0
+          },
+          "success": {
+            "ok": true,
+            "matched": [true]
+          },
+          "startedAt": "2026-12-02T15:59:15.540Z",
+          "finishedAt": "2026-12-02T15:59:16.927Z"
+        }
+      ]
+    },
+    {
+      "taskId": "contact--unlabeled-input",
+      "goal": "contact--unlabeled-input",
+      "verdict": "stuck",
+      "repeats": {
+        "total": 1,
+        "completed": 0,
+        "stuckSamePlace": 1
+      },
+      "findings": [
+        {
+          "barrierType": "unlabeled_input",
+          "symptom": "false_completion",
+          "step": 36,
+          "confidence": "medium",
+          "wcag": ["1.3.1", "3.3.2", "4.1.2"],
+          "cause": "A form field has no label, so the screen reader cannot say what to type.",
+          "fixHint": "Give every field a visible <label for=\"...\">, or aria-labelledby that points to visible text.",
+          "evidence": {
+            "transcript": [
+              "#33 go_to_top -> document",
+              "#34 next_button -> button, Send message",
+              "#35 next_button -> no next button",
+              "#36 activate -> textbox, Write a message., invalid | assertive: | assertive: Write a message.",
+              "#37 done -> (silence)"
+            ],
+            "diagnoser": {
+              "axe": [
+                {
+                  "id": "label-title-only",
+                  "impact": "serious",
+                  "help": "Form elements should have a visible label",
+                  "targets": ["#message"]
+                },
+                {
+                  "id": "label",
+                  "impact": "critical",
+                  "help": "Form elements must have labels",
+                  "targets": ["#name", "#email", "#message"]
+                }
+              ],
+              "domNote": "Stopped on <textarea> (no role) with no name. 3 form field(s) have no label. axe-core found 2 rule violation(s)."
+            }
+          },
+          "links": [
+            "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships",
+            "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions",
+            "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value"
+          ]
+        }
+      ],
+      "runs": [
+        {
+          "taskId": "contact--unlabeled-input",
+          "repeatIndex": 0,
+          "status": "false_completion",
+          "provider": "fake",
+          "model": "baseline-rules",
+          "modelFallback": false,
+          "steps": [
+            {
+              "n": 1,
+              "action": {
+                "name": "next_form_field"
+              },
+              "observation": {
+                "spoken": ["textbox"]
+              },
+              "ms": 3,
+              "usage": {
+                "requests": 0,
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cachedRequests": 0
+              },
+              "cursorKey": "a01c8d7dc3629ef6"
+            },
+            {
+              "n": 2,
+              "action": {
+                "name": "next_form_field"
+              },
+              "observation": {
+                "spoken": ["textbox"]
+              },
+              "ms": 1,
+              "usage": {
+                "requests": 0,
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cachedRequests": 0
+              },
+              "cursorKey": "c61e723a8f4e4afd"
+            },
+            {
+              "n": 3,
+              "action": {
+                "name": "next_form_field"
+              },
+              "observation": {
+                "spoken": ["textbox"]
+              },
+              "ms": 2,
+              "usage": {
+                "requests": 0,
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cachedRequests": 0
+              },
+              "cursorKey": "125a67dc4a46db0f"
+            },
+            {
+              "n": 4,
+              "action": {
+                "name": "next_form_field"
+              },
+              "observation": {
+                "spoken": ["button, Send message"]
+              },
+              "ms": 1,
+              "usage": {
+                "requests": 0,
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cachedRequests": 0
+              },
+              "cursorKey": "3c194d635aaec681"
+            },
+            {
+              "n": 5,
+              "action": {
+                "name": "next_form_field"
+              },
+              "observation": {
+                "spoken": ["no next form field"],
+                "event": "no_more_items"
+              },
+              "ms": 3,
+              "usage": {
+                "requests": 0,
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cachedRequests": 0
+              },
+              "cursorKey": "3c194d635aaec681"
+            },
+            {
+              "n": 6,
+              "action": {
+                "name": "go_to_top"
+              },
+              "observation": {
+                "spoken": ["document"]
+              },
+              "ms": 2,
+              "usage": {
+                "requests": 0,
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cachedRequests": 0
+              },
+              "cursorKey": "5e443335f097a63a"
+            },
+            {
+              "n": 7,
+              "action": {
+                "name": "next_button"
+              },
+              "observation": {
+                "spoken": ["button, Send message"]
+              },
+              "ms": 2,
+              "usage": {
+                "requests": 0,
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cachedRequests": 0
+              },
+              "cursorKey": "3c194d635aaec681"
+            },
+            {
+              "n": 8,
+              "action": {
+                "name": "activate"
+              },
+              "observation": {
+                "spoken": ["textbox, Enter your name., invalid", "assertive: Enter your name."]
+              },
+              "ms": 368,
+              "usage": {
+                "requests": 0,
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cachedRequests": 0
+              },
+              "cursorKey": "86bdef3203f9bd6f"
+            },
+            {
+              "n": 9,
+              "action": {
+                "name": "go_to_top"
+              },
+              "observation": {
+                "spoken": ["document"]
+              },
+              "ms": 2,
+              "usage": {
+                "requests": 0,
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cachedRequests": 0
+              },
+              "cursorKey": "5e443335f097a63a"
+            },
+            {
+              "n": 10,
+              "action": {
+                "name": "next_form_field"
+              },
+              "observation": {
+                "spoken": ["textbox, Enter your name., invalid"]
+              },
+              "ms": 1,
+              "usage": {
+                "requests": 0,
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cachedRequests": 0
+              },
+              "cursorKey": "86bdef3203f9bd6f"
+            },
+            {
+              "n": 11,
+              "action": {
+                "name": "type_text",
+                "text": "{{name}}"
+              },
+              "observation": {
+                "spoken": ["{{name}}", "textbox, {{name}}, Enter your name., invalid"]
+              },
+              "ms": 311,
+              "usage": {
+                "requests": 0,
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cachedRequests": 0
+              },
+              "cursorKey": "46afc06ef815ba6e"
+            },
+            {
+              "n": 12,
+              "action": {
+                "name": "next_form_field"
+              },
+              "observation": {
+                "spoken": ["textbox"]
+              },
+              "ms": 2,
+              "usage": {
+                "requests": 0,
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cachedRequests": 0
+              },
+              "cursorKey": "8a9644317a46102f"
+            },
+            {
+              "n": 13,
+              "action": {
+                "name": "next_form_field"
+              },
+              "observation": {
+                "spoken": ["textbox"]
+              },
+              "ms": 2,
+              "usage": {
+                "requests": 0,
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cachedRequests": 0
+              },
+              "cursorKey": "fbbbfe2d085e33f7"
+            },
+            {
+              "n": 14,
+              "action": {
+                "name": "next_form_field"
+              },
+              "observation": {
+                "spoken": ["button, Send message"]
+              },
+              "ms": 2,
+              "usage": {
+                "requests": 0,
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cachedRequests": 0
+              },
+              "cursorKey": "2d47fc81bcb046e2"
+            },
+            {
+              "n": 15,
+              "action": {
+                "name": "next_form_field"
+              },
+              "observation": {
+                "spoken": ["no next form field"],
+                "event": "no_more_items"
+              },
+              "ms": 3,
+              "usage": {
+                "requests": 0,
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cachedRequests": 0
+              },
+              "cursorKey": "2d47fc81bcb046e2"
+            },
+            {
+              "n": 16,
+              "action": {
+                "name": "go_to_top"
+              },
+              "observation": {
+                "spoken": ["document"]
+              },
+              "ms": 3,
+              "usage": {
+                "requests": 0,
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cachedRequests": 0
+              },
+              "cursorKey": "5e443335f097a63a"
+            },
+            {
+              "n": 17,
+              "action": {
+                "name": "next_link"
+              },
+              "observation": {
+                "spoken": ["link, Fixture Shop"]
+              },
+              "ms": 1,
+              "usage": {
+                "requests": 0,
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cachedRequests": 0
+              },
+              "cursorKey": "fe61fa91074a4470"
+            },
+            {
+              "n": 18,
+              "action": {
+                "name": "next_link"
+              },
+              "observation": {
+                "spoken": ["no next link"],
+                "event": "no_more_items"
+              },
+              "ms": 3,
+              "usage": {
+                "requests": 0,
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cachedRequests": 0
+              },
+              "cursorKey": "fe61fa91074a4470"
+            },
+            {
+              "n": 19,
+              "action": {
+                "name": "go_to_top"
+              },
+              "observation": {
+                "spoken": ["document"]
+              },
+              "ms": 2,
+              "usage": {
+                "requests": 0,
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cachedRequests": 0
+              },
+              "cursorKey": "5e443335f097a63a"
+            },
+            {
+              "n": 20,
+              "action": {
+                "name": "next_button"
+              },
+              "observation": {
+                "spoken": ["button, Send message"]
+              },
+              "ms": 2,
+              "usage": {
+                "requests": 0,
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cachedRequests": 0
+              },
+              "cursorKey": "2d47fc81bcb046e2"
+            },
+            {
+              "n": 21,
+              "action": {
+                "name": "next_button"
+              },
+              "observation": {
+                "spoken": ["no next button"],
+                "event": "no_more_items"
+              },
+              "ms": 2,
+              "usage": {
+                "requests": 0,
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cachedRequests": 0
+              },
+              "cursorKey": "2d47fc81bcb046e2"
+            },
+            {
+              "n": 22,
+              "action": {
+                "name": "activate"
+              },
+              "observation": {
+                "spoken": [
+                  "textbox, Enter a valid email address., invalid",
+                  "assertive:",
+                  "assertive: Enter a valid email address."
+                ]
+              },
+              "ms": 324,
+              "usage": {
+                "requests": 0,
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cachedRequests": 0
+              },
+              "cursorKey": "1a1527d0196369b5"
+            },
+            {
+              "n": 23,
+              "action": {
+                "name": "go_to_top"
+              },
+              "observation": {
+                "spoken": ["document"]
+              },
+              "ms": 2,
+              "usage": {
+                "requests": 0,
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cachedRequests": 0
+              },
+              "cursorKey": "5e443335f097a63a"
+            },
+            {
+              "n": 24,
+              "action": {
+                "name": "next_form_field"
+              },
+              "observation": {
+                "spoken": ["textbox, {{name}}"]
+              },
+              "ms": 2,
+              "usage": {
+                "requests": 0,
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cachedRequests": 0
+              },
+              "cursorKey": "cee01d8d9524cb68"
+            },
+            {
+              "n": 25,
+              "action": {
+                "name": "next_form_field"
+              },
+              "observation": {
+                "spoken": ["textbox, Enter a valid email address., invalid"]
+              },
+              "ms": 0,
+              "usage": {
+                "requests": 0,
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cachedRequests": 0
+              },
+              "cursorKey": "1a1527d0196369b5"
+            },
+            {
+              "n": 26,
+              "action": {
+                "name": "type_text",
+                "text": "{{email}}"
+              },
+              "observation": {
+                "spoken": ["{{email}}", "textbox, {{email}}, Enter a valid email address., invalid"]
+              },
+              "ms": 310,
+              "usage": {
+                "requests": 0,
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cachedRequests": 0
+              },
+              "cursorKey": "01028fcdc1c30d22"
+            },
+            {
+              "n": 27,
+              "action": {
+                "name": "next_form_field"
+              },
+              "observation": {
+                "spoken": ["textbox"]
+              },
+              "ms": 2,
+              "usage": {
+                "requests": 0,
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cachedRequests": 0
+              },
+              "cursorKey": "fbbbfe2d085e33f7"
+            },
+            {
+              "n": 28,
+              "action": {
+                "name": "next_form_field"
+              },
+              "observation": {
+                "spoken": ["button, Send message"]
+              },
+              "ms": 2,
+              "usage": {
+                "requests": 0,
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cachedRequests": 0
+              },
+              "cursorKey": "2d47fc81bcb046e2"
+            },
+            {
+              "n": 29,
+              "action": {
+                "name": "next_form_field"
+              },
+              "observation": {
+                "spoken": ["no next form field"],
+                "event": "no_more_items"
+              },
+              "ms": 2,
+              "usage": {
+                "requests": 0,
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cachedRequests": 0
+              },
+              "cursorKey": "2d47fc81bcb046e2"
+            },
+            {
+              "n": 30,
+              "action": {
+                "name": "go_to_top"
+              },
+              "observation": {
+                "spoken": ["document"]
+              },
+              "ms": 3,
+              "usage": {
+                "requests": 0,
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cachedRequests": 0
+              },
+              "cursorKey": "5e443335f097a63a"
+            },
+            {
+              "n": 31,
+              "action": {
+                "name": "next_link"
+              },
+              "observation": {
+                "spoken": ["link, Fixture Shop"]
+              },
+              "ms": 1,
+              "usage": {
+                "requests": 0,
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cachedRequests": 0
+              },
+              "cursorKey": "fe61fa91074a4470"
+            },
+            {
+              "n": 32,
+              "action": {
+                "name": "next_link"
+              },
+              "observation": {
+                "spoken": ["no next link"],
+                "event": "no_more_items"
+              },
+              "ms": 2,
+              "usage": {
+                "requests": 0,
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cachedRequests": 0
+              },
+              "cursorKey": "fe61fa91074a4470"
+            },
+            {
+              "n": 33,
+              "action": {
+                "name": "go_to_top"
+              },
+              "observation": {
+                "spoken": ["document"]
+              },
+              "ms": 1,
+              "usage": {
+                "requests": 0,
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cachedRequests": 0
+              },
+              "cursorKey": "5e443335f097a63a"
+            },
+            {
+              "n": 34,
+              "action": {
+                "name": "next_button"
+              },
+              "observation": {
+                "spoken": ["button, Send message"]
+              },
+              "ms": 1,
+              "usage": {
+                "requests": 0,
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cachedRequests": 0
+              },
+              "cursorKey": "2d47fc81bcb046e2"
+            },
+            {
+              "n": 35,
+              "action": {
+                "name": "next_button"
+              },
+              "observation": {
+                "spoken": ["no next button"],
+                "event": "no_more_items"
+              },
+              "ms": 2,
+              "usage": {
+                "requests": 0,
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cachedRequests": 0
+              },
+              "cursorKey": "2d47fc81bcb046e2"
+            },
+            {
+              "n": 36,
+              "action": {
+                "name": "activate"
+              },
+              "observation": {
+                "spoken": [
+                  "textbox, Write a message., invalid",
+                  "assertive:",
+                  "assertive: Write a message."
+                ]
+              },
+              "ms": 317,
+              "usage": {
+                "requests": 0,
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cachedRequests": 0
+              },
+              "cursorKey": "3a7123ed653fdbfe"
+            },
+            {
+              "n": 37,
+              "action": {
+                "name": "done",
+                "summary": "Activated the control and heard: textbox, Write a message., invalid assertive: assertive: Write a message."
+              },
+              "observation": {
+                "spoken": []
+              },
+              "ms": 0,
+              "usage": {
+                "requests": 0,
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cachedRequests": 0
+              }
+            }
+          ],
+          "findings": [
+            {
+              "barrierType": "unlabeled_input",
+              "symptom": "false_completion",
+              "step": 36,
+              "confidence": "medium",
+              "wcag": ["1.3.1", "3.3.2", "4.1.2"],
+              "cause": "A form field has no label, so the screen reader cannot say what to type.",
+              "fixHint": "Give every field a visible <label for=\"...\">, or aria-labelledby that points to visible text.",
+              "evidence": {
+                "transcript": [
+                  "#33 go_to_top -> document",
+                  "#34 next_button -> button, Send message",
+                  "#35 next_button -> no next button",
+                  "#36 activate -> textbox, Write a message., invalid | assertive: | assertive: Write a message.",
+                  "#37 done -> (silence)"
+                ],
+                "diagnoser": {
+                  "axe": [
+                    {
+                      "id": "label-title-only",
+                      "impact": "serious",
+                      "help": "Form elements should have a visible label",
+                      "targets": ["#message"]
+                    },
+                    {
+                      "id": "label",
+                      "impact": "critical",
+                      "help": "Form elements must have labels",
+                      "targets": ["#name", "#email", "#message"]
+                    }
+                  ],
+                  "domNote": "Stopped on <textarea> (no role) with no name. 3 form field(s) have no label. axe-core found 2 rule violation(s)."
+                }
+              },
+              "links": [
+                "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships",
+                "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions",
+                "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value"
+              ]
+            }
+          ],
+          "usage": {
+            "requests": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cachedRequests": 0
+          },
+          "success": {
+            "ok": false,
+            "matched": [false]
+          },
+          "startedAt": "2026-12-02T15:59:17.031Z",
+          "finishedAt": "2026-12-02T15:59:19.197Z"
+        }
+      ]
+    },
+    {
+      "taskId": "login--clean",
+      "goal": "login--clean",
+      "verdict": "completed",
+      "repeats": {
+        "total": 1,
+        "completed": 1,
+        "stuckSamePlace": 0
+      },
+      "findings": [],
+      "runs": [
+        {
+          "taskId": "login--clean",
+          "repeatIndex": 0,
+          "status": "completed",
+          "provider": "fake",
+          "model": "baseline-rules",
+          "modelFallback": false,
+          "steps": [
+            {
+              "n": 1,
+              "action": {
+                "name": "next_form_field"
+              },
+              "observation": {
+                "spoken": ["textbox, Email"]
+              },
+              "ms": 2,
+              "usage": {
+                "requests": 0,
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cachedRequests": 0
+              },
+              "cursorKey": "111e6b19f1595ca7"
+            },
+            {
+              "n": 2,
+              "action": {
+                "name": "type_text",
+                "text": "{{email}}"
+              },
+              "observation": {
+                "spoken": ["{{email}}", "textbox, Email, {{email}}"]
+              },
+              "ms": 337,
+              "usage": {
+                "requests": 0,
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cachedRequests": 0
+              },
+              "cursorKey": "99528ccaec1e660e"
+            },
+            {
+              "n": 3,
+              "action": {
+                "name": "next_form_field"
+              },
+              "observation": {
+                "spoken": ["password text, Password"]
+              },
+              "ms": 1,
+              "usage": {
+                "requests": 0,
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cachedRequests": 0
+              },
+              "cursorKey": "c95b773ffdd499d1"
+            },
+            {
+              "n": 4,
+              "action": {
+                "name": "type_text",
+                "text": "{{password}}"
+              },
+              "observation": {
+                "spoken": ["{{password}}", "password text, Password, {{password}}"]
+              },
+              "ms": 311,
+              "usage": {
+                "requests": 0,
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cachedRequests": 0
+              },
+              "cursorKey": "3b31ac2a8702b968"
+            },
+            {
+              "n": 5,
+              "action": {
+                "name": "go_to_top"
+              },
+              "observation": {
+                "spoken": ["document"]
+              },
+              "ms": 2,
+              "usage": {
+                "requests": 0,
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cachedRequests": 0
+              },
+              "cursorKey": "5e443335f097a63a"
+            },
+            {
+              "n": 6,
+              "action": {
+                "name": "next_button"
+              },
+              "observation": {
+                "spoken": ["button, Sign in"]
+              },
+              "ms": 1,
+              "usage": {
+                "requests": 0,
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cachedRequests": 0
+              },
+              "cursorKey": "ddd59a396f2df025"
+            },
+            {
+              "n": 7,
+              "action": {
+                "name": "next_button"
+              },
+              "observation": {
+                "spoken": ["no next button"],
+                "event": "no_more_items"
+              },
+              "ms": 2,
+              "usage": {
+                "requests": 0,
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cachedRequests": 0
+              },
+              "cursorKey": "ddd59a396f2df025"
+            },
+            {
+              "n": 8,
+              "action": {
+                "name": "activate"
+              },
+              "observation": {
+                "spoken": ["heading, Signed in as {{email}}, level 1"]
+              },
+              "ms": 322,
+              "usage": {
+                "requests": 0,
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cachedRequests": 0
+              },
+              "cursorKey": "4d22e8780d90f1f1"
+            }
+          ],
+          "findings": [],
+          "usage": {
+            "requests": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cachedRequests": 0
+          },
+          "success": {
+            "ok": true,
+            "matched": [true]
+          },
+          "startedAt": "2026-12-02T15:59:19.311Z",
+          "finishedAt": "2026-12-02T15:59:20.349Z"
+        }
+      ]
+    },
+    {
+      "taskId": "login--icon-button-no-name",
+      "goal": "login--icon-button-no-name",
+      "verdict": "stuck",
+      "repeats": {
+        "total": 1,
+        "completed": 0,
+        "stuckSamePlace": 1
+      },
+      "findings": [
+        {
+          "barrierType": "icon_button_no_name",
+          "symptom": "agent_gave_up",
+          "step": 7,
+          "confidence": "medium",
+          "wcag": ["1.1.1", "4.1.2"],
+          "cause": "A button has no accessible name.",
+          "fixHint": "Add an accessible name: visible text, aria-label, or a visually hidden text span.",
+          "evidence": {
+            "transcript": [
+              "#4 type_text -> {{password}} | password text, Password, {{password}}",
+              "#5 go_to_top -> document",
+              "#6 next_button -> button",
+              "#7 next_button -> no next button",
+              "#8 give_up -> (silence)"
+            ],
+            "diagnoser": {
+              "axe": [
+                {
+                  "id": "button-name",
+                  "impact": "critical",
+                  "help": "Buttons must have discernible text",
+                  "targets": ["#submit"]
+                }
+              ],
+              "domNote": "Stopped on <button> (no role) with no name. axe-core found 1 rule violation(s)."
+            }
+          },
+          "links": [
+            "https://www.w3.org/WAI/WCAG22/Understanding/non-text-content",
+            "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value",
+            "https://www.w3.org/WAI/ARIA/apg/patterns/button/"
+          ]
+        }
+      ],
+      "runs": [
+        {
+          "taskId": "login--icon-button-no-name",
+          "repeatIndex": 0,
+          "status": "stuck",
+          "provider": "fake",
+          "model": "baseline-rules",
+          "modelFallback": false,
+          "steps": [
+            {
+              "n": 1,
+              "action": {
+                "name": "next_form_field"
+              },
+              "observation": {
+                "spoken": ["textbox, Email"]
+              },
+              "ms": 2,
+              "usage": {
+                "requests": 0,
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cachedRequests": 0
+              },
+              "cursorKey": "111e6b19f1595ca7"
+            },
+            {
+              "n": 2,
+              "action": {
+                "name": "type_text",
+                "text": "{{email}}"
+              },
+              "observation": {
+                "spoken": ["{{email}}", "textbox, Email, {{email}}"]
+              },
+              "ms": 331,
+              "usage": {
+                "requests": 0,
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cachedRequests": 0
+              },
+              "cursorKey": "99528ccaec1e660e"
+            },
+            {
+              "n": 3,
+              "action": {
+                "name": "next_form_field"
+              },
+              "observation": {
+                "spoken": ["password text, Password"]
+              },
+              "ms": 2,
+              "usage": {
+                "requests": 0,
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cachedRequests": 0
+              },
+              "cursorKey": "c95b773ffdd499d1"
+            },
+            {
+              "n": 4,
+              "action": {
+                "name": "type_text",
+                "text": "{{password}}"
+              },
+              "observation": {
+                "spoken": ["{{password}}", "password text, Password, {{password}}"]
+              },
+              "ms": 311,
+              "usage": {
+                "requests": 0,
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cachedRequests": 0
+              },
+              "cursorKey": "3b31ac2a8702b968"
+            },
+            {
+              "n": 5,
+              "action": {
+                "name": "go_to_top"
+              },
+              "observation": {
+                "spoken": ["document"]
+              },
+              "ms": 3,
+              "usage": {
+                "requests": 0,
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cachedRequests": 0
+              },
+              "cursorKey": "5e443335f097a63a"
+            },
+            {
+              "n": 6,
+              "action": {
+                "name": "next_button"
+              },
+              "observation": {
+                "spoken": ["button"]
+              },
+              "ms": 1,
+              "usage": {
+                "requests": 0,
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cachedRequests": 0
+              },
+              "cursorKey": "e7a99a93a2078bde"
+            },
+            {
+              "n": 7,
+              "action": {
+                "name": "next_button"
+              },
+              "observation": {
+                "spoken": ["no next button"],
+                "event": "no_more_items"
+              },
+              "ms": 3,
+              "usage": {
+                "requests": 0,
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cachedRequests": 0
+              },
+              "cursorKey": "e7a99a93a2078bde"
+            },
+            {
+              "n": 8,
+              "action": {
+                "name": "give_up",
+                "reason": "no submit button found",
+                "where": "end of page"
+              },
+              "observation": {
+                "spoken": []
+              },
+              "ms": 0,
+              "usage": {
+                "requests": 0,
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cachedRequests": 0
+              }
+            }
+          ],
+          "findings": [
+            {
+              "barrierType": "icon_button_no_name",
+              "symptom": "agent_gave_up",
+              "step": 7,
+              "confidence": "medium",
+              "wcag": ["1.1.1", "4.1.2"],
+              "cause": "A button has no accessible name.",
+              "fixHint": "Add an accessible name: visible text, aria-label, or a visually hidden text span.",
+              "evidence": {
+                "transcript": [
+                  "#4 type_text -> {{password}} | password text, Password, {{password}}",
+                  "#5 go_to_top -> document",
+                  "#6 next_button -> button",
+                  "#7 next_button -> no next button",
+                  "#8 give_up -> (silence)"
+                ],
+                "diagnoser": {
+                  "axe": [
+                    {
+                      "id": "button-name",
+                      "impact": "critical",
+                      "help": "Buttons must have discernible text",
+                      "targets": ["#submit"]
+                    }
+                  ],
+                  "domNote": "Stopped on <button> (no role) with no name. axe-core found 1 rule violation(s)."
+                }
+              },
+              "links": [
+                "https://www.w3.org/WAI/WCAG22/Understanding/non-text-content",
+                "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value",
+                "https://www.w3.org/WAI/ARIA/apg/patterns/button/"
+              ]
+            }
+          ],
+          "usage": {
+            "requests": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cachedRequests": 0
+          },
+          "success": {
+            "ok": false,
+            "matched": [false]
+          },
+          "startedAt": "2026-12-02T15:59:20.450Z",
+          "finishedAt": "2026-12-02T15:59:21.532Z"
+        }
+      ]
+    },
+    {
+      "taskId": "tabs--div-as-button",
+      "goal": "tabs--div-as-button",
+      "verdict": "stuck",
+      "repeats": {
+        "total": 1,
+        "completed": 0,
+        "stuckSamePlace": 1
+      },
+      "findings": [
+        {
+          "barrierType": "div_as_button",
+          "symptom": "agent_gave_up",
+          "step": 4,
+          "confidence": "low",
+          "wcag": ["2.1.1", "4.1.2"],
+          "cause": "Something on the page looks clickable but is not a button or link, so the screen reader does not offer it as a control.",
+          "fixHint": "Use a real <button> element. If you cannot, add role=\"button\", tabindex=\"0\" and handle Enter and Space.",
+          "evidence": {
+            "transcript": [
+              "#1 next_link -> link, Fixture Shop",
+              "#2 next_link -> no next link",
+              "#3 go_to_top -> document",
+              "#4 next_button -> no next button",
+              "#5 give_up -> (silence)"
+            ],
+            "diagnoser": {
+              "axe": [],
+              "domNote": "3 element(s) look clickable but are not buttons or links."
+            }
+          },
+          "links": [
+            "https://www.w3.org/WAI/WCAG22/Understanding/keyboard",
+            "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value",
+            "https://www.w3.org/WAI/ARIA/apg/patterns/button/"
+          ]
+        }
+      ],
+      "runs": [
+        {
+          "taskId": "tabs--div-as-button",
+          "repeatIndex": 0,
+          "status": "stuck",
+          "provider": "fake",
+          "model": "baseline-rules",
+          "modelFallback": false,
+          "steps": [
+            {
+              "n": 1,
+              "action": {
+                "name": "next_link"
+              },
+              "observation": {
+                "spoken": ["link, Fixture Shop"]
+              },
+              "ms": 1,
+              "usage": {
+                "requests": 0,
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cachedRequests": 0
+              },
+              "cursorKey": "fe61fa91074a4470"
+            },
+            {
+              "n": 2,
+              "action": {
+                "name": "next_link"
+              },
+              "observation": {
+                "spoken": ["no next link"],
+                "event": "no_more_items"
+              },
+              "ms": 3,
+              "usage": {
+                "requests": 0,
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cachedRequests": 0
+              },
+              "cursorKey": "fe61fa91074a4470"
+            },
+            {
+              "n": 3,
+              "action": {
+                "name": "go_to_top"
+              },
+              "observation": {
+                "spoken": ["document"]
+              },
+              "ms": 2,
+              "usage": {
+                "requests": 0,
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cachedRequests": 0
+              },
+              "cursorKey": "5e443335f097a63a"
+            },
+            {
+              "n": 4,
+              "action": {
+                "name": "next_button"
+              },
+              "observation": {
+                "spoken": ["no next button"],
+                "event": "no_more_items"
+              },
+              "ms": 2,
+              "usage": {
+                "requests": 0,
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cachedRequests": 0
+              },
+              "cursorKey": "5e443335f097a63a"
+            },
+            {
+              "n": 5,
+              "action": {
+                "name": "give_up",
+                "reason": "no link or button matches the goal",
+                "where": "end of page"
+              },
+              "observation": {
+                "spoken": []
+              },
+              "ms": 0,
+              "usage": {
+                "requests": 0,
+                "inputTokens": 0,
+                "outputTokens": 0,
+                "cachedRequests": 0
+              }
+            }
+          ],
+          "findings": [
+            {
+              "barrierType": "div_as_button",
+              "symptom": "agent_gave_up",
+              "step": 4,
+              "confidence": "low",
+              "wcag": ["2.1.1", "4.1.2"],
+              "cause": "Something on the page looks clickable but is not a button or link, so the screen reader does not offer it as a control.",
+              "fixHint": "Use a real <button> element. If you cannot, add role=\"button\", tabindex=\"0\" and handle Enter and Space.",
+              "evidence": {
+                "transcript": [
+                  "#1 next_link -> link, Fixture Shop",
+                  "#2 next_link -> no next link",
+                  "#3 go_to_top -> document",
+                  "#4 next_button -> no next button",
+                  "#5 give_up -> (silence)"
+                ],
+                "diagnoser": {
+                  "axe": [],
+                  "domNote": "3 element(s) look clickable but are not buttons or links."
+                }
+              },
+              "links": [
+                "https://www.w3.org/WAI/WCAG22/Understanding/keyboard",
+                "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value",
+                "https://www.w3.org/WAI/ARIA/apg/patterns/button/"
+              ]
+            }
+          ],
+          "usage": {
+            "requests": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cachedRequests": 0
+          },
+          "success": {
+            "ok": false,
+            "matched": [false]
+          },
+          "startedAt": "2026-12-02T15:59:21.645Z",
+          "finishedAt": "2026-12-02T15:59:22.098Z"
+        }
+      ]
+    }
+  ],
+  "disclaimer": "Triage, not certification. Earshot finds likely barriers with a virtual screen reader. It does not prove a site is accessible and does not replace testing with blind people."
+}

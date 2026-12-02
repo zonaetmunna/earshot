@@ -1,0 +1,1160 @@
+{
+  "schema": "earshot.report/v1",
+  "generatedAt": "2026-11-30T14:06:19.500Z",
+  "tool": {
+    "name": "earshot",
+    "version": "0.0.0-sample"
+  },
+  "provider": "gemini",
+  "model": "gemini-2.5-flash",
+  "usage": {
+    "requests": 53,
+    "inputTokens": 89740,
+    "outputTokens": 2120,
+    "cachedRequests": 0
+  },
+  "journeys": [
+    {
+      "taskId": "checkout",
+      "goal": "[SAMPLE] Buy the item in the cart and reach the order confirmation.",
+      "verdict": "flaky",
+      "repeats": {
+        "total": 3,
+        "completed": 2,
+        "stuckSamePlace": 1
+      },
+      "findings": [
+        {
+          "barrierType": "modal_no_focus",
+          "symptom": "no_progress",
+          "step": 3,
+          "confidence": "medium",
+          "wcag": ["2.4.3"],
+          "cause": "The shipping dialog opened, but focus stayed on the Checkout button behind it, so the dialog was not reached.",
+          "fixHint": "When the dialog opens, move focus into it (for example to its heading or first field) and use role=\"dialog\" with aria-modal=\"true\".",
+          "evidence": {
+            "transcript": ["#3 activate -> Checkout, button", "#4 read_next -> Remove item, button"]
+          },
+          "links": ["https://www.w3.org/WAI/WCAG22/Understanding/focus-order"]
+        }
+      ],
+      "runs": [
+        {
+          "taskId": "checkout",
+          "repeatIndex": 0,
+          "status": "completed",
+          "provider": "gemini",
+          "model": "gemini-2.5-flash",
+          "modelFallback": false,
+          "steps": [
+            {
+              "n": 1,
+              "action": {
+                "name": "next_heading"
+              },
+              "observation": {
+                "spoken": ["heading, Your cart, level 1"],
+                "event": "page_loaded"
+              },
+              "ms": 900,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 1400,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 2,
+              "action": {
+                "name": "next_button"
+              },
+              "observation": {
+                "spoken": ["Checkout, button"]
+              },
+              "ms": 1037,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 1460,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 3,
+              "action": {
+                "name": "activate"
+              },
+              "observation": {
+                "spoken": ["dialog, Shipping address", "Full name, edit text"]
+              },
+              "ms": 1174,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 1520,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 4,
+              "action": {
+                "name": "type_text",
+                "text": "{{name}}"
+              },
+              "observation": {
+                "spoken": ["{{name}}"]
+              },
+              "ms": 1311,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 1580,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 5,
+              "action": {
+                "name": "next_form_field"
+              },
+              "observation": {
+                "spoken": ["Street, edit text"]
+              },
+              "ms": 1448,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 1640,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 6,
+              "action": {
+                "name": "type_text",
+                "text": "{{street}}"
+              },
+              "observation": {
+                "spoken": ["{{street}}"]
+              },
+              "ms": 1585,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 1700,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 7,
+              "action": {
+                "name": "next_button"
+              },
+              "observation": {
+                "spoken": ["Continue to payment, button"]
+              },
+              "ms": 1022,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 1760,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 8,
+              "action": {
+                "name": "activate"
+              },
+              "observation": {
+                "spoken": ["heading, Order placed, level 1"]
+              },
+              "ms": 1159,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 1820,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 9,
+              "action": {
+                "name": "done",
+                "summary": "Order placed."
+              },
+              "observation": {
+                "spoken": []
+              },
+              "ms": 1296,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 1880,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            }
+          ],
+          "findings": [],
+          "usage": {
+            "requests": 9,
+            "inputTokens": 14760,
+            "outputTokens": 360,
+            "cachedRequests": 0
+          },
+          "success": {
+            "ok": true,
+            "matched": [true]
+          },
+          "startedAt": "2026-11-30T14:00:00.000Z",
+          "finishedAt": "2026-11-30T14:01:13.500Z"
+        },
+        {
+          "taskId": "checkout",
+          "repeatIndex": 1,
+          "status": "stuck",
+          "provider": "gemini",
+          "model": "gemini-2.5-flash",
+          "modelFallback": false,
+          "steps": [
+            {
+              "n": 1,
+              "action": {
+                "name": "next_heading"
+              },
+              "observation": {
+                "spoken": ["heading, Your cart, level 1"],
+                "event": "page_loaded"
+              },
+              "ms": 900,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 1400,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 2,
+              "action": {
+                "name": "next_button"
+              },
+              "observation": {
+                "spoken": ["Checkout, button"]
+              },
+              "ms": 1037,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 1460,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 3,
+              "action": {
+                "name": "activate"
+              },
+              "observation": {
+                "spoken": ["Checkout, button"]
+              },
+              "ms": 1174,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 1520,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 4,
+              "action": {
+                "name": "read_next"
+              },
+              "observation": {
+                "spoken": ["Remove item, button"]
+              },
+              "ms": 1311,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 1580,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 5,
+              "action": {
+                "name": "read_next"
+              },
+              "observation": {
+                "spoken": ["Total, 42 euro"]
+              },
+              "ms": 1448,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 1640,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 6,
+              "action": {
+                "name": "press_tab"
+              },
+              "observation": {
+                "spoken": ["Footer, link, Privacy"]
+              },
+              "ms": 1585,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 1700,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 7,
+              "action": {
+                "name": "next_form_field"
+              },
+              "observation": {
+                "spoken": [],
+                "event": "no_more_items"
+              },
+              "ms": 1022,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 1760,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 8,
+              "action": {
+                "name": "go_to_top"
+              },
+              "observation": {
+                "spoken": ["heading, Your cart, level 1"]
+              },
+              "ms": 1159,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 1820,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 9,
+              "action": {
+                "name": "next_button"
+              },
+              "observation": {
+                "spoken": ["Checkout, button"]
+              },
+              "ms": 1296,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 1880,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 10,
+              "action": {
+                "name": "activate"
+              },
+              "observation": {
+                "spoken": ["Checkout, button"]
+              },
+              "ms": 1433,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 1940,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 11,
+              "action": {
+                "name": "give_up",
+                "reason": "Checkout opens nothing I can reach.",
+                "where": "after Checkout button"
+              },
+              "observation": {
+                "spoken": []
+              },
+              "ms": 1570,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 2000,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            }
+          ],
+          "findings": [
+            {
+              "barrierType": "modal_no_focus",
+              "symptom": "no_progress",
+              "step": 3,
+              "confidence": "medium",
+              "wcag": ["2.4.3"],
+              "cause": "The shipping dialog opened, but focus stayed on the Checkout button behind it, so the dialog was not reached.",
+              "fixHint": "When the dialog opens, move focus into it (for example to its heading or first field) and use role=\"dialog\" with aria-modal=\"true\".",
+              "evidence": {
+                "transcript": [
+                  "#3 activate -> Checkout, button",
+                  "#4 read_next -> Remove item, button"
+                ]
+              },
+              "links": ["https://www.w3.org/WAI/WCAG22/Understanding/focus-order"]
+            }
+          ],
+          "usage": {
+            "requests": 11,
+            "inputTokens": 18700,
+            "outputTokens": 440,
+            "cachedRequests": 0
+          },
+          "success": {
+            "ok": false,
+            "matched": [false]
+          },
+          "startedAt": "2026-11-30T14:01:13.500Z",
+          "finishedAt": "2026-11-30T14:02:30.000Z"
+        },
+        {
+          "taskId": "checkout",
+          "repeatIndex": 2,
+          "status": "completed",
+          "provider": "gemini",
+          "model": "gemini-2.5-flash",
+          "modelFallback": false,
+          "steps": [
+            {
+              "n": 1,
+              "action": {
+                "name": "next_heading"
+              },
+              "observation": {
+                "spoken": ["heading, Your cart, level 1"],
+                "event": "page_loaded"
+              },
+              "ms": 900,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 1400,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 2,
+              "action": {
+                "name": "next_button"
+              },
+              "observation": {
+                "spoken": ["Checkout, button"]
+              },
+              "ms": 1037,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 1460,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 3,
+              "action": {
+                "name": "activate"
+              },
+              "observation": {
+                "spoken": ["dialog, Shipping address", "Full name, edit text"]
+              },
+              "ms": 1174,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 1520,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 4,
+              "action": {
+                "name": "type_text",
+                "text": "{{name}}"
+              },
+              "observation": {
+                "spoken": ["{{name}}"]
+              },
+              "ms": 1311,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 1580,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 5,
+              "action": {
+                "name": "next_form_field"
+              },
+              "observation": {
+                "spoken": ["Street, edit text"]
+              },
+              "ms": 1448,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 1640,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 6,
+              "action": {
+                "name": "type_text",
+                "text": "{{street}}"
+              },
+              "observation": {
+                "spoken": ["{{street}}"]
+              },
+              "ms": 1585,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 1700,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 7,
+              "action": {
+                "name": "next_button"
+              },
+              "observation": {
+                "spoken": ["Continue to payment, button"]
+              },
+              "ms": 1022,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 1760,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 8,
+              "action": {
+                "name": "activate"
+              },
+              "observation": {
+                "spoken": ["heading, Order placed, level 1"]
+              },
+              "ms": 1159,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 1820,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 9,
+              "action": {
+                "name": "done",
+                "summary": "Order placed."
+              },
+              "observation": {
+                "spoken": []
+              },
+              "ms": 1296,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 1880,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            }
+          ],
+          "findings": [],
+          "usage": {
+            "requests": 9,
+            "inputTokens": 14760,
+            "outputTokens": 360,
+            "cachedRequests": 0
+          },
+          "success": {
+            "ok": true,
+            "matched": [true]
+          },
+          "startedAt": "2026-11-30T14:02:30.000Z",
+          "finishedAt": "2026-11-30T14:03:43.500Z"
+        }
+      ]
+    },
+    {
+      "taskId": "sign-up",
+      "goal": "[SAMPLE] Create a new account with email and password.",
+      "verdict": "stuck",
+      "repeats": {
+        "total": 2,
+        "completed": 0,
+        "stuckSamePlace": 2
+      },
+      "findings": [
+        {
+          "barrierType": "div_as_button",
+          "symptom": "silent_control",
+          "step": 8,
+          "confidence": "high",
+          "wcag": ["2.1.1", "4.1.2"],
+          "cause": "\"Create account\" is read as plain text, not as a button, and Enter does nothing.",
+          "fixHint": "Use a real <button type=\"submit\">. If you must keep a div, add role=\"button\", tabindex=\"0\" and Enter/Space key handlers.",
+          "evidence": {
+            "transcript": [
+              "#6 next_button -> (no buttons)",
+              "#8 read_next -> Create account",
+              "#10 press_key Enter -> Create account"
+            ],
+            "diagnoser": {
+              "axe": [
+                {
+                  "id": "SAMPLE-no-axe-rule",
+                  "impact": null,
+                  "help": "axe-core has no rule for a clickable div (SAMPLE).",
+                  "targets": ["div.cta"]
+                }
+              ]
+            }
+          },
+          "links": [
+            "https://www.w3.org/WAI/WCAG22/Understanding/keyboard",
+            "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value"
+          ]
+        }
+      ],
+      "runs": [
+        {
+          "taskId": "sign-up",
+          "repeatIndex": 0,
+          "status": "stuck",
+          "provider": "gemini",
+          "model": "gemini-2.5-flash",
+          "modelFallback": false,
+          "steps": [
+            {
+              "n": 1,
+              "action": {
+                "name": "next_heading"
+              },
+              "observation": {
+                "spoken": ["heading, Create an account, level 1"],
+                "event": "page_loaded"
+              },
+              "ms": 900,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 1400,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 2,
+              "action": {
+                "name": "next_form_field"
+              },
+              "observation": {
+                "spoken": ["Email, edit text"]
+              },
+              "ms": 1037,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 1460,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 3,
+              "action": {
+                "name": "type_text",
+                "text": "{{email}}"
+              },
+              "observation": {
+                "spoken": ["{{email}}"]
+              },
+              "ms": 1174,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 1520,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 4,
+              "action": {
+                "name": "next_form_field"
+              },
+              "observation": {
+                "spoken": ["Password, secure edit text"]
+              },
+              "ms": 1311,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 1580,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 5,
+              "action": {
+                "name": "type_text",
+                "text": "{{password}}"
+              },
+              "observation": {
+                "spoken": ["{{password}}"]
+              },
+              "ms": 1448,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 1640,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 6,
+              "action": {
+                "name": "next_button"
+              },
+              "observation": {
+                "spoken": [],
+                "event": "no_more_items"
+              },
+              "ms": 1585,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 1700,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 7,
+              "action": {
+                "name": "list_elements",
+                "kind": "form_fields"
+              },
+              "observation": {
+                "spoken": ["Email, edit text", "Password, secure edit text"]
+              },
+              "ms": 1022,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 1760,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 8,
+              "action": {
+                "name": "read_next"
+              },
+              "observation": {
+                "spoken": ["Create account"]
+              },
+              "ms": 1159,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 1820,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 9,
+              "action": {
+                "name": "activate"
+              },
+              "observation": {
+                "spoken": ["Create account"]
+              },
+              "ms": 1296,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 1880,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 10,
+              "action": {
+                "name": "press_key",
+                "key": "Enter"
+              },
+              "observation": {
+                "spoken": ["Create account"]
+              },
+              "ms": 1433,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 1940,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 11,
+              "action": {
+                "name": "read_next"
+              },
+              "observation": {
+                "spoken": ["Already have an account?, link"]
+              },
+              "ms": 1570,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 2000,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 12,
+              "action": {
+                "name": "give_up",
+                "reason": "The text \"Create account\" is not a button and does nothing.",
+                "where": "Create account"
+              },
+              "observation": {
+                "spoken": []
+              },
+              "ms": 1007,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 2060,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            }
+          ],
+          "findings": [
+            {
+              "barrierType": "div_as_button",
+              "symptom": "silent_control",
+              "step": 8,
+              "confidence": "high",
+              "wcag": ["2.1.1", "4.1.2"],
+              "cause": "\"Create account\" is read as plain text, not as a button, and Enter does nothing.",
+              "fixHint": "Use a real <button type=\"submit\">. If you must keep a div, add role=\"button\", tabindex=\"0\" and Enter/Space key handlers.",
+              "evidence": {
+                "transcript": [
+                  "#6 next_button -> (no buttons)",
+                  "#8 read_next -> Create account",
+                  "#10 press_key Enter -> Create account"
+                ],
+                "diagnoser": {
+                  "axe": [
+                    {
+                      "id": "SAMPLE-no-axe-rule",
+                      "impact": null,
+                      "help": "axe-core has no rule for a clickable div (SAMPLE).",
+                      "targets": ["div.cta"]
+                    }
+                  ]
+                }
+              },
+              "links": [
+                "https://www.w3.org/WAI/WCAG22/Understanding/keyboard",
+                "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value"
+              ]
+            }
+          ],
+          "usage": {
+            "requests": 12,
+            "inputTokens": 20760,
+            "outputTokens": 480,
+            "cachedRequests": 0
+          },
+          "success": {
+            "ok": false,
+            "matched": [false]
+          },
+          "startedAt": "2026-11-30T14:03:43.500Z",
+          "finishedAt": "2026-11-30T14:05:01.500Z"
+        },
+        {
+          "taskId": "sign-up",
+          "repeatIndex": 1,
+          "status": "stuck",
+          "provider": "gemini",
+          "model": "gemini-2.5-flash",
+          "modelFallback": false,
+          "steps": [
+            {
+              "n": 1,
+              "action": {
+                "name": "next_heading"
+              },
+              "observation": {
+                "spoken": ["heading, Create an account, level 1"],
+                "event": "page_loaded"
+              },
+              "ms": 900,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 1400,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 2,
+              "action": {
+                "name": "next_form_field"
+              },
+              "observation": {
+                "spoken": ["Email, edit text"]
+              },
+              "ms": 1037,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 1460,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 3,
+              "action": {
+                "name": "type_text",
+                "text": "{{email}}"
+              },
+              "observation": {
+                "spoken": ["{{email}}"]
+              },
+              "ms": 1174,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 1520,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 4,
+              "action": {
+                "name": "next_form_field"
+              },
+              "observation": {
+                "spoken": ["Password, secure edit text"]
+              },
+              "ms": 1311,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 1580,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 5,
+              "action": {
+                "name": "type_text",
+                "text": "{{password}}"
+              },
+              "observation": {
+                "spoken": ["{{password}}"]
+              },
+              "ms": 1448,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 1640,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 6,
+              "action": {
+                "name": "next_button"
+              },
+              "observation": {
+                "spoken": [],
+                "event": "no_more_items"
+              },
+              "ms": 1585,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 1700,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 7,
+              "action": {
+                "name": "list_elements",
+                "kind": "form_fields"
+              },
+              "observation": {
+                "spoken": ["Email, edit text", "Password, secure edit text"]
+              },
+              "ms": 1022,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 1760,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 8,
+              "action": {
+                "name": "read_next"
+              },
+              "observation": {
+                "spoken": ["Create account"]
+              },
+              "ms": 1159,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 1820,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 9,
+              "action": {
+                "name": "activate"
+              },
+              "observation": {
+                "spoken": ["Create account"]
+              },
+              "ms": 1296,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 1880,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 10,
+              "action": {
+                "name": "press_key",
+                "key": "Enter"
+              },
+              "observation": {
+                "spoken": ["Create account"]
+              },
+              "ms": 1433,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 1940,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 11,
+              "action": {
+                "name": "read_next"
+              },
+              "observation": {
+                "spoken": ["Already have an account?, link"]
+              },
+              "ms": 1570,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 2000,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 12,
+              "action": {
+                "name": "give_up",
+                "reason": "The text \"Create account\" is not a button and does nothing.",
+                "where": "Create account"
+              },
+              "observation": {
+                "spoken": []
+              },
+              "ms": 1007,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 2060,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            }
+          ],
+          "findings": [
+            {
+              "barrierType": "div_as_button",
+              "symptom": "silent_control",
+              "step": 8,
+              "confidence": "high",
+              "wcag": ["2.1.1", "4.1.2"],
+              "cause": "\"Create account\" is read as plain text, not as a button, and Enter does nothing.",
+              "fixHint": "Use a real <button type=\"submit\">. If you must keep a div, add role=\"button\", tabindex=\"0\" and Enter/Space key handlers.",
+              "evidence": {
+                "transcript": [
+                  "#6 next_button -> (no buttons)",
+                  "#8 read_next -> Create account",
+                  "#10 press_key Enter -> Create account"
+                ],
+                "diagnoser": {
+                  "axe": [
+                    {
+                      "id": "SAMPLE-no-axe-rule",
+                      "impact": null,
+                      "help": "axe-core has no rule for a clickable div (SAMPLE).",
+                      "targets": ["div.cta"]
+                    }
+                  ]
+                }
+              },
+              "links": [
+                "https://www.w3.org/WAI/WCAG22/Understanding/keyboard",
+                "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value"
+              ]
+            }
+          ],
+          "usage": {
+            "requests": 12,
+            "inputTokens": 20760,
+            "outputTokens": 480,
+            "cachedRequests": 0
+          },
+          "success": {
+            "ok": false,
+            "matched": [false]
+          },
+          "startedAt": "2026-11-30T14:05:01.500Z",
+          "finishedAt": "2026-11-30T14:06:19.500Z"
+        }
+      ]
+    }
+  ],
+  "disclaimer": "Triage, not certification. Earshot finds likely barriers with a virtual screen reader. It does not prove a site is accessible and does not replace testing with blind people."
+}

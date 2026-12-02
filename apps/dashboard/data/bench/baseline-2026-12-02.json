@@ -1,0 +1,58 @@
+{
+  "schema": "earshot.bench-summary/v1",
+  "generatedAt": "2026-12-02T15:59:05.298Z",
+  "note": "baseline-rules is a simple rule-based agent with no LLM. It drives the real browser and virtual screen reader.",
+  "rows": [
+    {
+      "tool": "axe",
+      "cases": 60,
+      "cleanCompletion": null,
+      "recall": 0.3076923076923077,
+      "precision": 1,
+      "falsePositiveRate": 0,
+      "stepsMean": null,
+      "stepsP90": null,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      },
+      "model": "axe-core 4.14.1"
+    },
+    {
+      "tool": "agent",
+      "cases": 60,
+      "cleanCompletion": 0.6190476190476191,
+      "recall": 0.3076923076923077,
+      "precision": 0.46153846153846156,
+      "falsePositiveRate": 0.19047619047619047,
+      "stepsMean": 15.883333333333333,
+      "stepsP90": 28,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      },
+      "model": "baseline-rules"
+    },
+    {
+      "tool": "agent",
+      "cases": 60,
+      "cleanCompletion": 0.6190476190476191,
+      "recall": 0.46153846153846156,
+      "precision": 0.5625,
+      "falsePositiveRate": 0.19047619047619047,
+      "stepsMean": 15.883333333333333,
+      "stepsP90": 28,
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cachedRequests": 0
+      },
+      "model": "baseline-rules + axe"
+    }
+  ]
+}

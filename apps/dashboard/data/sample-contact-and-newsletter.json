@@ -1,0 +1,1145 @@
+{
+  "schema": "earshot.report/v1",
+  "generatedAt": "2026-11-28T09:05:22.500Z",
+  "tool": {
+    "name": "earshot",
+    "version": "0.0.0-sample"
+  },
+  "provider": "ollama",
+  "model": "qwen3:4b",
+  "usage": {
+    "requests": 55,
+    "inputTokens": 99860,
+    "outputTokens": 2200,
+    "cachedRequests": 0
+  },
+  "journeys": [
+    {
+      "taskId": "contact-form",
+      "goal": "[SAMPLE] Send a question with the contact form.",
+      "verdict": "stuck",
+      "repeats": {
+        "total": 3,
+        "completed": 0,
+        "stuckSamePlace": 3
+      },
+      "findings": [
+        {
+          "barrierType": "unannounced_error",
+          "symptom": "no_progress",
+          "step": 9,
+          "confidence": "high",
+          "wcag": ["3.3.1", "4.1.3"],
+          "cause": "After 'Send' the form showed an error, but nothing was announced and focus stayed on the button.",
+          "fixHint": "Put the message in an element with role=\"alert\", or move focus to the first invalid field and link it with aria-describedby.",
+          "evidence": {
+            "transcript": [
+              "#9 activate -> Send, button",
+              "#10 read_next -> end of form",
+              "#12 jump_to_error -> (nothing)"
+            ],
+            "diagnoser": {
+              "axe": [],
+              "domNote": "div.error appeared without role=alert or aria-live (SAMPLE)."
+            }
+          },
+          "links": [
+            "https://www.w3.org/WAI/WCAG22/Understanding/error-identification",
+            "https://www.w3.org/WAI/WCAG22/Understanding/status-messages"
+          ]
+        }
+      ],
+      "runs": [
+        {
+          "taskId": "contact-form",
+          "repeatIndex": 0,
+          "status": "stuck",
+          "provider": "ollama",
+          "model": "qwen3:4b",
+          "modelFallback": false,
+          "steps": [
+            {
+              "n": 1,
+              "action": {
+                "name": "next_heading"
+              },
+              "observation": {
+                "spoken": ["heading, Contact us, level 1"],
+                "event": "page_loaded"
+              },
+              "ms": 900,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 1400,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 2,
+              "action": {
+                "name": "next_form_field"
+              },
+              "observation": {
+                "spoken": ["Your name, edit text"]
+              },
+              "ms": 1037,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 1460,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 3,
+              "action": {
+                "name": "type_text",
+                "text": "{{name}}"
+              },
+              "observation": {
+                "spoken": ["Sam Test"]
+              },
+              "ms": 1174,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 1520,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 4,
+              "action": {
+                "name": "next_form_field"
+              },
+              "observation": {
+                "spoken": ["Email, edit text, required"]
+              },
+              "ms": 1311,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 1580,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 5,
+              "action": {
+                "name": "type_text",
+                "text": "not-an-email"
+              },
+              "observation": {
+                "spoken": ["not-an-email"]
+              },
+              "ms": 1448,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 1640,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 6,
+              "action": {
+                "name": "next_form_field"
+              },
+              "observation": {
+                "spoken": ["Message, edit text, multi line"]
+              },
+              "ms": 1585,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 1700,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 7,
+              "action": {
+                "name": "type_text",
+                "text": "Hello, I have a question about my order."
+              },
+              "observation": {
+                "spoken": ["Hello, I have a question about my order."]
+              },
+              "ms": 1022,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 1760,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 8,
+              "action": {
+                "name": "next_button"
+              },
+              "observation": {
+                "spoken": ["Send, button"]
+              },
+              "ms": 1159,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 1820,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 9,
+              "action": {
+                "name": "activate"
+              },
+              "observation": {
+                "spoken": ["Send, button"]
+              },
+              "ms": 1296,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 1880,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 10,
+              "action": {
+                "name": "read_next"
+              },
+              "observation": {
+                "spoken": ["end of form"]
+              },
+              "ms": 1433,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 1940,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 11,
+              "action": {
+                "name": "where_am_i"
+              },
+              "observation": {
+                "spoken": ["Send, button, in form Contact"]
+              },
+              "ms": 1570,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 2000,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 12,
+              "action": {
+                "name": "jump_to_error"
+              },
+              "observation": {
+                "spoken": [],
+                "event": "no_more_items"
+              },
+              "ms": 1007,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 2060,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 13,
+              "action": {
+                "name": "note",
+                "text": "Pressed Send but heard no confirmation and no error."
+              },
+              "observation": {
+                "spoken": []
+              },
+              "ms": 1144,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 2120,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 14,
+              "action": {
+                "name": "activate"
+              },
+              "observation": {
+                "spoken": ["Send, button"]
+              },
+              "ms": 1281,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 2180,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 15,
+              "action": {
+                "name": "read_next"
+              },
+              "observation": {
+                "spoken": ["end of form"]
+              },
+              "ms": 1418,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 2240,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 16,
+              "action": {
+                "name": "give_up",
+                "reason": "Nothing happens after Send and no message is spoken.",
+                "where": "Send button"
+              },
+              "observation": {
+                "spoken": []
+              },
+              "ms": 1555,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 2300,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            }
+          ],
+          "findings": [
+            {
+              "barrierType": "unannounced_error",
+              "symptom": "no_progress",
+              "step": 9,
+              "confidence": "high",
+              "wcag": ["3.3.1", "4.1.3"],
+              "cause": "After 'Send' the form showed an error, but nothing was announced and focus stayed on the button.",
+              "fixHint": "Put the message in an element with role=\"alert\", or move focus to the first invalid field and link it with aria-describedby.",
+              "evidence": {
+                "transcript": [
+                  "#9 activate -> Send, button",
+                  "#10 read_next -> end of form",
+                  "#12 jump_to_error -> (nothing)"
+                ],
+                "diagnoser": {
+                  "axe": [],
+                  "domNote": "div.error appeared without role=alert or aria-live (SAMPLE)."
+                }
+              },
+              "links": [
+                "https://www.w3.org/WAI/WCAG22/Understanding/error-identification",
+                "https://www.w3.org/WAI/WCAG22/Understanding/status-messages"
+              ]
+            }
+          ],
+          "usage": {
+            "requests": 16,
+            "inputTokens": 29600,
+            "outputTokens": 640,
+            "cachedRequests": 0
+          },
+          "success": {
+            "ok": false,
+            "matched": [false]
+          },
+          "startedAt": "2026-11-28T09:00:00.000Z",
+          "finishedAt": "2026-11-28T09:01:24.000Z"
+        },
+        {
+          "taskId": "contact-form",
+          "repeatIndex": 1,
+          "status": "stuck",
+          "provider": "ollama",
+          "model": "qwen3:4b",
+          "modelFallback": false,
+          "steps": [
+            {
+              "n": 1,
+              "action": {
+                "name": "next_heading"
+              },
+              "observation": {
+                "spoken": ["heading, Contact us, level 1"],
+                "event": "page_loaded"
+              },
+              "ms": 900,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 1400,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 2,
+              "action": {
+                "name": "next_form_field"
+              },
+              "observation": {
+                "spoken": ["Your name, edit text"]
+              },
+              "ms": 1037,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 1460,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 3,
+              "action": {
+                "name": "type_text",
+                "text": "{{name}}"
+              },
+              "observation": {
+                "spoken": ["Sam Test"]
+              },
+              "ms": 1174,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 1520,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 4,
+              "action": {
+                "name": "next_form_field"
+              },
+              "observation": {
+                "spoken": ["Email, edit text, required"]
+              },
+              "ms": 1311,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 1580,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 5,
+              "action": {
+                "name": "type_text",
+                "text": "not-an-email"
+              },
+              "observation": {
+                "spoken": ["not-an-email"]
+              },
+              "ms": 1448,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 1640,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 6,
+              "action": {
+                "name": "next_form_field"
+              },
+              "observation": {
+                "spoken": ["Message, edit text, multi line"]
+              },
+              "ms": 1585,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 1700,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 7,
+              "action": {
+                "name": "type_text",
+                "text": "Hello, I have a question about my order."
+              },
+              "observation": {
+                "spoken": ["Hello, I have a question about my order."]
+              },
+              "ms": 1022,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 1760,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 8,
+              "action": {
+                "name": "next_button"
+              },
+              "observation": {
+                "spoken": ["Send, button"]
+              },
+              "ms": 1159,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 1820,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 9,
+              "action": {
+                "name": "activate"
+              },
+              "observation": {
+                "spoken": ["Send, button"]
+              },
+              "ms": 1296,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 1880,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 10,
+              "action": {
+                "name": "read_next"
+              },
+              "observation": {
+                "spoken": ["end of form"]
+              },
+              "ms": 1433,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 1940,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 11,
+              "action": {
+                "name": "where_am_i"
+              },
+              "observation": {
+                "spoken": ["Send, button, in form Contact"]
+              },
+              "ms": 1570,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 2000,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 12,
+              "action": {
+                "name": "jump_to_error"
+              },
+              "observation": {
+                "spoken": [],
+                "event": "no_more_items"
+              },
+              "ms": 1007,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 2060,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 13,
+              "action": {
+                "name": "note",
+                "text": "Pressed Send but heard no confirmation and no error."
+              },
+              "observation": {
+                "spoken": []
+              },
+              "ms": 1144,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 2120,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 14,
+              "action": {
+                "name": "activate"
+              },
+              "observation": {
+                "spoken": ["Send, button"]
+              },
+              "ms": 1281,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 2180,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 15,
+              "action": {
+                "name": "read_next"
+              },
+              "observation": {
+                "spoken": ["end of form"]
+              },
+              "ms": 1418,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 2240,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 16,
+              "action": {
+                "name": "give_up",
+                "reason": "Nothing happens after Send and no message is spoken.",
+                "where": "Send button"
+              },
+              "observation": {
+                "spoken": []
+              },
+              "ms": 1555,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 2300,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            }
+          ],
+          "findings": [
+            {
+              "barrierType": "unannounced_error",
+              "symptom": "no_progress",
+              "step": 9,
+              "confidence": "high",
+              "wcag": ["3.3.1", "4.1.3"],
+              "cause": "After 'Send' the form showed an error, but nothing was announced and focus stayed on the button.",
+              "fixHint": "Put the message in an element with role=\"alert\", or move focus to the first invalid field and link it with aria-describedby.",
+              "evidence": {
+                "transcript": [
+                  "#9 activate -> Send, button",
+                  "#10 read_next -> end of form",
+                  "#12 jump_to_error -> (nothing)"
+                ],
+                "diagnoser": {
+                  "axe": [],
+                  "domNote": "div.error appeared without role=alert or aria-live (SAMPLE)."
+                }
+              },
+              "links": [
+                "https://www.w3.org/WAI/WCAG22/Understanding/error-identification",
+                "https://www.w3.org/WAI/WCAG22/Understanding/status-messages"
+              ]
+            }
+          ],
+          "usage": {
+            "requests": 16,
+            "inputTokens": 29600,
+            "outputTokens": 640,
+            "cachedRequests": 0
+          },
+          "success": {
+            "ok": false,
+            "matched": [false]
+          },
+          "startedAt": "2026-11-28T09:01:24.000Z",
+          "finishedAt": "2026-11-28T09:02:48.000Z"
+        },
+        {
+          "taskId": "contact-form",
+          "repeatIndex": 2,
+          "status": "stuck",
+          "provider": "ollama",
+          "model": "qwen3:4b",
+          "modelFallback": false,
+          "steps": [
+            {
+              "n": 1,
+              "action": {
+                "name": "next_heading"
+              },
+              "observation": {
+                "spoken": ["heading, Contact us, level 1"],
+                "event": "page_loaded"
+              },
+              "ms": 900,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 1400,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 2,
+              "action": {
+                "name": "next_form_field"
+              },
+              "observation": {
+                "spoken": ["Your name, edit text"]
+              },
+              "ms": 1037,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 1460,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 3,
+              "action": {
+                "name": "type_text",
+                "text": "{{name}}"
+              },
+              "observation": {
+                "spoken": ["Sam Test"]
+              },
+              "ms": 1174,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 1520,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 4,
+              "action": {
+                "name": "next_form_field"
+              },
+              "observation": {
+                "spoken": ["Email, edit text, required"]
+              },
+              "ms": 1311,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 1580,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 5,
+              "action": {
+                "name": "type_text",
+                "text": "not-an-email"
+              },
+              "observation": {
+                "spoken": ["not-an-email"]
+              },
+              "ms": 1448,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 1640,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 6,
+              "action": {
+                "name": "next_form_field"
+              },
+              "observation": {
+                "spoken": ["Message, edit text, multi line"]
+              },
+              "ms": 1585,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 1700,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 7,
+              "action": {
+                "name": "type_text",
+                "text": "Hello, I have a question about my order."
+              },
+              "observation": {
+                "spoken": ["Hello, I have a question about my order."]
+              },
+              "ms": 1022,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 1760,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 8,
+              "action": {
+                "name": "next_button"
+              },
+              "observation": {
+                "spoken": ["Send, button"]
+              },
+              "ms": 1159,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 1820,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 9,
+              "action": {
+                "name": "activate"
+              },
+              "observation": {
+                "spoken": ["Send, button"]
+              },
+              "ms": 1296,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 1880,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 10,
+              "action": {
+                "name": "read_next"
+              },
+              "observation": {
+                "spoken": ["end of form"]
+              },
+              "ms": 1433,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 1940,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 11,
+              "action": {
+                "name": "where_am_i"
+              },
+              "observation": {
+                "spoken": ["Send, button, in form Contact"]
+              },
+              "ms": 1570,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 2000,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 12,
+              "action": {
+                "name": "jump_to_error"
+              },
+              "observation": {
+                "spoken": [],
+                "event": "no_more_items"
+              },
+              "ms": 1007,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 2060,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 13,
+              "action": {
+                "name": "note",
+                "text": "Pressed Send but heard no confirmation and no error."
+              },
+              "observation": {
+                "spoken": []
+              },
+              "ms": 1144,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 2120,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 14,
+              "action": {
+                "name": "activate"
+              },
+              "observation": {
+                "spoken": ["Send, button"]
+              },
+              "ms": 1281,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 2180,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 15,
+              "action": {
+                "name": "read_next"
+              },
+              "observation": {
+                "spoken": ["end of form"]
+              },
+              "ms": 1418,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 2240,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 16,
+              "action": {
+                "name": "give_up",
+                "reason": "Nothing happens after Send and no message is spoken.",
+                "where": "Send button"
+              },
+              "observation": {
+                "spoken": []
+              },
+              "ms": 1555,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 2300,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            }
+          ],
+          "findings": [
+            {
+              "barrierType": "unannounced_error",
+              "symptom": "no_progress",
+              "step": 9,
+              "confidence": "high",
+              "wcag": ["3.3.1", "4.1.3"],
+              "cause": "After 'Send' the form showed an error, but nothing was announced and focus stayed on the button.",
+              "fixHint": "Put the message in an element with role=\"alert\", or move focus to the first invalid field and link it with aria-describedby.",
+              "evidence": {
+                "transcript": [
+                  "#9 activate -> Send, button",
+                  "#10 read_next -> end of form",
+                  "#12 jump_to_error -> (nothing)"
+                ],
+                "diagnoser": {
+                  "axe": [],
+                  "domNote": "div.error appeared without role=alert or aria-live (SAMPLE)."
+                }
+              },
+              "links": [
+                "https://www.w3.org/WAI/WCAG22/Understanding/error-identification",
+                "https://www.w3.org/WAI/WCAG22/Understanding/status-messages"
+              ]
+            }
+          ],
+          "usage": {
+            "requests": 16,
+            "inputTokens": 29600,
+            "outputTokens": 640,
+            "cachedRequests": 0
+          },
+          "success": {
+            "ok": false,
+            "matched": [false]
+          },
+          "startedAt": "2026-11-28T09:02:48.000Z",
+          "finishedAt": "2026-11-28T09:04:12.000Z"
+        }
+      ]
+    },
+    {
+      "taskId": "newsletter-signup",
+      "goal": "[SAMPLE] Subscribe to the newsletter with your email.",
+      "verdict": "completed",
+      "repeats": {
+        "total": 1,
+        "completed": 1,
+        "stuckSamePlace": 0
+      },
+      "findings": [],
+      "runs": [
+        {
+          "taskId": "newsletter-signup",
+          "repeatIndex": 0,
+          "status": "completed",
+          "provider": "ollama",
+          "model": "qwen3:4b",
+          "modelFallback": false,
+          "steps": [
+            {
+              "n": 1,
+              "action": {
+                "name": "list_elements",
+                "kind": "landmarks"
+              },
+              "observation": {
+                "spoken": ["banner", "navigation, Main", "main", "contentinfo"],
+                "event": "page_loaded"
+              },
+              "ms": 900,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 1400,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 2,
+              "action": {
+                "name": "next_landmark"
+              },
+              "observation": {
+                "spoken": ["main"]
+              },
+              "ms": 1037,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 1460,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 3,
+              "action": {
+                "name": "next_form_field"
+              },
+              "observation": {
+                "spoken": ["Email address, edit text"]
+              },
+              "ms": 1174,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 1520,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 4,
+              "action": {
+                "name": "type_text",
+                "text": "{{email}}"
+              },
+              "observation": {
+                "spoken": ["{{email}}"]
+              },
+              "ms": 1311,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 1580,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 5,
+              "action": {
+                "name": "next_button"
+              },
+              "observation": {
+                "spoken": ["Subscribe, button"]
+              },
+              "ms": 1448,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 1640,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 6,
+              "action": {
+                "name": "activate"
+              },
+              "observation": {
+                "spoken": ["Subscribe, button", "status, Thanks! Check your inbox to confirm."]
+              },
+              "ms": 1585,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 1700,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            },
+            {
+              "n": 7,
+              "action": {
+                "name": "done",
+                "summary": "Subscribed; heard the confirmation status message."
+              },
+              "observation": {
+                "spoken": []
+              },
+              "ms": 1022,
+              "usage": {
+                "requests": 1,
+                "inputTokens": 1760,
+                "outputTokens": 40,
+                "cachedRequests": 0
+              }
+            }
+          ],
+          "findings": [],
+          "usage": {
+            "requests": 7,
+            "inputTokens": 11060,
+            "outputTokens": 280,
+            "cachedRequests": 0
+          },
+          "success": {
+            "ok": true,
+            "matched": [true]
+          },
+          "startedAt": "2026-11-28T09:04:12.000Z",
+          "finishedAt": "2026-11-28T09:05:22.500Z"
+        }
+      ]
+    }
+  ],
+  "disclaimer": "Triage, not certification. Earshot finds likely barriers with a virtual screen reader. It does not prove a site is accessible and does not replace testing with blind people."
+}
