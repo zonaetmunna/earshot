@@ -48,7 +48,7 @@ export interface BarrierRecall {
 
 /** A leaderboard row: the contract `BenchmarkSummary` plus extra counts. */
 export interface LeaderboardRow extends BenchmarkSummary {
-  /** Name shown in the table, for example `qwen3:4b (ollama)` or `axe-core (rules)`. */
+  /** Name shown in the table, for example `qwen3:4b-instruct (ollama)` or `axe-core (rules)`. */
   label: string;
   provider?: ProviderKind;
   runs: number;

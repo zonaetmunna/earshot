@@ -24,7 +24,7 @@ earshot run tasks/*.yaml --base-url http://localhost:3000 --agent baseline
 # Run the benchmark over the fixture site (starts the fixture server itself).
 # Writes results.json, RESULTS.md and leaderboard.json (for the dashboard) to .earshot/bench
 earshot bench --agent baseline --axe --repeats 1
-earshot bench --agent llm --provider ollama --model qwen3:4b --filter contact
+earshot bench --agent llm --provider ollama --model qwen3:4b-instruct --filter contact
 
 # Score benchmark results you already have, and write the leaderboard file
 earshot bench --cases cases.json --results results.jsonl --out apps/dashboard/data/bench/results.json

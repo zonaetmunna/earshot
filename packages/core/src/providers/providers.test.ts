@@ -53,7 +53,7 @@ function fakeFetch(
 }
 
 const openAiReply = {
-  model: 'qwen3:4b',
+  model: 'qwen3:4b-instruct',
   choices: [
     {
       finish_reason: 'tool_calls',
@@ -383,7 +383,7 @@ describe('createProvider', () => {
     const { fetch, calls } = fakeFetch([{ body: openAiReply }]);
     const cache = new MemoryResponseCache();
     const p = createProvider(
-      { kind: 'ollama', model: 'qwen3:4b' },
+      { kind: 'ollama', model: 'qwen3:4b-instruct' },
       { env: { OLLAMA_BASE_URL: 'http://localhost:11434' }, fetch, cache },
     );
     expect(p.kind).toBe('ollama');

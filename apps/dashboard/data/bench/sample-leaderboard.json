@@ -21,7 +21,7 @@
     },
     {
       "tool": "agent",
-      "model": "SAMPLE qwen3:4b (local)",
+      "model": "SAMPLE qwen3:4b-instruct (local)",
       "cases": 24,
       "cleanCompletion": 0.67,
       "recall": 0.54,

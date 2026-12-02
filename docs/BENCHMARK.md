@@ -58,7 +58,7 @@ node packages/cli/src/main.ts bench --agent baseline --axe --repeats 1
 node packages/cli/src/main.ts bench --agent baseline --filter contact --filter login
 
 # An LLM agent (free): a local Ollama model, or a free API tier
-node packages/cli/src/main.ts bench --agent llm --provider ollama --model qwen3:4b --repeats 1
+node packages/cli/src/main.ts bench --agent llm --provider ollama --model qwen3:4b-instruct --repeats 1
 node packages/cli/src/main.ts bench --agent llm --provider groq --rpm 20 --repeats 1
 
 # Replay an LLM run from the response cache: 0 requests

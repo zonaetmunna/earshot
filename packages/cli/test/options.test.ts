@@ -12,7 +12,7 @@ describe('parseRunOptions', () => {
     expect(o).toMatchObject({
       tasks: ['a.yaml'],
       provider: 'ollama',
-      model: 'qwen3:4b',
+      model: 'qwen3:4b-instruct',
       replay: false,
       out: '.earshot/runs',
       failOn: 'never',

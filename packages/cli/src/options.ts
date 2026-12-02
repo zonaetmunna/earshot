@@ -18,7 +18,7 @@ export const BASELINE_PROVIDER = 'fake';
 export { BASELINE_MODEL } from '@earshot/core/types';
 /** Default model per provider. All are free (local or free tier). Override with --model. */
 export const DEFAULT_MODELS: Readonly<Record<ProviderKind, string>> = {
-  ollama: 'qwen3:4b',
+  ollama: 'qwen3:4b-instruct',
   gemini: 'gemini-2.5-flash',
   'github-models': 'openai/gpt-4.1-mini',
   groq: 'llama-3.3-70b-versatile',

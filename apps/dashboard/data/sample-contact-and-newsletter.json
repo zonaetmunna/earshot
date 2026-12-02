@@ -6,7 +6,7 @@
     "version": "0.0.0-sample"
   },
   "provider": "ollama",
-  "model": "qwen3:4b",
+  "model": "qwen3:4b-instruct",
   "usage": {
     "requests": 55,
     "inputTokens": 99860,
@@ -55,7 +55,7 @@
           "repeatIndex": 0,
           "status": "stuck",
           "provider": "ollama",
-          "model": "qwen3:4b",
+          "model": "qwen3:4b-instruct",
           "modelFallback": false,
           "steps": [
             {
@@ -367,7 +367,7 @@
           "repeatIndex": 1,
           "status": "stuck",
           "provider": "ollama",
-          "model": "qwen3:4b",
+          "model": "qwen3:4b-instruct",
           "modelFallback": false,
           "steps": [
             {
@@ -679,7 +679,7 @@
           "repeatIndex": 2,
           "status": "stuck",
           "provider": "ollama",
-          "model": "qwen3:4b",
+          "model": "qwen3:4b-instruct",
           "modelFallback": false,
           "steps": [
             {
@@ -1004,7 +1004,7 @@
           "repeatIndex": 0,
           "status": "completed",
           "provider": "ollama",
-          "model": "qwen3:4b",
+          "model": "qwen3:4b-instruct",
           "modelFallback": false,
           "steps": [
             {

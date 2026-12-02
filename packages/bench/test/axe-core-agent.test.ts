@@ -33,7 +33,7 @@ describe('createCoreAgent', () => {
   const task = { id: 't', repeats: 1 } as TaskSpec;
   const provider: LlmProvider = {
     kind: 'ollama',
-    model: 'qwen3:4b',
+    model: 'qwen3:4b-instruct',
     chat: () => Promise.reject(new Error('not used')),
   };
 
@@ -45,7 +45,7 @@ describe('createCoreAgent', () => {
       Promise.resolve(makeJourneyResult({ taskId: 't', status: 'completed' })),
     );
     const agent = createCoreAgent({ provider, sessionFactory, runJourney });
-    expect(agent).toMatchObject({ provider: 'ollama', model: 'qwen3:4b' });
+    expect(agent).toMatchObject({ provider: 'ollama', model: 'qwen3:4b-instruct' });
 
     const jr = await agent.run({ benchCase: {} as never, task, repeatIndex: 2 });
     expect(jr.status).toBe('completed');

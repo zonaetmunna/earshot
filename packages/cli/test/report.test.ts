@@ -52,7 +52,7 @@ describe('formatLeaderboard', () => {
       },
       {
         tool: 'agent',
-        model: 'qwen3:4b',
+        model: 'qwen3:4b-instruct',
         cases: 10,
         cleanCompletion: 0.8,
         recall: 0.6,
@@ -64,7 +64,7 @@ describe('formatLeaderboard', () => {
       },
     ]);
     const rows = table.split('\n');
-    expect(rows[2]).toContain('qwen3:4b');
+    expect(rows[2]).toContain('qwen3:4b-instruct');
     expect(rows[3]).toContain('axe-core (rules) | 10 | n/a | 30%');
   });
 });

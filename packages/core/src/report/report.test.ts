@@ -36,7 +36,7 @@ function run(status: RunStatus, findings: Finding[] = [], i = 0): JourneyResult 
     repeatIndex: i,
     status,
     provider: 'ollama',
-    model: 'qwen3:4b',
+    model: 'qwen3:4b-instruct',
     modelFallback: false,
     steps: [],
     findings,
@@ -136,7 +136,7 @@ describe('buildReport and renderMarkdown', () => {
     expect(ReportSchema.safeParse(report).success).toBe(true);
     expect(report.disclaimer).toBe(DISCLAIMER);
     expect(report.usage.requests).toBe(40);
-    expect(report.model).toBe('qwen3:4b');
+    expect(report.model).toBe('qwen3:4b-instruct');
   });
 
   it('renders the PR comment table, escaping pipes', () => {

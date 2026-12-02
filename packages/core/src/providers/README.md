@@ -19,7 +19,7 @@ Everything here is free. There is no paid API and no SDK: we use plain `fetch`.
 ```ts
 import { createProvider } from '@earshot/core/providers';
 
-const llm = createProvider({ kind: 'ollama', model: 'qwen3:4b' });
+const llm = createProvider({ kind: 'ollama', model: 'qwen3:4b-instruct' });
 ```
 
 ## How a request travels

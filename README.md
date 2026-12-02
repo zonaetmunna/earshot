@@ -86,10 +86,12 @@ cached, and `--replay` answers only from the cache (0 requests). See
 4 GB of free RAM):
 
 ```bash
-ollama pull qwen3:4b
-node packages/cli/src/main.ts run --provider ollama --model qwen3:4b \
+ollama pull qwen3:4b-instruct
+node packages/cli/src/main.ts run --provider ollama --model qwen3:4b-instruct \
   --base-url http://127.0.0.1:4173 apps/fixtures/tasks/contact--clean.yaml
 ```
+
+> **Local model tip:** use an _instruct_ (non-thinking) model such as `qwen3:4b-instruct`. "Thinking" models (for example the plain `qwen3:4b` tag) write a long hidden reasoning before every answer, run out of output tokens, and never call a tool. On a CPU-only laptop the instruct model also answers much faster.
 
 **Free API tiers** (no credit card). Put the key in an env var. Earshot stores only the
 NAME of the env var, never the key.
