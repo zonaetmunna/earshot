@@ -130,6 +130,7 @@ describe('OpenAiCompatibleProvider', () => {
       fetch: () => Promise.reject(new Error('ECONNREFUSED')),
     });
     await expect(p.chat(req)).rejects.toMatchObject({ code: 'network' });
+    await expect(p.chat(req)).rejects.toThrow(/http:\/\/x failed: ECONNREFUSED.*ollama serve/);
     const q = new OpenAiCompatibleProvider({
       kind: 'ollama',
       model: 'm',

@@ -21,9 +21,12 @@ export async function postJson(
       signal,
     });
   } catch (e) {
-    throw new LlmError('network', `${provider}: request failed: ${(e as Error).message}`, {
-      cause: e,
-    });
+    const hint = provider === 'ollama' ? ' Is Ollama running? Start it with `ollama serve`.' : '';
+    throw new LlmError(
+      'network',
+      `${provider}: request to ${originOf(url)} failed: ${(e as Error).message}.${hint}`,
+      { cause: e },
+    );
   }
   const text = await res.text();
   if (!res.ok) throw httpError(provider, res.status, text, res.headers.get('retry-after'));
@@ -38,4 +41,12 @@ export async function postJson(
 
 export function isRecord(v: unknown): v is Record<string, unknown> {
   return typeof v === 'object' && v !== null && !Array.isArray(v);
+}
+
+function originOf(url: string): string {
+  try {
+    return new URL(url).origin;
+  } catch {
+    return 'the API';
+  }
 }
