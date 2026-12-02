@@ -9,6 +9,8 @@ next form field, activate, type). When it gets stuck, Earshot tells you where, w
 WCAG 2.2 criterion is involved, and how to fix it. You can listen to the whole session
 again in the dashboard.
 
+**Live dashboard (sample + baseline data):** https://zonaetmunna.github.io/earshot/
+
 > **Triage, not certification.** Earshot finds likely barriers. It does not prove your
 > site is accessible, and it does not replace testing with blind people or with real
 > screen readers.
